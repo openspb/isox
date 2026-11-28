@@ -1,4 +1,4 @@
-defmodule Isox.Admi004 do
+defmodule ISOX.ADMI004 do
   @moduledoc """
   Evento de sistema: o aviso que o SPI manda a todos os participantes, sem
   relação com transação nenhuma.
@@ -7,13 +7,13 @@ defmodule Isox.Admi004 do
 
   O código do evento (`EvtCd`) tem um único valor possível no enum
   (`"SPI"`), então fica fixo e não vira campo, mesmo tratamento dado a
-  `SttlmMtd` e `ChrgBr` na `Isox.Pacs008`.
+  `SttlmMtd` e `ChrgBr` na `ISOX.PACS008`.
 
-  #{Isox.Dictionary.doc(__MODULE__)}
+  #{ISOX.Dictionary.doc(__MODULE__)}
   """
 
-  alias Isox.AppHdr
-  alias Isox.Generated.Admi004.V1_2
+  alias ISOX.AppHdr
+  alias ISOX.Generated.ADMI004.V1_2
 
   @type version :: :v1_2
 
@@ -46,7 +46,7 @@ defmodule Isox.Admi004 do
   @doc "Decodifica um XML de admi.004 de volta para a struct."
   @spec decode(binary()) :: {:ok, t(), version()} | {:error, term()}
   def decode(xml) when is_binary(xml) do
-    case Isox.Registry.decode(xml) do
+    case ISOX.Registry.decode(xml) do
       {:ok, module, term} ->
         case Map.fetch(@version_by_module, module) do
           {:ok, version} ->

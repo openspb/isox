@@ -1,7 +1,7 @@
-defmodule Isox.RegistryTest do
+defmodule ISOX.RegistryTest do
   use ExUnit.Case, async: true
 
-  alias Isox.Registry
+  alias ISOX.Registry
 
   @xml_pibr001 """
   <?xml version="1.0" encoding="UTF-8" standalone="no"?>
@@ -28,9 +28,9 @@ defmodule Isox.RegistryTest do
 
   test "generated_modules encontra os módulos reais já carregados" do
     modules = Registry.generated_modules()
-    assert Isox.Generated.Pibr001.V1_3 in modules
-    assert Isox.Generated.Pacs008.V1_16 in modules
-    refute Isox.Generated.Head001 in modules
+    assert ISOX.Generated.PIBR001.V1_3 in modules
+    assert ISOX.Generated.PACS008.V1_16 in modules
+    refute ISOX.Generated.HEAD001 in modules
   end
 
   test "xml_namespace extrai o xmlns do Envelope" do
@@ -38,7 +38,7 @@ defmodule Isox.RegistryTest do
   end
 
   test "parse despacha para o módulo certo pelo namespace" do
-    assert {:ok, Isox.Generated.Pibr001.V1_3, term} = Registry.decode(@xml_pibr001)
+    assert {:ok, ISOX.Generated.PIBR001.V1_3, term} = Registry.decode(@xml_pibr001)
     assert get_in(term, ["Document", "EchoReq", "EchoTxInf", "Data"]) == "Campo livre"
   end
 

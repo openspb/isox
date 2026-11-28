@@ -1,7 +1,7 @@
-defmodule Isox.Camt054Test do
+defmodule ISOX.Camt054Test do
   use ExUnit.Case, async: true
 
-  alias Isox.{AppHdr, Camt054}
+  alias ISOX.{AppHdr, CAMT054}
 
   @agora DateTime.utc_now() |> DateTime.truncate(:millisecond)
 
@@ -12,7 +12,7 @@ defmodule Isox.Camt054Test do
     created_at: @agora
   }
 
-  @message %Camt054{
+  @message %CAMT054{
     msg_id: "M123456780123456789abcdefghijklm",
     created_at: @agora,
     ntfctn_id: "M123456780123456789abcdefghijkln",
@@ -28,8 +28,8 @@ defmodule Isox.Camt054Test do
   }
 
   test "só com o obrigatório, monta e volta pra struct" do
-    assert {:ok, xml} = Camt054.encode(@message, @header, :v1_16)
-    assert {:ok, de_volta, :v1_16} = Camt054.decode(xml)
+    assert {:ok, xml} = CAMT054.encode(@message, @header, :v1_16)
+    assert {:ok, de_volta, :v1_16} = CAMT054.decode(xml)
 
     assert de_volta.end_to_end_id == @message.end_to_end_id
     assert de_volta.dbtr_name == nil
@@ -52,8 +52,8 @@ defmodule Isox.Camt054Test do
         rmt_inf: "pagamento de teste"
     }
 
-    assert {:ok, xml} = Camt054.encode(message, @header, :v1_16)
-    assert {:ok, de_volta, :v1_16} = Camt054.decode(xml)
+    assert {:ok, xml} = CAMT054.encode(message, @header, :v1_16)
+    assert {:ok, de_volta, :v1_16} = CAMT054.decode(xml)
 
     assert de_volta.dbtr_name == "Fulano de Tal"
     assert de_volta.dbtr_cpf_cnpj == "12345678901"
@@ -72,8 +72,8 @@ defmodule Isox.Camt054Test do
         rtr_rsn_addtl_inf: "devolução solicitada"
     }
 
-    assert {:ok, xml} = Camt054.encode(message, @header, :v1_15)
-    assert {:ok, de_volta, :v1_15} = Camt054.decode(xml)
+    assert {:ok, xml} = CAMT054.encode(message, @header, :v1_15)
+    assert {:ok, de_volta, :v1_15} = CAMT054.decode(xml)
 
     assert de_volta.cdt_dbt_ind == "DBIT"
     assert de_volta.rtr_rsn_cd == "MD06"
@@ -87,19 +87,19 @@ defmodule Isox.Camt054Test do
   test "addtl_tx_inf só aceita HIGH/NORM (é prioridade, não texto livre)" do
     message = %{@message | addtl_tx_inf: "HIGH"}
 
-    assert {:ok, xml} = Camt054.encode(message, @header, :v1_16)
-    assert {:ok, de_volta, :v1_16} = Camt054.decode(xml)
+    assert {:ok, xml} = CAMT054.encode(message, @header, :v1_16)
+    assert {:ok, de_volta, :v1_16} = CAMT054.decode(xml)
     assert de_volta.addtl_tx_inf == "HIGH"
 
     invalido = %{@message | addtl_tx_inf: "qualquer texto livre"}
-    assert {:error, _reason} = Camt054.encode(invalido, @header, :v1_16)
+    assert {:error, _reason} = CAMT054.encode(invalido, @header, :v1_16)
   end
 
   test "lote: encode aceita lista, decode devolve lista de volta" do
     outro = %{@message | ntfctn_id: "M123456780123456789abcdefghijklo", acct_ispb: "22222222"}
 
-    assert {:ok, xml} = Camt054.encode([@message, outro], @header, :v1_16)
-    assert {:ok, [de_volta1, de_volta2], :v1_16} = Camt054.decode(xml)
+    assert {:ok, xml} = CAMT054.encode([@message, outro], @header, :v1_16)
+    assert {:ok, [de_volta1, de_volta2], :v1_16} = CAMT054.decode(xml)
 
     assert de_volta1.acct_ispb == "11111111"
     assert de_volta2.acct_ispb == "22222222"
@@ -107,7 +107,7 @@ defmodule Isox.Camt054Test do
 
   test "campo obrigatório ausente é rejeitado antes de montar XML" do
     message = %{@message | end_to_end_id: nil}
-    assert {:error, reason} = Camt054.encode(message, @header, :v1_16)
+    assert {:error, reason} = CAMT054.encode(message, @header, :v1_16)
     assert reason =~ "end_to_end_id"
   end
 
@@ -117,6 +117,6 @@ defmodule Isox.Camt054Test do
     <Envelope xmlns="https://www.bcb.gov.br/pi/camt.054/1.16"><Nada/></Envelope>
     """
 
-    assert {:error, _reason} = Camt054.decode(outro_xml)
+    assert {:error, _reason} = CAMT054.decode(outro_xml)
   end
 end

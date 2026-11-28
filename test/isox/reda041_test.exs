@@ -1,7 +1,7 @@
-defmodule Isox.Reda041Test do
+defmodule ISOX.Reda041Test do
   use ExUnit.Case, async: true
 
-  alias Isox.{AppHdr, Reda041}
+  alias ISOX.{AppHdr, REDA041}
 
   @header %AppHdr{
     from_ispb: "00000000",
@@ -11,20 +11,20 @@ defmodule Isox.Reda041Test do
   }
 
   test "monta e volta pra struct, com uma alteração" do
-    message = %Reda041{
+    message = %REDA041{
       msg_id: "M123456780123456789abcdefghijklm",
       created_at: DateTime.utc_now() |> DateTime.truncate(:millisecond),
       ispb: "11111111",
       changes: [%{fld_nm: "NOME", od_fld_val: "Nome Antigo", new_fld_val: "Nome Novo"}]
     }
 
-    assert {:ok, xml} = Reda041.encode(message, @header, :v1_7)
-    assert {:ok, de_volta, :v1_7} = Reda041.decode(xml)
+    assert {:ok, xml} = REDA041.encode(message, @header, :v1_7)
+    assert {:ok, de_volta, :v1_7} = REDA041.decode(xml)
     assert de_volta.changes == message.changes
   end
 
   test "monta e volta pra struct, com múltiplas alterações" do
-    message = %Reda041{
+    message = %REDA041{
       msg_id: "M123456780123456789abcdefghijklm",
       created_at: DateTime.utc_now() |> DateTime.truncate(:millisecond),
       ispb: "11111111",
@@ -34,8 +34,8 @@ defmodule Isox.Reda041Test do
       ]
     }
 
-    assert {:ok, xml} = Reda041.encode(message, @header, :v1_7)
-    assert {:ok, de_volta, :v1_7} = Reda041.decode(xml)
+    assert {:ok, xml} = REDA041.encode(message, @header, :v1_7)
+    assert {:ok, de_volta, :v1_7} = REDA041.decode(xml)
     assert length(de_volta.changes) == 2
     assert de_volta.changes == message.changes
   end
@@ -46,22 +46,22 @@ defmodule Isox.Reda041Test do
     <Envelope xmlns="https://www.bcb.gov.br/pi/reda.041/1.7"><Nada/></Envelope>
     """
 
-    assert {:error, _reason} = Reda041.decode(outro_xml)
+    assert {:error, _reason} = REDA041.decode(outro_xml)
   end
 
   test "sem nenhuma alteração é rejeitado (Rcrd.Othr exige ao menos 1)" do
-    message = %Reda041{
+    message = %REDA041{
       msg_id: "M123456780123456789abcdefghijklm",
       created_at: DateTime.utc_now() |> DateTime.truncate(:millisecond),
       ispb: "11111111",
       changes: []
     }
 
-    assert {:error, _reason} = Reda041.encode(message, @header, :v1_7)
+    assert {:error, _reason} = REDA041.encode(message, @header, :v1_7)
   end
 
   test "mais de 3 alterações é rejeitado (Rcrd.Othr aceita no máximo 3)" do
-    message = %Reda041{
+    message = %REDA041{
       msg_id: "M123456780123456789abcdefghijklm",
       created_at: DateTime.utc_now() |> DateTime.truncate(:millisecond),
       ispb: "11111111",
@@ -73,6 +73,6 @@ defmodule Isox.Reda041Test do
       ]
     }
 
-    assert {:error, _reason} = Reda041.encode(message, @header, :v1_7)
+    assert {:error, _reason} = REDA041.encode(message, @header, :v1_7)
   end
 end

@@ -1,16 +1,16 @@
-defmodule Isox.Pibr002 do
+defmodule ISOX.PIBR002 do
   @moduledoc """
   Eco: o pong do SPI.
 
   Versão 1.3. Devolve em `orgnl_data` o mesmo texto que veio no `data` da
-  `Isox.Pibr001` correspondente. O `msg_id` daqui é novo: é o desta
+  `ISOX.PIBR001` correspondente. O `msg_id` daqui é novo: é o desta
   resposta, não o do pedido.
 
-  #{Isox.Dictionary.doc(__MODULE__)}
+  #{ISOX.Dictionary.doc(__MODULE__)}
   """
 
-  alias Isox.AppHdr
-  alias Isox.Generated.Pibr002.V1_3
+  alias ISOX.AppHdr
+  alias ISOX.Generated.PIBR002.V1_3
 
   @type version :: :v1_3
 
@@ -51,7 +51,7 @@ defmodule Isox.Pibr002 do
   @doc "Decodifica um XML de pibr.002 de volta para a struct."
   @spec decode(binary()) :: {:ok, t(), version()} | {:error, term()}
   def decode(xml) when is_binary(xml) do
-    case Isox.Registry.decode(xml) do
+    case ISOX.Registry.decode(xml) do
       {:ok, module, term} ->
         case Map.fetch(@version_by_module, module) do
           {:ok, version} ->

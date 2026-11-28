@@ -1,10 +1,10 @@
-defmodule Isox.Camt060 do
+defmodule ISOX.CAMT060 do
   @moduledoc """
   Consulta à Conta PI: saldo, extrato, relação de lançamentos ou detalhe
   de um lançamento.
 
   Versão 1.9. `reqd_msg_nm_id` é o campo que despacha: ele decide se a
-  resposta volta como `Isox.Camt052`, `Isox.Camt053` ou `Isox.Camt054`.
+  resposta volta como `ISOX.CAMT052`, `ISOX.CAMT053` ou `ISOX.CAMT054`.
   Junto com `reqd_bal_tp_prtry`, forma a pergunta completa.
 
   ## O período
@@ -20,11 +20,11 @@ defmodule Isox.Camt060 do
   (`camt.060_SALDO_DATA_ANTERIOR`, `_SOLIC_REMUNERACAO_CONTA_PI`,
   `_SOLIC_ARQUIVO_TRD`, todos com `RptgPrd` sem `FrToTm`).
 
-  #{Isox.Dictionary.doc(__MODULE__)}
+  #{ISOX.Dictionary.doc(__MODULE__)}
   """
 
-  alias Isox.AppHdr
-  alias Isox.Generated.Camt060.V1_9
+  alias ISOX.AppHdr
+  alias ISOX.Generated.CAMT060.V1_9
 
   @type version :: :v1_9
 
@@ -80,7 +80,7 @@ defmodule Isox.Camt060 do
   @doc "Decodifica um XML de camt.060 de volta para a struct."
   @spec decode(binary()) :: {:ok, t(), version()} | {:error, term()}
   def decode(xml) when is_binary(xml) do
-    case Isox.Registry.decode(xml) do
+    case ISOX.Registry.decode(xml) do
       {:ok, module, term} ->
         case Map.fetch(@version_by_module, module) do
           {:ok, version} -> {:ok, struct_from_term(term), version}

@@ -1,9 +1,9 @@
-defmodule Isox.Dictionary.Reda016 do
+defmodule ISOX.Dictionary.REDA016 do
   @moduledoc false
 
-  import Isox.Dictionary.Builder
+  import ISOX.Dictionary.Builder
 
-  alias Isox.Dictionary.Entry
+  alias ISOX.Dictionary.Entry
 
   @error_codes %{
     "ATC7" => "Tentou alterar dados de contato de uma instituição que não é a solicitante.",

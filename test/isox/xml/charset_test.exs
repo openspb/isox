@@ -1,7 +1,7 @@
-defmodule Isox.Xml.CharsetTest do
+defmodule ISOX.Xml.CharsetTest do
   use ExUnit.Case, async: true
 
-  alias Isox.Xml.Charset
+  alias ISOX.Xml.Charset
 
   describe "check/1" do
     test "aceita a faixa do catálogo inteira" do

@@ -1,6 +1,6 @@
-defmodule Isox.Camt025 do
+defmodule ISOX.CAMT025 do
   @moduledoc """
-  Recibo: a resposta a uma ou mais `Isox.Trck002`.
+  Recibo: a resposta a uma ou mais `ISOX.TRCK002`.
 
   Versão 1.0. Um recibo responde até 500 reportes de uma vez, cada um
   aceito ou rejeitado por conta própria: o mesmo recibo pode ter aceite e
@@ -14,11 +14,11 @@ defmodule Isox.Camt025 do
   `AddtlInf` é que é opcional. Por isso `addtl_inf` sem `rsn_prtry` é
   rejeitado em `encode/3`: não haveria como montar um `StsRsn` válido.
 
-  #{Isox.Dictionary.doc(__MODULE__)}
+  #{ISOX.Dictionary.doc(__MODULE__)}
   """
 
-  alias Isox.AppHdr
-  alias Isox.Generated.Camt025.V1_0
+  alias ISOX.AppHdr
+  alias ISOX.Generated.CAMT025.V1_0
 
   @type version :: :v1_0
 
@@ -64,7 +64,7 @@ defmodule Isox.Camt025 do
   @doc "Decodifica um XML de camt.025 de volta para a struct."
   @spec decode(binary()) :: {:ok, t(), version()} | {:error, term()}
   def decode(xml) when is_binary(xml) do
-    case Isox.Registry.decode(xml) do
+    case ISOX.Registry.decode(xml) do
       {:ok, module, term} ->
         case Map.fetch(@version_by_module, module) do
           {:ok, version} -> {:ok, struct_from_term(term), version}

@@ -1,4 +1,4 @@
-defmodule Isox.MixProject do
+defmodule ISOX.MixProject do
   use Mix.Project
 
   @source_url "https://github.com/openspb/isox"
@@ -15,7 +15,7 @@ defmodule Isox.MixProject do
       aliases: aliases(),
       description: description(),
       package: package(),
-      name: "Isox",
+      name: "ISOX",
       source_url: @source_url,
       docs: docs(),
       dialyzer: [plt_add_apps: [:mix]]
@@ -60,51 +60,56 @@ defmodule Isox.MixProject do
         LICENSE: []
       ],
       groups_for_extras: [Guias: ~r{guides/}],
+      # O CHANGELOG cita módulos pelo nome que tinham antes da 0.4.0
+      # (Isox.Pacs008). Sem pular esses nomes, o ExDoc tenta carregar cada
+      # um e, em sistema de arquivos que não diferencia caixa, acha o .beam
+      # de ISOX.PACS008 e loga erro de carga.
+      skip_code_autolink_to: &String.match?(&1, ~r/^Isox(\.|$)/),
       source_url: @source_url,
       source_ref: "v#{@version}",
       groups_for_modules: [
         Modelos: [
-          Isox.AppHdr,
-          Isox.Envelope
+          ISOX.AppHdr,
+          ISOX.Envelope
         ],
         "Dicionário de campos": [
-          Isox.Dictionary,
-          Isox.Dictionary.Entry
+          ISOX.Dictionary,
+          ISOX.Dictionary.Entry
         ],
         "Mensagens (API de baixo nível)": [
-          Isox.Registry,
-          Isox.Admi002,
-          Isox.Admi004,
-          Isox.Camt014,
-          Isox.Camt025,
-          Isox.Camt029,
-          Isox.Camt052,
-          Isox.Camt053,
-          Isox.Camt054,
-          Isox.Camt055,
-          Isox.Camt060,
-          Isox.Pacs002,
-          Isox.Pacs004,
-          Isox.Pacs008,
-          Isox.Pain009,
-          Isox.Pain011,
-          Isox.Pain012,
-          Isox.Pain013,
-          Isox.Pain014,
-          Isox.Pibr001,
-          Isox.Pibr002,
-          Isox.Reda014,
-          Isox.Reda016,
-          Isox.Reda017,
-          Isox.Reda022,
-          Isox.Reda031,
-          Isox.Reda041,
-          Isox.Trck002
+          ISOX.Registry,
+          ISOX.ADMI002,
+          ISOX.ADMI004,
+          ISOX.CAMT014,
+          ISOX.CAMT025,
+          ISOX.CAMT029,
+          ISOX.CAMT052,
+          ISOX.CAMT053,
+          ISOX.CAMT054,
+          ISOX.CAMT055,
+          ISOX.CAMT060,
+          ISOX.PACS002,
+          ISOX.PACS004,
+          ISOX.PACS008,
+          ISOX.PAIN009,
+          ISOX.PAIN011,
+          ISOX.PAIN012,
+          ISOX.PAIN013,
+          ISOX.PAIN014,
+          ISOX.PIBR001,
+          ISOX.PIBR002,
+          ISOX.REDA014,
+          ISOX.REDA016,
+          ISOX.REDA017,
+          ISOX.REDA022,
+          ISOX.REDA031,
+          ISOX.REDA041,
+          ISOX.TRCK002
         ],
         "Assinatura digital (avançado)": [
-          Isox.Xmldsig.Signer,
-          Isox.Xmldsig.Verifier,
-          Isox.Xmldsig.TestCA
+          ISOX.Xmldsig.Signer,
+          ISOX.Xmldsig.Verifier,
+          ISOX.Xmldsig.TestCA
         ]
       ]
     ]
@@ -134,7 +139,7 @@ defmodule Isox.MixProject do
   # O ExDoc separa a página do projeto no <title> com travessão, fixo no
   # template dele, sem opção para trocar. O projeto não usa travessão em
   # texto nenhum, então a doc gerada troca o separador por ponto médio.
-  # O caractere vem por codepoint pelo mesmo motivo de Isox.EstiloTest.
+  # O caractere vem por codepoint pelo mesmo motivo de ISOX.EstiloTest.
   defp titles_without_dash(_args) do
     dash = " " <> <<0x2014::utf8>> <> " "
 

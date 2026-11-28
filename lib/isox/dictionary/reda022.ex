@@ -1,9 +1,9 @@
-defmodule Isox.Dictionary.Reda022 do
+defmodule ISOX.Dictionary.REDA022 do
   @moduledoc false
 
-  import Isox.Dictionary.Builder
+  import ISOX.Dictionary.Builder
 
-  alias Isox.Dictionary.Entry
+  alias ISOX.Dictionary.Entry
 
   @responsible %{
     "CONTATOPSP" => "Funcionário responsável pela gestão da Conta PI da instituição.",

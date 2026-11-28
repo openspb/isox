@@ -6,15 +6,15 @@ não depende de nenhum outro projeto para compilar, testar ou publicar.
 
 ## Fronteira desta lib
 
-- Conhece o catálogo: mensagens, versões, `Isox.encode/2`/`Isox.decode/1`
-  (por `Isox.Envelope`) e, por mensagem, `encode/3`/`decode/1` de baixo
+- Conhece o catálogo: mensagens, versões, `ISOX.encode/2`/`ISOX.decode/1`
+  (por `ISOX.Envelope`) e, por mensagem, `encode/3`/`decode/1` de baixo
   nível.
-- Conhece o significado de cada campo (`Isox.Dictionary`): nome no
+- Conhece o significado de cada campo (`ISOX.Dictionary`): nome no
   catálogo do BCB, caminho no XML, obrigatoriedade e domínios. As
   descrições são escritas aqui a partir dos documentos oficiais, nunca
   copiadas deles.
 - Conhece o perfil de assinatura XMLDSig do Manual de Segurança do SFN
-  (`Isox.Xmldsig`), como módulo à parte que não conhece estrutura
+  (`ISOX.Xmldsig`), como módulo à parte que não conhece estrutura
   de mensagem alguma. `<Sgntr>` é sempre opaco para o resto do codec.
 - **Não** conhece transporte, streams, cenários, correlação de
   transação, nem qualquer regra de negócio de quem consome a lib.
@@ -33,10 +33,10 @@ não depende de nenhum outro projeto para compilar, testar ou publicar.
 - Moduledocs e comentários em português.
 - **Travessão é proibido** em qualquer texto do projeto: moduledoc,
   comentário, README, CHANGELOG e mensagem de commit. Use vírgula,
-  dois-pontos, parênteses ou frase separada. `Isox.EstiloTest` falha se um
+  dois-pontos, parênteses ou frase separada. `ISOX.EstiloTest` falha se um
   voltar.
 - Struct de mensagem nova ou campo novo entra também em
-  `lib/isox/dictionary/`. `Isox.DictionaryTest` falha se struct e
+  `lib/isox/dictionary/`. `ISOX.DictionaryTest` falha se struct e
   dicionário divergirem, nos dois sentidos.
 - Nenhuma menção a IA, assistente ou ferramenta de geração em código,
   comentário ou commit.

@@ -1,7 +1,7 @@
-defmodule Isox.Pain014 do
+defmodule ISOX.PAIN014 do
   @moduledoc """
   Resposta a uma instrução agendada: o participante do pagador aceita ou
-  recusa a `Isox.Pain013`.
+  recusa a `ISOX.PAIN013`.
 
   Versões 2.3 e 2.4 coexistindo. A correlação é por `orgnl_pmt_inf_id` e
   `orgnl_end_to_end_id`.
@@ -27,11 +27,11 @@ defmodule Isox.Pain014 do
   `OrgnlPmtInfAndSts` é ilimitado no schema. `encode/3` aceita uma
   mensagem ou uma lista, e `decode/1` devolve uma struct ou uma lista.
 
-  #{Isox.Dictionary.doc(__MODULE__)}
+  #{ISOX.Dictionary.doc(__MODULE__)}
   """
 
-  alias Isox.AppHdr
-  alias Isox.Generated.Pain014.{V2_3, V2_4}
+  alias ISOX.AppHdr
+  alias ISOX.Generated.PAIN014.{V2_3, V2_4}
 
   @type version :: :v2_3 | :v2_4
 
@@ -114,7 +114,7 @@ defmodule Isox.Pain014 do
   """
   @spec decode(binary()) :: {:ok, t() | [t(), ...], version()} | {:error, term()}
   def decode(xml) when is_binary(xml) do
-    with {:ok, module, term} <- Isox.Registry.decode(xml),
+    with {:ok, module, term} <- ISOX.Registry.decode(xml),
          {:ok, version} <- version_for(module),
          {:ok, message_or_messages} <- struct_from_term(term) do
       {:ok, message_or_messages, version}

@@ -1,7 +1,7 @@
-defmodule Isox.Camt060Test do
+defmodule ISOX.Camt060Test do
   use ExUnit.Case, async: true
 
-  alias Isox.{AppHdr, Camt060}
+  alias ISOX.{AppHdr, CAMT060}
 
   @header %AppHdr{
     from_ispb: "11111111",
@@ -10,7 +10,7 @@ defmodule Isox.Camt060Test do
     created_at: DateTime.utc_now() |> DateTime.truncate(:millisecond)
   }
 
-  @message %Camt060{
+  @message %CAMT060{
     msg_id: "M123456780123456789abcdefghijklm",
     created_at: DateTime.utc_now() |> DateTime.truncate(:millisecond),
     reqd_msg_nm_id: "camt.053",
@@ -18,8 +18,8 @@ defmodule Isox.Camt060Test do
   }
 
   test "sem período nem tipo de saldo, monta e volta pra struct" do
-    assert {:ok, xml} = Camt060.encode(@message, @header, :v1_9)
-    assert {:ok, de_volta, :v1_9} = Camt060.decode(xml)
+    assert {:ok, xml} = CAMT060.encode(@message, @header, :v1_9)
+    assert {:ok, de_volta, :v1_9} = CAMT060.decode(xml)
     assert de_volta.reqd_msg_nm_id == "camt.053"
     assert de_volta.rptg_prd_fr_dt == nil
     refute xml =~ "RptgPrd"
@@ -35,8 +35,8 @@ defmodule Isox.Camt060Test do
         reqd_bal_tp_prtry: "CSA"
     }
 
-    assert {:ok, xml} = Camt060.encode(message, @header, :v1_9)
-    assert {:ok, de_volta, :v1_9} = Camt060.decode(xml)
+    assert {:ok, xml} = CAMT060.encode(message, @header, :v1_9)
+    assert {:ok, de_volta, :v1_9} = CAMT060.decode(xml)
 
     assert de_volta.rptg_prd_fr_dt == ~D[2026-09-01]
     assert de_volta.rptg_prd_to_dt == ~D[2026-09-12]
@@ -59,8 +59,8 @@ defmodule Isox.Camt060Test do
         reqd_bal_tp_prtry: "CSA"
     }
 
-    assert {:ok, xml} = Camt060.encode(message, @header, :v1_9)
-    assert {:ok, de_volta, :v1_9} = Camt060.decode(xml)
+    assert {:ok, xml} = CAMT060.encode(message, @header, :v1_9)
+    assert {:ok, de_volta, :v1_9} = CAMT060.decode(xml)
 
     assert de_volta.rptg_prd_fr_dt == ~D[2026-09-01]
     assert de_volta.rptg_prd_fr_tm == nil
@@ -70,13 +70,13 @@ defmodule Isox.Camt060Test do
   test "rptg_prd_fr_tm sem rptg_prd_to_tm (ou vice-versa) é rejeitado" do
     message = %{@message | rptg_prd_fr_dt: ~D[2026-09-01], rptg_prd_fr_tm: ~T[00:00:00.000]}
 
-    assert {:error, reason} = Camt060.encode(message, @header, :v1_9)
+    assert {:error, reason} = CAMT060.encode(message, @header, :v1_9)
     assert reason =~ "rptg_prd_fr_tm"
   end
 
   test "campo obrigatório ausente é rejeitado antes de montar XML" do
     message = %{@message | reqd_msg_nm_id: nil}
-    assert {:error, reason} = Camt060.encode(message, @header, :v1_9)
+    assert {:error, reason} = CAMT060.encode(message, @header, :v1_9)
     assert reason =~ "reqd_msg_nm_id"
   end
 
@@ -86,6 +86,6 @@ defmodule Isox.Camt060Test do
     <Envelope xmlns="https://www.bcb.gov.br/pi/camt.060/1.9"><Nada/></Envelope>
     """
 
-    assert {:error, _reason} = Camt060.decode(outro_xml)
+    assert {:error, _reason} = CAMT060.decode(outro_xml)
   end
 end

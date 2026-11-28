@@ -1,4 +1,4 @@
-defmodule Isox.DictionaryTest do
+defmodule ISOX.DictionaryTest do
   @moduledoc """
   O dicionário só vale se estiver completo e casado com as structs. Campo
   que existe na struct e não no dicionário some da tabela sem ninguém
@@ -8,10 +8,10 @@ defmodule Isox.DictionaryTest do
 
   use ExUnit.Case, async: true
 
-  doctest Isox.Dictionary
+  doctest ISOX.Dictionary
 
-  alias Isox.Dictionary
-  alias Isox.Dictionary.Entry
+  alias ISOX.Dictionary
+  alias ISOX.Dictionary.Entry
 
   defp struct_fields(message) do
     message.__struct__() |> Map.from_struct() |> Map.keys() |> MapSet.new()
@@ -84,17 +84,17 @@ defmodule Isox.DictionaryTest do
 
   describe "consulta" do
     test "field/2 acha pelo nome do campo" do
-      assert {:ok, entry} = Dictionary.field(Isox.Pacs008, :end_to_end_id)
+      assert {:ok, entry} = Dictionary.field(ISOX.PACS008, :end_to_end_id)
       assert entry.name_br == "idFimAFim"
     end
 
     test "field/2 devolve :error para campo que não existe" do
-      assert Dictionary.field(Isox.Pacs008, :nao_existe) == :error
+      assert Dictionary.field(ISOX.PACS008, :nao_existe) == :error
     end
 
     test "codes/2 só responde para campo de domínio" do
-      assert {:ok, %{"IPAY" => _}} = Dictionary.codes(Isox.Pacs008, :purp_cd)
-      assert Dictionary.codes(Isox.Pacs008, :dbtr_name) == :error
+      assert {:ok, %{"IPAY" => _}} = Dictionary.codes(ISOX.PACS008, :purp_cd)
+      assert Dictionary.codes(ISOX.PACS008, :dbtr_name) == :error
     end
 
     test "search/1 ignora acento e caixa" do
@@ -111,11 +111,11 @@ defmodule Isox.DictionaryTest do
     end
 
     test "explain/2 avisa quando o campo não existe" do
-      assert Dictionary.explain(Isox.Pacs008, :nao_existe) =~ "não tem campo"
+      assert Dictionary.explain(ISOX.PACS008, :nao_existe) =~ "não tem campo"
     end
 
     test "explain/2 de campo com lista mostra o que vai dentro" do
-      texto = Dictionary.explain(Isox.Camt053, :balances)
+      texto = Dictionary.explain(ISOX.CAMT053, :balances)
 
       assert texto =~ "Cada item traz"
     end
@@ -123,7 +123,7 @@ defmodule Isox.DictionaryTest do
 
   describe "doc/1" do
     test "monta a tabela que entra no moduledoc" do
-      doc = Dictionary.doc(Isox.Pacs008)
+      doc = Dictionary.doc(ISOX.PACS008)
 
       assert doc =~ "## Campos"
       assert doc =~ "| `dbtr_acct_id` |"
@@ -131,11 +131,11 @@ defmodule Isox.DictionaryTest do
     end
 
     test "lista os domínios quando a mensagem tem campo de código" do
-      assert Dictionary.doc(Isox.Pacs008) =~ "## Domínios"
+      assert Dictionary.doc(ISOX.PACS008) =~ "## Domínios"
     end
 
     test "mensagem sem campo de domínio não ganha seção vazia" do
-      refute Dictionary.doc(Isox.Pibr001) =~ "## Domínios"
+      refute Dictionary.doc(ISOX.PIBR001) =~ "## Domínios"
     end
   end
 end

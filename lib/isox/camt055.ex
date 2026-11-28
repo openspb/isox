@@ -1,9 +1,9 @@
-defmodule Isox.Camt055 do
+defmodule ISOX.CAMT055 do
   @moduledoc """
   Pedido de cancelamento de Pix Agendado.
 
   Versão 1.1. Aponta a ordem agendada por `orgnl_end_to_end_id` e traz o
-  motivo em `rsn_prtry`. A resposta é uma `Isox.Camt029`. Todo campo do
+  motivo em `rsn_prtry`. A resposta é uma `ISOX.CAMT029`. Todo campo do
   schema é obrigatório.
 
   ## Um campo que a mensagem sozinha não decide
@@ -15,11 +15,11 @@ defmodule Isox.Camt055 do
   regra está na planilha do catálogo e a escolha certa cabe a quem chama
   `encode/3`.
 
-  #{Isox.Dictionary.doc(__MODULE__)}
+  #{ISOX.Dictionary.doc(__MODULE__)}
   """
 
-  alias Isox.AppHdr
-  alias Isox.Generated.Camt055.V1_1
+  alias ISOX.AppHdr
+  alias ISOX.Generated.CAMT055.V1_1
 
   @type version :: :v1_1
 
@@ -88,7 +88,7 @@ defmodule Isox.Camt055 do
   @doc "Decodifica um XML de camt.055 de volta para a struct."
   @spec decode(binary()) :: {:ok, t(), version()} | {:error, term()}
   def decode(xml) when is_binary(xml) do
-    case Isox.Registry.decode(xml) do
+    case ISOX.Registry.decode(xml) do
       {:ok, module, term} ->
         case Map.fetch(@version_by_module, module) do
           {:ok, version} -> {:ok, struct_from_term(term), version}

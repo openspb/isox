@@ -1,17 +1,17 @@
-defmodule Isox.Pibr001 do
+defmodule ISOX.PIBR001 do
   @moduledoc """
   Eco: o ping do SPI.
 
   Versão 1.3. `data` é um texto livre de até 35 caracteres que volta
-  idêntico em `orgnl_data` na `Isox.Pibr002` de resposta. Serve para
+  idêntico em `orgnl_data` na `ISOX.PIBR002` de resposta. Serve para
   provar que o canal está de pé, sem mover dinheiro nem tocar em cadastro
   nenhum.
 
-  #{Isox.Dictionary.doc(__MODULE__)}
+  #{ISOX.Dictionary.doc(__MODULE__)}
   """
 
-  alias Isox.AppHdr
-  alias Isox.Generated.Pibr001.V1_3
+  alias ISOX.AppHdr
+  alias ISOX.Generated.PIBR001.V1_3
 
   @type version :: :v1_3
 
@@ -52,7 +52,7 @@ defmodule Isox.Pibr001 do
   @doc "Decodifica um XML de pibr.001 de volta para a struct."
   @spec decode(binary()) :: {:ok, t(), version()} | {:error, term()}
   def decode(xml) when is_binary(xml) do
-    case Isox.Registry.decode(xml) do
+    case ISOX.Registry.decode(xml) do
       {:ok, module, term} ->
         case Map.fetch(@version_by_module, module) do
           {:ok, version} ->

@@ -1,5 +1,5 @@
-defmodule Isox.Xml.Codec do
-  # Motor genérico de parse/build orientado a Isox.Schema. Não
+defmodule ISOX.Xml.Codec do
+  # Motor genérico de parse/build orientado a ISOX.Schema. Não
   # conhece nenhuma mensagem específica, só percorre a árvore do schema
   # contra o XML (na entrada) ou contra o termo genérico (na saída).
   #
@@ -11,26 +11,26 @@ defmodule Isox.Xml.Codec do
   #
   # Validação (pattern/enum/tamanho) acontece no parse; o build confia no
   # termo que recebe. A exceção é o conjunto de caracteres do catálogo
-  # (Isox.Xml.Charset), conferido nos dois sentidos sobre o documento todo.
+  # (ISOX.Xml.Charset), conferido nos dois sentidos sobre o documento todo.
   #
   # compile_template/3 + render/2 são a terceira API do ADR 0003: compila
   # um termo com lacunas (gap/1) uma vez, e cada renderização só preenche
   # as lacunas, sem percorrer o schema de novo.
   #
   # Motor interno. Não faz parte da API pública da lib (quem consome usa
-  # os módulos de mensagem, ex. Isox.Pacs008).
+  # os módulos de mensagem, ex. ISOX.PACS008).
   @moduledoc false
 
-  import Isox.Xml.Records
+  import ISOX.Xml.Records
 
-  alias Isox.Schema.{Attribute, Choice, ComplexType, Element, SimpleType}
-  alias Isox.Xml.Charset
+  alias ISOX.Schema.{Attribute, Choice, ComplexType, Element, SimpleType}
+  alias ISOX.Xml.Charset
 
   @doc """
   Decodifica um XML contra o schema (a raiz, um `Schema.Element`).
 
   Antes do parser: tira o BOM UTF-8 e o padding de `#x0000` do fim, e
-  confere o conjunto de caracteres do catálogo (`Isox.Xml.Charset`).
+  confere o conjunto de caracteres do catálogo (`ISOX.Xml.Charset`).
   Conteúdo que não seja espaço depois do elemento raiz é erro.
   """
   @spec parse(Element.t(), binary()) :: {:ok, term()} | {:error, String.t()}
@@ -74,7 +74,7 @@ defmodule Isox.Xml.Codec do
   `namespace`, quando dado, vira o `xmlns` da tag raiz. Namespace é
   declaração XML, não um `xs:attribute` do schema, então não é modelado
   como atributo comum; sem ele, o XML montado não teria como ser
-  redespachado por `Isox.Registry.decode/1`.
+  redespachado por `ISOX.Registry.decode/1`.
   """
   @spec build(Element.t(), term(), String.t() | nil) :: {:ok, binary()} | {:error, String.t()}
   def build(%Element{} = schema, term, namespace \\ nil) do

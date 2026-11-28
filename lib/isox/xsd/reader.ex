@@ -1,4 +1,4 @@
-defmodule Isox.Xsd.Reader do
+defmodule ISOX.Xsd.Reader do
   # Lê um arquivo .xsd do catálogo com :xmerl e devolve os tipos nomeados
   # (complexType, simpleType, group, element no nível raiz do schema)
   # num mapa, prontos para o Xsd.Compiler resolver recursivamente.
@@ -10,7 +10,7 @@ defmodule Isox.Xsd.Reader do
   # Suporte de mix catalog.gen. Não é API pública da lib.
   @moduledoc false
 
-  import Isox.Xml.Records
+  import ISOX.Xml.Records
 
   @type definition :: {:complex_type | :simple_type | :group | :element, tuple()}
   @type t :: %{
@@ -28,7 +28,7 @@ defmodule Isox.Xsd.Reader do
   Interpreta o conteúdo de um `.xsd` já em memória: namespace alvo, tipo e
   nome do elemento raiz do schema, e um mapa de todas as definições
   nomeadas de nível superior (`complexType`/`simpleType`/`group`/`element`),
-  prontas para `Isox.Xsd.Compiler` resolver recursivamente.
+  prontas para `ISOX.Xsd.Compiler` resolver recursivamente.
   """
   @spec read_content(String.t()) :: t()
   def read_content(content) do

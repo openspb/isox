@@ -1,9 +1,9 @@
-defmodule Isox.Dictionary.Pacs002 do
+defmodule ISOX.Dictionary.PACS002 do
   @moduledoc false
 
-  import Isox.Dictionary.Builder
+  import ISOX.Dictionary.Builder
 
-  alias Isox.Dictionary.Entry
+  alias ISOX.Dictionary.Entry
 
   @tx "FIToFIPmtStsRpt/TxInfAndSts"
 

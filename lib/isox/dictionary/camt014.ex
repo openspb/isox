@@ -1,9 +1,9 @@
-defmodule Isox.Dictionary.Camt014 do
+defmodule ISOX.Dictionary.CAMT014 do
   @moduledoc false
 
-  import Isox.Dictionary.Builder
+  import ISOX.Dictionary.Builder
 
-  alias Isox.Dictionary.Entry
+  alias ISOX.Dictionary.Entry
 
   @spec entries() :: [Entry.t()]
   def entries do

@@ -1,6 +1,6 @@
 <!--
-Gerado por mix isox.cheatsheet a partir de Isox.Dictionary. Não edite
-à mão: Isox.CheatsheetTest falha se este arquivo divergir do gerador.
+Gerado por mix isox.cheatsheet a partir de ISOX.Dictionary. Não edite
+à mão: ISOX.CheatsheetTest falha se este arquivo divergir do gerador.
 -->
 
 # Mensagens do catálogo
@@ -76,9 +76,9 @@ campo, o que se procura nos manuais e na planilha do catálogo.
 ### No IEx
 
 ```elixir
-Isox.Dictionary.explain(Isox.Pacs008, :end_to_end_id)
-Isox.Dictionary.search("devolução")
-Isox.Dictionary.codes(Isox.Pacs002, :sts_rsn_cd)
+ISOX.Dictionary.explain(ISOX.PACS008, :end_to_end_id)
+ISOX.Dictionary.search("devolução")
+ISOX.Dictionary.codes(ISOX.PACS002, :sts_rsn_cd)
 ```
 
 Caminho no XML, tipo, tamanho, regra e domínio de cada campo ficam na
@@ -88,7 +88,7 @@ página de cada mensagem e em `explain/2`.
 
 ### HEAD.001 (AppHdr)
 
-BAH (`head.001`): o cabeçalho que toda mensagem do catálogo carrega (Manual VIII). Detalhes em `Isox.AppHdr`.
+BAH (`head.001`): o cabeçalho que toda mensagem do catálogo carrega (Manual VIII). Detalhes em `ISOX.AppHdr`.
 
 | Campo | O que é |
 | --- | --- |
@@ -101,7 +101,7 @@ BAH (`head.001`): o cabeçalho que toda mensagem do catálogo carrega (Manual VI
 
 ### PACS.008
 
-Ordem de crédito: a mensagem que move o dinheiro de um Pix. Detalhes em `Isox.Pacs008`.
+Ordem de crédito: a mensagem que move o dinheiro de um Pix. Detalhes em `ISOX.PACS008`.
 
 | Campo | O que é |
 | --- | --- |
@@ -133,7 +133,7 @@ Ordem de crédito: a mensagem que move o dinheiro de um Pix. Detalhes em `Isox.P
 
 ### PACS.002
 
-Relatório de status: a resposta a uma `Isox.Pacs008` ou a uma `Isox.Pacs004`. Detalhes em `Isox.Pacs002`.
+Relatório de status: a resposta a uma `ISOX.PACS008` ou a uma `ISOX.PACS004`. Detalhes em `ISOX.PACS002`.
 
 | Campo | O que é |
 | --- | --- |
@@ -149,7 +149,7 @@ Relatório de status: a resposta a uma `Isox.Pacs008` ou a uma `Isox.Pacs004`. D
 
 ### PACS.004
 
-Devolução: a ordem que faz o dinheiro de um Pix já liquidado voltar. Detalhes em `Isox.Pacs004`.
+Devolução: a ordem que faz o dinheiro de um Pix já liquidado voltar. Detalhes em `ISOX.PACS004`.
 
 | Campo | O que é |
 | --- | --- |
@@ -169,7 +169,7 @@ Devolução: a ordem que faz o dinheiro de um Pix já liquidado voltar. Detalhes
 
 ### PAIN.009
 
-Solicitação de recorrência do Pix Automático: pede ao participante do pagador que autorize uma série de cobranças. Detalhes em `Isox.Pain009`.
+Solicitação de recorrência do Pix Automático: pede ao participante do pagador que autorize uma série de cobranças. Detalhes em `ISOX.PAIN009`.
 
 | Campo | O que é |
 | --- | --- |
@@ -201,7 +201,7 @@ Solicitação de recorrência do Pix Automático: pede ao participante do pagado
 
 ### PAIN.011
 
-Cancelamento de recorrência do Pix Automático. Detalhes em `Isox.Pain011`.
+Cancelamento de recorrência do Pix Automático. Detalhes em `ISOX.PAIN011`.
 
 | Campo | O que é |
 | --- | --- |
@@ -234,7 +234,7 @@ Cancelamento de recorrência do Pix Automático. Detalhes em `Isox.Pain011`.
 
 ### PAIN.012
 
-Resposta sobre uma recorrência do Pix Automático: aceita ou recusa uma `Isox.Pain009` ou uma `Isox.Pain011`. Detalhes em `Isox.Pain012`.
+Resposta sobre uma recorrência do Pix Automático: aceita ou recusa uma `ISOX.PAIN009` ou uma `ISOX.PAIN011`. Detalhes em `ISOX.PAIN012`.
 
 | Campo | O que é |
 | --- | --- |
@@ -270,7 +270,7 @@ Resposta sobre uma recorrência do Pix Automático: aceita ou recusa uma `Isox.P
 
 ### PAIN.013
 
-Instrução de pagamento agendada, vinculada a uma recorrência ativa do Pix Automático. Detalhes em `Isox.Pain013`.
+Instrução de pagamento agendada, vinculada a uma recorrência ativa do Pix Automático. Detalhes em `ISOX.PAIN013`.
 
 | Campo | O que é |
 | --- | --- |
@@ -301,7 +301,7 @@ Instrução de pagamento agendada, vinculada a uma recorrência ativa do Pix Aut
 
 ### PAIN.014
 
-Resposta a uma instrução agendada: o participante do pagador aceita ou recusa a `Isox.Pain013`. Detalhes em `Isox.Pain014`.
+Resposta a uma instrução agendada: o participante do pagador aceita ou recusa a `ISOX.PAIN013`. Detalhes em `ISOX.PAIN014`.
 
 | Campo | O que é |
 | --- | --- |
@@ -319,7 +319,7 @@ Resposta a uma instrução agendada: o participante do pagador aceita ou recusa 
 
 ### CAMT.055
 
-Pedido de cancelamento de Pix Agendado. Detalhes em `Isox.Camt055`.
+Pedido de cancelamento de Pix Agendado. Detalhes em `ISOX.CAMT055`.
 
 | Campo | O que é |
 | --- | --- |
@@ -337,7 +337,7 @@ Pedido de cancelamento de Pix Agendado. Detalhes em `Isox.Camt055`.
 
 ### CAMT.029
 
-Resposta ao pedido de cancelamento de Pix Agendado: aceita ou recusa a `Isox.Camt055`. Detalhes em `Isox.Camt029`.
+Resposta ao pedido de cancelamento de Pix Agendado: aceita ou recusa a `ISOX.CAMT055`. Detalhes em `ISOX.CAMT029`.
 
 | Campo | O que é |
 | --- | --- |
@@ -357,7 +357,7 @@ Resposta ao pedido de cancelamento de Pix Agendado: aceita ou recusa a `Isox.Cam
 
 ### CAMT.060
 
-Consulta à Conta PI: saldo, extrato, relação de lançamentos ou detalhe de um lançamento. Detalhes em `Isox.Camt060`.
+Consulta à Conta PI: saldo, extrato, relação de lançamentos ou detalhe de um lançamento. Detalhes em `ISOX.CAMT060`.
 
 | Campo | O que é |
 | --- | --- |
@@ -374,7 +374,7 @@ Consulta à Conta PI: saldo, extrato, relação de lançamentos ou detalhe de um
 
 ### CAMT.052
 
-Relação de lançamentos da Conta PI: a resposta a uma `Isox.Camt060` que pediu `REL`, `TRD` ou `TRT`. Detalhes em `Isox.Camt052`.
+Relação de lançamentos da Conta PI: a resposta a uma `ISOX.CAMT060` que pediu `REL`, `TRD` ou `TRT`. Detalhes em `ISOX.CAMT052`.
 
 | Campo | O que é |
 | --- | --- |
@@ -387,7 +387,7 @@ Relação de lançamentos da Conta PI: a resposta a uma `Isox.Camt060` que pediu
 
 ### CAMT.053
 
-Saldo da Conta PI: a resposta a uma `Isox.Camt060` que pediu `CSA` ou `CRE`. Detalhes em `Isox.Camt053`.
+Saldo da Conta PI: a resposta a uma `ISOX.CAMT060` que pediu `CSA` ou `CRE`. Detalhes em `ISOX.CAMT053`.
 
 | Campo | O que é |
 | --- | --- |
@@ -402,7 +402,7 @@ Saldo da Conta PI: a resposta a uma `Isox.Camt060` que pediu `CSA` ou `CRE`. Det
 
 ### CAMT.054
 
-Detalhe de um lançamento da Conta PI: a contrapartida contábil de cada pagamento liquidado. Detalhes em `Isox.Camt054`.
+Detalhe de um lançamento da Conta PI: a contrapartida contábil de cada pagamento liquidado. Detalhes em `ISOX.CAMT054`.
 
 | Campo | O que é |
 | --- | --- |
@@ -451,7 +451,7 @@ Detalhe de um lançamento da Conta PI: a contrapartida contábil de cada pagamen
 
 ### TRCK.002
 
-Autorrelato de transferência interna: o participante avisa ao BC um pagamento que ele liquidou por dentro, sem passar pelo SPI. Detalhes em `Isox.Trck002`.
+Autorrelato de transferência interna: o participante avisa ao BC um pagamento que ele liquidou por dentro, sem passar pelo SPI. Detalhes em `ISOX.TRCK002`.
 
 | Campo | O que é |
 | --- | --- |
@@ -477,7 +477,7 @@ Autorrelato de transferência interna: o participante avisa ao BC um pagamento q
 
 ### CAMT.025
 
-Recibo: a resposta a uma ou mais `Isox.Trck002`. Detalhes em `Isox.Camt025`.
+Recibo: a resposta a uma ou mais `ISOX.TRCK002`. Detalhes em `ISOX.CAMT025`.
 
 | Campo | O que é |
 | --- | --- |
@@ -494,7 +494,7 @@ Recibo: a resposta a uma ou mais `Isox.Trck002`. Detalhes em `Isox.Camt025`.
 
 ### CAMT.014
 
-Identificação de participante: quem é o dono de um ISPB e em que situação ele está. Detalhes em `Isox.Camt014`.
+Identificação de participante: quem é o dono de um ISPB e em que situação ele está. Detalhes em `ISOX.CAMT014`.
 
 | Campo | O que é |
 | --- | --- |
@@ -510,7 +510,7 @@ Identificação de participante: quem é o dono de um ISPB e em que situação e
 
 ### REDA.014
 
-Pedido de registro de participante indireto sob um direto. Detalhes em `Isox.Reda014`.
+Pedido de registro de participante indireto sob um direto. Detalhes em `ISOX.REDA014`.
 
 | Campo | O que é |
 | --- | --- |
@@ -521,7 +521,7 @@ Pedido de registro de participante indireto sob um direto. Detalhes em `Isox.Red
 
 ### REDA.016
 
-Resposta a um pedido de cadastro: o desfecho de uma `Isox.Reda014`, `Isox.Reda022` ou `Isox.Reda031`. Detalhes em `Isox.Reda016`.
+Resposta a um pedido de cadastro: o desfecho de uma `ISOX.REDA014`, `ISOX.REDA022` ou `ISOX.REDA031`. Detalhes em `ISOX.REDA016`.
 
 | Campo | O que é |
 | --- | --- |
@@ -535,7 +535,7 @@ Resposta a um pedido de cadastro: o desfecho de uma `Isox.Reda014`, `Isox.Reda02
 
 ### REDA.017
 
-Relatório de dados de participante. Detalhes em `Isox.Reda017`.
+Relatório de dados de participante. Detalhes em `ISOX.REDA017`.
 
 | Campo | O que é |
 | --- | --- |
@@ -546,7 +546,7 @@ Relatório de dados de participante. Detalhes em `Isox.Reda017`.
 
 ### REDA.022
 
-Alteração do cadastro de um participante direto: contatos, diretor responsável, palavra-chave e CPF do diretor. Detalhes em `Isox.Reda022`.
+Alteração do cadastro de um participante direto: contatos, diretor responsável, palavra-chave e CPF do diretor. Detalhes em `ISOX.REDA022`.
 
 | Campo | O que é |
 | --- | --- |
@@ -566,7 +566,7 @@ Alteração do cadastro de um participante direto: contatos, diretor responsáve
 
 ### REDA.031
 
-Pedido de encerramento do serviço de liquidação para um participante indireto. Detalhes em `Isox.Reda031`.
+Pedido de encerramento do serviço de liquidação para um participante indireto. Detalhes em `ISOX.REDA031`.
 
 | Campo | O que é |
 | --- | --- |
@@ -576,7 +576,7 @@ Pedido de encerramento do serviço de liquidação para um participante indireto
 
 ### REDA.041
 
-Aviso de mudança no cadastro de um participante. Detalhes em `Isox.Reda041`.
+Aviso de mudança no cadastro de um participante. Detalhes em `ISOX.REDA041`.
 
 | Campo | O que é |
 | --- | --- |
@@ -592,7 +592,7 @@ Aviso de mudança no cadastro de um participante. Detalhes em `Isox.Reda041`.
 
 ### ADMI.002
 
-Recusa de mensagem: o que o SPI responde quando nem chegou a entender o que recebeu. Detalhes em `Isox.Admi002`.
+Recusa de mensagem: o que o SPI responde quando nem chegou a entender o que recebeu. Detalhes em `ISOX.ADMI002`.
 
 | Campo | O que é |
 | --- | --- |
@@ -605,7 +605,7 @@ Recusa de mensagem: o que o SPI responde quando nem chegou a entender o que rece
 
 ### ADMI.004
 
-Evento de sistema: o aviso que o SPI manda a todos os participantes, sem relação com transação nenhuma. Detalhes em `Isox.Admi004`.
+Evento de sistema: o aviso que o SPI manda a todos os participantes, sem relação com transação nenhuma. Detalhes em `ISOX.ADMI004`.
 
 | Campo | O que é |
 | --- | --- |
@@ -613,7 +613,7 @@ Evento de sistema: o aviso que o SPI manda a todos os participantes, sem relaç�
 
 ### PIBR.001
 
-Eco: o ping do SPI. Detalhes em `Isox.Pibr001`.
+Eco: o ping do SPI. Detalhes em `ISOX.PIBR001`.
 
 | Campo | O que é |
 | --- | --- |
@@ -623,7 +623,7 @@ Eco: o ping do SPI. Detalhes em `Isox.Pibr001`.
 
 ### PIBR.002
 
-Eco: o pong do SPI. Detalhes em `Isox.Pibr002`.
+Eco: o pong do SPI. Detalhes em `ISOX.PIBR002`.
 
 | Campo | O que é |
 | --- | --- |

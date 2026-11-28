@@ -1,37 +1,37 @@
-defmodule Isox.Generated.Camt025.V1_0 do
+defmodule ISOX.Generated.CAMT025.V1_0 do
   @moduledoc false
 
-  alias Isox.Xml.Codec
+  alias ISOX.Xml.Codec
 
   def namespace, do: "https://www.bcb.gov.br/pi/camt.025/1.0"
   def msg_def_idr, do: "camt.025.spi.1.0"
 
   def schema do
-    %Isox.Schema.Element{
+    %ISOX.Schema.Element{
       tag: "Envelope",
-      type: %Isox.Schema.ComplexType{
+      type: %ISOX.Schema.ComplexType{
         content: [
-          %Isox.Schema.Element{
+          %ISOX.Schema.Element{
             tag: "AppHdr",
-            type: Isox.Generated.Head001.type(),
+            type: ISOX.Generated.HEAD001.type(),
             min: 1,
             max: 1
           },
-          %Isox.Schema.Element{
+          %ISOX.Schema.Element{
             tag: "Document",
-            type: %Isox.Schema.ComplexType{
+            type: %ISOX.Schema.ComplexType{
               content: [
-                %Isox.Schema.Element{
+                %ISOX.Schema.Element{
                   tag: "Rct",
-                  type: %Isox.Schema.ComplexType{
+                  type: %ISOX.Schema.ComplexType{
                     content: [
-                      %Isox.Schema.Element{
+                      %ISOX.Schema.Element{
                         tag: "MsgHdr",
-                        type: %Isox.Schema.ComplexType{
+                        type: %ISOX.Schema.ComplexType{
                           content: [
-                            %Isox.Schema.Element{
+                            %ISOX.Schema.Element{
                               tag: "MsgId",
-                              type: %Isox.Schema.SimpleType{
+                              type: %ISOX.Schema.SimpleType{
                                 base: "string",
                                 pattern: "[M][0-9A-Z]{8}[a-zA-Z0-9]{23}",
                                 enum: nil,
@@ -45,9 +45,9 @@ defmodule Isox.Generated.Camt025.V1_0 do
                               min: 1,
                               max: 1
                             },
-                            %Isox.Schema.Element{
+                            %ISOX.Schema.Element{
                               tag: "CreDtTm",
-                              type: %Isox.Schema.SimpleType{
+                              type: %ISOX.Schema.SimpleType{
                                 base: "dateTime",
                                 pattern:
                                   "[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z",
@@ -69,17 +69,17 @@ defmodule Isox.Generated.Camt025.V1_0 do
                         min: 1,
                         max: 1
                       },
-                      %Isox.Schema.Element{
+                      %ISOX.Schema.Element{
                         tag: "RctDtls",
-                        type: %Isox.Schema.ComplexType{
+                        type: %ISOX.Schema.ComplexType{
                           content: [
-                            %Isox.Schema.Element{
+                            %ISOX.Schema.Element{
                               tag: "OrgnlMsgId",
-                              type: %Isox.Schema.ComplexType{
+                              type: %ISOX.Schema.ComplexType{
                                 content: [
-                                  %Isox.Schema.Element{
+                                  %ISOX.Schema.Element{
                                     tag: "MsgId",
-                                    type: %Isox.Schema.SimpleType{
+                                    type: %ISOX.Schema.SimpleType{
                                       base: "string",
                                       pattern: "[M][0-9A-Z]{8}[a-zA-Z0-9]{23}",
                                       enum: nil,
@@ -100,15 +100,15 @@ defmodule Isox.Generated.Camt025.V1_0 do
                               min: 1,
                               max: 1
                             },
-                            %Isox.Schema.Element{
+                            %ISOX.Schema.Element{
                               tag: "OrgnlPmtId",
-                              type: %Isox.Schema.ComplexType{
+                              type: %ISOX.Schema.ComplexType{
                                 content: [
-                                  %Isox.Schema.Choice{
+                                  %ISOX.Schema.Choice{
                                     options: [
-                                      %Isox.Schema.Element{
+                                      %ISOX.Schema.Element{
                                         tag: "PrtryId",
-                                        type: %Isox.Schema.SimpleType{
+                                        type: %ISOX.Schema.SimpleType{
                                           base: "string",
                                           pattern:
                                             "[E|D][0-9A-Z]{8}[0-9]{4}[0-1][0-9][0-3][0-9][0-2][0-9][0-5][0-9][a-zA-Z0-9]{11}",
@@ -134,19 +134,19 @@ defmodule Isox.Generated.Camt025.V1_0 do
                               min: 1,
                               max: 1
                             },
-                            %Isox.Schema.Element{
+                            %ISOX.Schema.Element{
                               tag: "ReqHdlg",
-                              type: %Isox.Schema.ComplexType{
+                              type: %ISOX.Schema.ComplexType{
                                 content: [
-                                  %Isox.Schema.Element{
+                                  %ISOX.Schema.Element{
                                     tag: "Sts",
-                                    type: %Isox.Schema.ComplexType{
+                                    type: %ISOX.Schema.ComplexType{
                                       content: [
-                                        %Isox.Schema.Choice{
+                                        %ISOX.Schema.Choice{
                                           options: [
-                                            %Isox.Schema.Element{
+                                            %ISOX.Schema.Element{
                                               tag: "Cd",
-                                              type: %Isox.Schema.SimpleType{
+                                              type: %ISOX.Schema.SimpleType{
                                                 base: "string",
                                                 pattern: nil,
                                                 enum: ["ACPT", "RJCT"],
@@ -171,19 +171,19 @@ defmodule Isox.Generated.Camt025.V1_0 do
                                     min: 1,
                                     max: 1
                                   },
-                                  %Isox.Schema.Element{
+                                  %ISOX.Schema.Element{
                                     tag: "StsRsn",
-                                    type: %Isox.Schema.ComplexType{
+                                    type: %ISOX.Schema.ComplexType{
                                       content: [
-                                        %Isox.Schema.Element{
+                                        %ISOX.Schema.Element{
                                           tag: "Rsn",
-                                          type: %Isox.Schema.ComplexType{
+                                          type: %ISOX.Schema.ComplexType{
                                             content: [
-                                              %Isox.Schema.Choice{
+                                              %ISOX.Schema.Choice{
                                                 options: [
-                                                  %Isox.Schema.Element{
+                                                  %ISOX.Schema.Element{
                                                     tag: "Prtry",
-                                                    type: %Isox.Schema.SimpleType{
+                                                    type: %ISOX.Schema.SimpleType{
                                                       base: "string",
                                                       pattern: nil,
                                                       enum: [
@@ -217,9 +217,9 @@ defmodule Isox.Generated.Camt025.V1_0 do
                                           min: 1,
                                           max: 1
                                         },
-                                        %Isox.Schema.Element{
+                                        %ISOX.Schema.Element{
                                           tag: "AddtlInf",
-                                          type: %Isox.Schema.SimpleType{
+                                          type: %ISOX.Schema.SimpleType{
                                             base: "string",
                                             pattern: nil,
                                             enum: nil,

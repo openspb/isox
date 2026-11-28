@@ -1,8 +1,8 @@
-defmodule Isox.GeneratorTest do
+defmodule ISOX.GeneratorTest do
   use ExUnit.Case, async: false
 
-  alias Isox.Generator
-  alias Isox.Xsd.{Compiler, Reader}
+  alias ISOX.Generator
+  alias ISOX.Xsd.{Compiler, Reader}
 
   @xsd_message """
   <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="https://exemplo/teste.001/1.0">
@@ -32,22 +32,22 @@ defmodule Isox.GeneratorTest do
 
   test "names deriva módulo e caminho do nome do arquivo" do
     assert Generator.names("pacs.008.spi.1.16") ==
-             {"Isox.Generated.Pacs008.V1_16", "pacs008/v1_16.ex"}
+             {"ISOX.Generated.PACS008.V1_16", "pacs008/v1_16.ex"}
 
     assert Generator.names("admi.002.spi.1.5") ==
-             {"Isox.Generated.Admi002.V1_5", "admi002/v1_5.ex"}
+             {"ISOX.Generated.ADMI002.V1_5", "admi002/v1_5.ex"}
 
     assert Generator.names("pain.013.spi.2.2") ==
-             {"Isox.Generated.Pain013.V2_2", "pain013/v2_2.ex"}
+             {"ISOX.Generated.PAIN013.V2_2", "pain013/v2_2.ex"}
   end
 
   test "head001_source gera um módulo que expõe o tipo dado" do
-    type = %Isox.Schema.SimpleType{base: "string"}
+    type = %ISOX.Schema.SimpleType{base: "string"}
     # Module.concat/2, não o alias direto, porque o módulo só passa a existir
     # depois do Code.eval_string/1 logo abaixo; um alias literal deixaria o
     # compilador avisar "função indefinida" sobre um módulo que ele vê (só
     # nesta análise estática) como gerado dinamicamente.
-    module = Module.concat(Isox.Generated, TestHead)
+    module = Module.concat(ISOX.Generated, TestHead)
 
     Code.eval_string(Generator.head001_source(inspect(module), type))
 
@@ -55,13 +55,13 @@ defmodule Isox.GeneratorTest do
   end
 
   test "o código gerado compila e faz parse/build de ponta a ponta" do
-    # o AppHdr do módulo gerado referencia sempre o Isox.Generated.Head001
+    # o AppHdr do módulo gerado referencia sempre o ISOX.Generated.HEAD001
     # de verdade (já compilado, a partir dos XSDs reais), não um substituto
     # de teste, para não depender de redefinir um módulo global.
     read_result = Reader.read_content(@xsd_message)
     root = Compiler.resolve_root(read_result)
 
-    module = Module.concat(Isox.Generated, TestGenerated)
+    module = Module.concat(ISOX.Generated, TestGenerated)
 
     source =
       Generator.message_source(inspect(module), root, read_result.namespace, "teste.spi.1.0")

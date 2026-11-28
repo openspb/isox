@@ -3,7 +3,7 @@ defmodule Mix.Tasks.Catalog.Gen do
 
   @moduledoc """
   Lê todos os `.xsd` de mensagem em `--xsd-dir` (exceto `xmldsig`, que não é
-  mensagem) e gera, em `--out`, um módulo `Isox.Generated.<Mensagem>.<Versao>`
+  mensagem) e gera, em `--out`, um módulo `ISOX.Generated.<Mensagem>.<Versao>`
   por arquivo, mais um módulo interno com o BAH (`head.001`), compartilhado
   entre todas as mensagens (ADR 0004).
 
@@ -16,8 +16,8 @@ defmodule Mix.Tasks.Catalog.Gen do
 
   use Mix.Task
 
-  alias Isox.Generator
-  alias Isox.Xsd.{Compiler, Reader}
+  alias ISOX.Generator
+  alias ISOX.Xsd.{Compiler, Reader}
 
   @impl Mix.Task
   def run(args) do

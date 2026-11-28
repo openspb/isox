@@ -1,4 +1,4 @@
-defmodule Isox.Xmldsig.Signer do
+defmodule ISOX.Xmldsig.Signer do
   @moduledoc """
   Núcleo do XMLDSig do Pix (Manual de Segurança do SFN Vol. II §3), comum
   aos dois perfis que o manual define: SPI, com três `<ds:Reference>`

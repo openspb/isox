@@ -6,7 +6,7 @@ defmodule Mix.Tasks.Xmldsig.Spike do
   servidor HTTP no caminho:
 
     1. montar e assinar uma pacs.008 pelo caminho de template canônico
-       (sem canonicalização no caminho quente, ver `Isox.Xmldsig.Signer`)
+       (sem canonicalização no caminho quente, ver `ISOX.Xmldsig.Signer`)
     2. parsear e verificar a assinatura de uma pacs.008 de entrada, com
        canonicalização real (não dá pra confiar que os bytes de terceiro
        já chegam canônicos)
@@ -23,8 +23,8 @@ defmodule Mix.Tasks.Xmldsig.Spike do
 
   use Mix.Task
 
-  alias Isox.Xmldsig.{Canonicalizer, Signer, Verifier}
-  alias Isox.Xmldsig.TestCA
+  alias ISOX.Xmldsig.{Canonicalizer, Signer, Verifier}
+  alias ISOX.Xmldsig.TestCA
 
   @impl Mix.Task
   def run(_args) do
@@ -92,7 +92,7 @@ defmodule Mix.Tasks.Xmldsig.Spike do
       ~s(</AppHdr>)
   end
 
-  # Escrito à mão em vez de vir de Isox.Pacs008.encode/3 só pra
+  # Escrito à mão em vez de vir de ISOX.PACS008.encode/3 só pra
   # manter este spike simples e autocontido; tamanho e profundidade
   # realistas de uma pacs.008 de verdade é o que importa pra medir custo
   # de canonicalização/assinatura, não o conteúdo exato dos campos.

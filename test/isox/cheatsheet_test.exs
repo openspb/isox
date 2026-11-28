@@ -1,4 +1,4 @@
-defmodule Isox.CheatsheetTest do
+defmodule ISOX.CheatsheetTest do
   @moduledoc """
   O cheatsheet é gerado do dicionário e versionado para o ExDoc ler. Se
   alguém muda o dicionário e esquece de regenerar, a página publicada
@@ -7,8 +7,8 @@ defmodule Isox.CheatsheetTest do
 
   use ExUnit.Case, async: true
 
-  alias Isox.Dictionary
-  alias Isox.Dictionary.Cheatsheet
+  alias ISOX.Dictionary
+  alias ISOX.Dictionary.Cheatsheet
 
   test "o arquivo versionado está em dia com o dicionário" do
     assert File.read!(Cheatsheet.path()) == Cheatsheet.render(),

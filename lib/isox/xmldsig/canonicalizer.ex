@@ -1,4 +1,4 @@
-defmodule Isox.Xmldsig.Canonicalizer do
+defmodule ISOX.Xmldsig.Canonicalizer do
   # Canonicalização XML exclusiva (http://www.w3.org/2001/10/xml-exc-c14n#,
   # ADR 0006), só o suficiente para o que o catálogo do SPI realmente usa:
   # sem comentários, sem instruções de processamento, sem xml:lang/
@@ -13,7 +13,7 @@ defmodule Isox.Xmldsig.Canonicalizer do
   # Usado internamente por Signer/Verifier. Não é API pública da lib.
   @moduledoc false
 
-  import Isox.Xmldsig.Xml
+  import ISOX.Xmldsig.Xml
 
   @doc "Decodifica e canonicaliza um XML completo, a partir do elemento raiz."
   @spec canonicalize(binary()) :: binary()

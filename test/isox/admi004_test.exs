@@ -1,7 +1,7 @@
-defmodule Isox.Admi004Test do
+defmodule ISOX.Admi004Test do
   use ExUnit.Case, async: true
 
-  alias Isox.{Admi004, AppHdr}
+  alias ISOX.{ADMI004, AppHdr}
 
   @header %AppHdr{
     from_ispb: "00000000",
@@ -11,23 +11,23 @@ defmodule Isox.Admi004Test do
   }
 
   test "monta e volta pra struct" do
-    message = %Admi004{description: "mudança da data contábil às 20h"}
+    message = %ADMI004{description: "mudança da data contábil às 20h"}
 
-    assert {:ok, xml} = Admi004.encode(message, @header, :v1_2)
-    assert {:ok, de_volta, :v1_2} = Admi004.decode(xml)
+    assert {:ok, xml} = ADMI004.encode(message, @header, :v1_2)
+    assert {:ok, de_volta, :v1_2} = ADMI004.decode(xml)
     assert de_volta.description == message.description
     assert xml =~ "<EvtCd>SPI</EvtCd>"
   end
 
   test "descrição ausente é rejeitada antes de montar XML" do
-    assert {:error, reason} = Admi004.encode(%Admi004{}, @header, :v1_2)
+    assert {:error, reason} = ADMI004.encode(%ADMI004{}, @header, :v1_2)
     assert reason =~ "description"
   end
 
   test "descrição com mais de 1000 caracteres é rejeitada" do
-    message = %Admi004{description: String.duplicate("a", 1001)}
+    message = %ADMI004{description: String.duplicate("a", 1001)}
 
-    assert {:error, reason} = Admi004.encode(message, @header, :v1_2)
+    assert {:error, reason} = ADMI004.encode(message, @header, :v1_2)
     assert reason =~ "1000"
   end
 
@@ -37,6 +37,6 @@ defmodule Isox.Admi004Test do
     <Envelope xmlns="https://www.bcb.gov.br/pi/admi.004/1.2"><Nada/></Envelope>
     """
 
-    assert {:error, _reason} = Admi004.decode(outro_xml)
+    assert {:error, _reason} = ADMI004.decode(outro_xml)
   end
 end

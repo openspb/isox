@@ -1,12 +1,12 @@
-defmodule Isox.Camt052 do
+defmodule ISOX.CAMT052 do
   @moduledoc """
-  Relação de lançamentos da Conta PI: a resposta a uma `Isox.Camt060` que
+  Relação de lançamentos da Conta PI: a resposta a uma `ISOX.CAMT060` que
   pediu `REL`, `TRD` ou `TRT`.
 
   Versão 1.3. O perfil do BCB é enxuto de propósito: esta mensagem não
   traz lançamento nenhum, traz a contagem (`nb_of_ntries`) e o hash do
   arquivo gerado (`addtl_rpt_inf`). O arquivo em si vem pela interface de
-  arquivos, e o detalhe de um lançamento específico é a `Isox.Camt054`.
+  arquivos, e o detalhe de um lançamento específico é a `ISOX.CAMT054`.
 
   ## Lote
 
@@ -14,11 +14,11 @@ defmodule Isox.Camt052 do
   caminho comum é 1, mas `encode/3` aceita uma mensagem ou uma lista, e
   `decode/1` devolve uma struct ou uma lista, conforme o XML.
 
-  #{Isox.Dictionary.doc(__MODULE__)}
+  #{ISOX.Dictionary.doc(__MODULE__)}
   """
 
-  alias Isox.AppHdr
-  alias Isox.Generated.Camt052.V1_3
+  alias ISOX.AppHdr
+  alias ISOX.Generated.CAMT052.V1_3
 
   @type version :: :v1_3
 
@@ -77,7 +77,7 @@ defmodule Isox.Camt052 do
   """
   @spec decode(binary()) :: {:ok, t() | [t(), ...], version()} | {:error, term()}
   def decode(xml) when is_binary(xml) do
-    with {:ok, module, term} <- Isox.Registry.decode(xml),
+    with {:ok, module, term} <- ISOX.Registry.decode(xml),
          {:ok, version} <- version_for(module),
          {:ok, message_or_messages} <- struct_from_term(term) do
       {:ok, message_or_messages, version}

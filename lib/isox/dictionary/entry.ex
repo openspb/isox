@@ -1,4 +1,4 @@
-defmodule Isox.Dictionary.Entry do
+defmodule ISOX.Dictionary.Entry do
   @moduledoc """
   Uma entrada do dicionário: tudo que se sabe sobre um campo de uma
   mensagem.
@@ -13,7 +13,7 @@ defmodule Isox.Dictionary.Entry do
   planilha, nos manuais e nas mensagens de erro.
 
   `within` marca campo que não fica solto na struct e sim dentro de uma lista
-  de mapas, como cada saldo de `Isox.Camt053`. Nesse caso `within` aponta o
+  de mapas, como cada saldo de `ISOX.CAMT053`. Nesse caso `within` aponta o
   campo da struct que carrega a lista.
   """
 

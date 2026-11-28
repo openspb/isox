@@ -1,10 +1,10 @@
-defmodule Isox.Xmldsig.SignatureRoundTripTest do
+defmodule ISOX.Xmldsig.SignatureRoundTripTest do
   use ExUnit.Case, async: true
 
   require Record
 
-  alias Isox.Xmldsig.{Signer, Verifier}
-  alias Isox.Xmldsig.TestCA
+  alias ISOX.Xmldsig.{Signer, Verifier}
+  alias ISOX.Xmldsig.TestCA
 
   Record.defrecordp(
     :otp_certificate,

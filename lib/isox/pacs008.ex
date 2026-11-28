@@ -1,9 +1,9 @@
-defmodule Isox.Pacs008 do
+defmodule ISOX.PACS008 do
   @moduledoc """
   Ordem de crédito: a mensagem que move o dinheiro de um Pix.
 
   O participante do pagador manda uma pacs.008 ao SPI, e o SPI responde com
-  uma `Isox.Pacs002` dizendo se liquidou ou rejeitou. Os dois lados se
+  uma `ISOX.PACS002` dizendo se liquidou ou rejeitou. Os dois lados se
   amarram pelo `end_to_end_id`.
 
   Versões 1.15 e 1.16 (ADR 0002). A struct dá nome a cada campo, em vez do
@@ -35,11 +35,11 @@ defmodule Isox.Pacs008 do
   nenhuma. O motor de codec sozinho não valida nada: ele confia no termo que
   recebe.
 
-  #{Isox.Dictionary.doc(__MODULE__)}
+  #{ISOX.Dictionary.doc(__MODULE__)}
   """
 
-  alias Isox.AppHdr
-  alias Isox.Generated.Pacs008.{V1_15, V1_16}
+  alias ISOX.AppHdr
+  alias ISOX.Generated.PACS008.{V1_15, V1_16}
 
   @type version :: :v1_15 | :v1_16
 
@@ -164,7 +164,7 @@ defmodule Isox.Pacs008 do
   """
   @spec decode(binary()) :: {:ok, t() | [t(), ...], version()} | {:error, term()}
   def decode(xml) when is_binary(xml) do
-    with {:ok, module, term} <- Isox.Registry.decode(xml),
+    with {:ok, module, term} <- ISOX.Registry.decode(xml),
          {:ok, version} <- version_for(module),
          {:ok, message_or_messages} <- struct_from_term(term) do
       {:ok, message_or_messages, version}

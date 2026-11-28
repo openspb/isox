@@ -1,4 +1,4 @@
-defmodule Isox.Reda017 do
+defmodule ISOX.REDA017 do
   @moduledoc """
   Relatório de dados de participante.
 
@@ -8,15 +8,15 @@ defmodule Isox.Reda017 do
   No perfil do SPI, o que ele carrega é o prazo de confirmação de
   encerramento: as 24 horas que o liquidante atual tem para confirmar o
   fim do relacionamento com um indireto para quem há novo pedido de
-  registro em suspenso. É o outro lado do `"QUED"` da `Isox.Reda016`.
+  registro em suspenso. É o outro lado do `"QUED"` da `ISOX.REDA016`.
 
   `MktSpcfcAttr.Nm` tem valor único (`"PRAZOCONFI"`) e fica fixo.
 
-  #{Isox.Dictionary.doc(__MODULE__)}
+  #{ISOX.Dictionary.doc(__MODULE__)}
   """
 
-  alias Isox.AppHdr
-  alias Isox.Generated.Reda017.V1_2
+  alias ISOX.AppHdr
+  alias ISOX.Generated.REDA017.V1_2
 
   @type version :: :v1_2
 
@@ -76,7 +76,7 @@ defmodule Isox.Reda017 do
   @doc "Decodifica um XML de reda.017 de volta para a struct."
   @spec decode(binary()) :: {:ok, t(), version()} | {:error, term()}
   def decode(xml) when is_binary(xml) do
-    case Isox.Registry.decode(xml) do
+    case ISOX.Registry.decode(xml) do
       {:ok, module, term} ->
         case Map.fetch(@version_by_module, module) do
           {:ok, version} ->

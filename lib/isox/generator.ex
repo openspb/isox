@@ -1,18 +1,18 @@
-defmodule Isox.Generator do
+defmodule ISOX.Generator do
   # Emite, a partir do schema já resolvido (Xsd.Compiler), o texto-fonte de
-  # um módulo Isox.Generated.<Mensagem>.<Versao> (ADR 0004).
+  # um módulo ISOX.Generated.<Mensagem>.<Versao> (ADR 0004).
   #
   # O AppHdr (BAH, head.001) é idêntico em todo XSD do catálogo. Em vez de
   # embutir uma cópia por mensagem, o módulo gerado referencia
-  # Isox.Generated.Head001.type/0 em tempo de execução.
+  # ISOX.Generated.HEAD001.type/0 em tempo de execução.
   #
   # Suporte de mix catalog.gen. Não é API pública da lib.
   @moduledoc false
 
-  alias Isox.Schema.Element
+  alias ISOX.Schema.Element
 
   @doc """
-  Nome do módulo (ex.: Isox.Generated.Pacs008.V1_16, como string
+  Nome do módulo (ex.: ISOX.Generated.PACS008.V1_16, como string
   com o prefixo `Elixir.`) e o caminho relativo (`pacs008/v1_16.ex`), a
   partir do nome do arquivo XSD (ex.: `"pacs.008.spi.1.16"`).
   """
@@ -20,10 +20,10 @@ defmodule Isox.Generator do
   def names(filename_without_extension) do
     [message, version] = String.split(filename_without_extension, ".spi.", parts: 2)
 
-    message_module = message |> String.split(".") |> Enum.map_join(&String.capitalize/1)
+    message_module = message |> String.split(".") |> Enum.map_join(&String.upcase/1)
     version_module = "V" <> String.replace(version, ".", "_")
 
-    module = "Isox.Generated.#{message_module}.#{version_module}"
+    module = "ISOX.Generated.#{message_module}.#{version_module}"
     path = "#{Macro.underscore(message_module)}/v#{String.replace(version, ".", "_")}.ex"
 
     {module, path}
@@ -47,15 +47,15 @@ defmodule Isox.Generator do
     defmodule #{module} do
       @moduledoc false
 
-      alias Isox.Xml.Codec
+      alias ISOX.Xml.Codec
 
       def namespace, do: #{inspect(namespace)}
       def msg_def_idr, do: #{inspect(msg_def_idr)}
 
       def schema do
-        %Isox.Schema.Element{
+        %ISOX.Schema.Element{
           tag: "Envelope",
-          type: %Isox.Schema.ComplexType{
+          type: %ISOX.Schema.ComplexType{
             content: [
               #{app_hdr_source(app_hdr)},
               #{inspect(document, limit: :infinity, printable_limit: :infinity)}
@@ -71,8 +71,8 @@ defmodule Isox.Generator do
   end
 
   @doc "Texto-fonte do módulo do BAH, a partir do tipo já resolvido do AppHdr."
-  @spec head001_source(String.t(), Isox.Schema.element_type()) :: String.t()
-  def head001_source(module \\ "Isox.Generated.Head001", type) do
+  @spec head001_source(String.t(), ISOX.Schema.element_type()) :: String.t()
+  def head001_source(module \\ "ISOX.Generated.HEAD001", type) do
     """
     defmodule #{module} do
       @moduledoc false
@@ -83,6 +83,6 @@ defmodule Isox.Generator do
   end
 
   defp app_hdr_source(%Element{tag: tag, min: min, max: max}) do
-    "%Isox.Schema.Element{tag: #{inspect(tag)}, type: Isox.Generated.Head001.type(), min: #{inspect(min)}, max: #{inspect(max)}}"
+    "%ISOX.Schema.Element{tag: #{inspect(tag)}, type: ISOX.Generated.HEAD001.type(), min: #{inspect(min)}, max: #{inspect(max)}}"
   end
 end

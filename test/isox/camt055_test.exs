@@ -1,7 +1,7 @@
-defmodule Isox.Camt055Test do
+defmodule ISOX.Camt055Test do
   use ExUnit.Case, async: true
 
-  alias Isox.{AppHdr, Camt055}
+  alias ISOX.{AppHdr, CAMT055}
 
   @agora DateTime.utc_now() |> DateTime.truncate(:millisecond)
 
@@ -12,7 +12,7 @@ defmodule Isox.Camt055Test do
     created_at: @agora
   }
 
-  @message %Camt055{
+  @message %CAMT055{
     assgnmt_id: "M123456780123456789abcdefghijklm",
     created_at: @agora,
     assgnr_ispb: "11111111",
@@ -27,14 +27,14 @@ defmodule Isox.Camt055Test do
   }
 
   test "monta e volta pra struct" do
-    assert {:ok, xml} = Camt055.encode(@message, @header, :v1_1)
-    assert {:ok, de_volta, :v1_1} = Camt055.decode(xml)
+    assert {:ok, xml} = CAMT055.encode(@message, @header, :v1_1)
+    assert {:ok, de_volta, :v1_1} = CAMT055.decode(xml)
     assert de_volta == @message
   end
 
   test "campo obrigatório ausente é rejeitado antes de montar XML" do
     message = %{@message | orgnl_end_to_end_id: nil}
-    assert {:error, reason} = Camt055.encode(message, @header, :v1_1)
+    assert {:error, reason} = CAMT055.encode(message, @header, :v1_1)
     assert reason =~ "orgnl_end_to_end_id"
   end
 
@@ -44,6 +44,6 @@ defmodule Isox.Camt055Test do
     <Envelope xmlns="https://www.bcb.gov.br/pi/camt.055/1.1"><Nada/></Envelope>
     """
 
-    assert {:error, _reason} = Camt055.decode(outro_xml)
+    assert {:error, _reason} = CAMT055.decode(outro_xml)
   end
 end

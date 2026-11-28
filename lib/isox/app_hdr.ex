@@ -1,4 +1,4 @@
-defmodule Isox.AppHdr do
+defmodule ISOX.AppHdr do
   @moduledoc """
   BAH (`head.001`): o cabeçalho que toda mensagem do catálogo carrega
   (Manual VIII).
@@ -7,10 +7,10 @@ defmodule Isox.AppHdr do
   mesmo jeito. Só o `Document` muda de uma para outra.
 
   `Sgntr` sai sempre vazio deste módulo. A assinatura é montada à parte,
-  por `Isox.sign/4`, e o codec trata `<Sgntr>` como opaco (ADR 0003, ADR
+  por `ISOX.sign/4`, e o codec trata `<Sgntr>` como opaco (ADR 0003, ADR
   0006).
 
-  #{Isox.Dictionary.doc(__MODULE__)}
+  #{ISOX.Dictionary.doc(__MODULE__)}
   """
 
   defstruct [:from_ispb, :to_ispb, :biz_msg_idr, :created_at]

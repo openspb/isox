@@ -1,7 +1,7 @@
-defmodule Isox.Admi002Test do
+defmodule ISOX.Admi002Test do
   use ExUnit.Case, async: true
 
-  alias Isox.{Admi002, AppHdr}
+  alias ISOX.{ADMI002, AppHdr}
 
   @agora DateTime.utc_now() |> DateTime.truncate(:millisecond)
 
@@ -12,14 +12,14 @@ defmodule Isox.Admi002Test do
     created_at: @agora
   }
 
-  @message %Admi002{
+  @message %ADMI002{
     ref: 24 |> :crypto.strong_rand_bytes() |> Base.encode64(),
     rjctg_pty_rsn: "XML malformado"
   }
 
   test "monta e volta pra struct, só com o obrigatório" do
-    assert {:ok, xml} = Admi002.encode(@message, @header, :v1_5)
-    assert {:ok, message, :v1_5} = Admi002.decode(xml)
+    assert {:ok, xml} = ADMI002.encode(@message, @header, :v1_5)
+    assert {:ok, message, :v1_5} = ADMI002.decode(xml)
 
     assert message.ref == @message.ref
     assert message.rjctg_pty_rsn == @message.rjctg_pty_rsn
@@ -31,8 +31,8 @@ defmodule Isox.Admi002Test do
     resource_id = 24 |> :crypto.strong_rand_bytes() |> Base.encode64()
     message = %{@message | ref: resource_id}
 
-    assert {:ok, xml} = Admi002.encode(message, @header, :v1_5)
-    assert {:ok, de_volta, :v1_5} = Admi002.decode(xml)
+    assert {:ok, xml} = ADMI002.encode(message, @header, :v1_5)
+    assert {:ok, de_volta, :v1_5} = ADMI002.decode(xml)
     assert de_volta.ref == resource_id
   end
 
@@ -45,8 +45,8 @@ defmodule Isox.Admi002Test do
         addtl_data: "detalhe extra pra depuração"
     }
 
-    assert {:ok, xml} = Admi002.encode(message, @header, :v1_5)
-    assert {:ok, de_volta, :v1_5} = Admi002.decode(xml)
+    assert {:ok, xml} = ADMI002.encode(message, @header, :v1_5)
+    assert {:ok, de_volta, :v1_5} = ADMI002.decode(xml)
 
     assert de_volta.rjctn_dt_tm == @agora
     assert de_volta.err_lctn == message.err_lctn
@@ -57,7 +57,7 @@ defmodule Isox.Admi002Test do
   test "campo obrigatório ausente é rejeitado antes de montar XML" do
     message = %{@message | rjctg_pty_rsn: nil}
 
-    assert {:error, reason} = Admi002.encode(message, @header, :v1_5)
+    assert {:error, reason} = ADMI002.encode(message, @header, :v1_5)
     assert reason =~ "rjctg_pty_rsn"
   end
 
@@ -67,6 +67,6 @@ defmodule Isox.Admi002Test do
     <Envelope xmlns="https://www.bcb.gov.br/pi/admi.002/1.5"><Nada/></Envelope>
     """
 
-    assert {:error, _reason} = Admi002.decode(outro_xml)
+    assert {:error, _reason} = ADMI002.decode(outro_xml)
   end
 end

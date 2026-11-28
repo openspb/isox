@@ -1,7 +1,7 @@
-defmodule Isox.Trck002Test do
+defmodule ISOX.Trck002Test do
   use ExUnit.Case, async: true
 
-  alias Isox.{AppHdr, Trck002}
+  alias ISOX.{AppHdr, TRCK002}
 
   @agora DateTime.utc_now() |> DateTime.truncate(:millisecond)
 
@@ -12,7 +12,7 @@ defmodule Isox.Trck002Test do
     created_at: @agora
   }
 
-  @message %Trck002{
+  @message %TRCK002{
     msg_id: "M123456780123456789abcdefghijklm",
     created_at: @agora,
     end_to_end_id: "E12345678202609121030abcdefghijk",
@@ -31,8 +31,8 @@ defmodule Isox.Trck002Test do
   }
 
   test "monta e volta pra struct, só com o obrigatório" do
-    assert {:ok, xml} = Trck002.encode(@message, @header, :v1_1)
-    assert {:ok, de_volta, :v1_1} = Trck002.decode(xml)
+    assert {:ok, xml} = TRCK002.encode(@message, @header, :v1_1)
+    assert {:ok, de_volta, :v1_1} = TRCK002.decode(xml)
 
     assert de_volta.end_to_end_id == @message.end_to_end_id
     assert de_volta.pmt_scnro_prtry == "BOK1"
@@ -43,39 +43,39 @@ defmodule Isox.Trck002Test do
   test "com InstrId (devolução), mantém lcl_instrm MANU e sem chave" do
     message = %{@message | instr_id: "D12345678202609121030abcdefghijk"}
 
-    assert {:ok, xml} = Trck002.encode(message, @header, :v1_1)
-    assert {:ok, de_volta, :v1_1} = Trck002.decode(xml)
+    assert {:ok, xml} = TRCK002.encode(message, @header, :v1_1)
+    assert {:ok, de_volta, :v1_1} = TRCK002.decode(xml)
     assert de_volta.instr_id == message.instr_id
   end
 
   test "com chave do recebedor (lcl_instrm que exige Prxy), opcional" do
     message = %{@message | lcl_instrm: "DICT", cdtr_acct_proxy: "fulano@example.com"}
 
-    assert {:ok, xml} = Trck002.encode(message, @header, :v1_1)
-    assert {:ok, de_volta, :v1_1} = Trck002.decode(xml)
+    assert {:ok, xml} = TRCK002.encode(message, @header, :v1_1)
+    assert {:ok, de_volta, :v1_1} = TRCK002.decode(xml)
     assert de_volta.cdtr_acct_proxy == "fulano@example.com"
   end
 
   test "cdtr_acct_proxy preenchido com lcl_instrm MANU/AUTO é rejeitado" do
     message = %{@message | lcl_instrm: "MANU", cdtr_acct_proxy: "fulano@example.com"}
-    assert {:error, reason} = Trck002.encode(message, @header, :v1_1)
+    assert {:error, reason} = TRCK002.encode(message, @header, :v1_1)
     assert reason =~ "cdtr_acct_proxy"
 
     message = %{@message | lcl_instrm: "AUTO", cdtr_acct_proxy: "fulano@example.com"}
-    assert {:error, _reason} = Trck002.encode(message, @header, :v1_1)
+    assert {:error, _reason} = TRCK002.encode(message, @header, :v1_1)
   end
 
   test "cdtr_acct_proxy ausente com lcl_instrm que exige chave é rejeitado" do
     for lcl_instrm <- ["DICT", "QRDN", "QRES", "APDN", "APES", "INIC"] do
       message = %{@message | lcl_instrm: lcl_instrm, cdtr_acct_proxy: nil}
-      assert {:error, reason} = Trck002.encode(message, @header, :v1_1)
+      assert {:error, reason} = TRCK002.encode(message, @header, :v1_1)
       assert reason =~ "cdtr_acct_proxy"
     end
   end
 
   test "cdtr_acct_type SLRY é rejeitado (Conta-Salário não recebe pagamentos)" do
     message = %{@message | cdtr_acct_type: "SLRY"}
-    assert {:error, reason} = Trck002.encode(message, @header, :v1_1)
+    assert {:error, reason} = TRCK002.encode(message, @header, :v1_1)
     assert reason =~ "SLRY"
   end
 
@@ -86,13 +86,13 @@ defmodule Isox.Trck002Test do
         lcl_instrm: "AUTO"
     }
 
-    assert {:error, reason} = Trck002.encode(message, @header, :v1_1)
+    assert {:error, reason} = TRCK002.encode(message, @header, :v1_1)
     assert reason =~ "MANU"
   end
 
   test "campo obrigatório ausente é rejeitado antes de montar XML" do
     message = %{@message | dbtr_cpf_cnpj: nil}
-    assert {:error, reason} = Trck002.encode(message, @header, :v1_1)
+    assert {:error, reason} = TRCK002.encode(message, @header, :v1_1)
     assert reason =~ "dbtr_cpf_cnpj"
   end
 
@@ -102,6 +102,6 @@ defmodule Isox.Trck002Test do
     <Envelope xmlns="https://www.bcb.gov.br/pi/trck.002/1.1"><Nada/></Envelope>
     """
 
-    assert {:error, _reason} = Trck002.decode(outro_xml)
+    assert {:error, _reason} = TRCK002.decode(outro_xml)
   end
 end

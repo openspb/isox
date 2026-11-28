@@ -1,7 +1,7 @@
-defmodule Isox.Reda022Test do
+defmodule ISOX.Reda022Test do
   use ExUnit.Case, async: true
 
-  alias Isox.{AppHdr, Reda022}
+  alias ISOX.{AppHdr, REDA022}
 
   @header %AppHdr{
     from_ispb: "00000000",
@@ -35,7 +35,7 @@ defmodule Isox.Reda022Test do
   # validação de round-trip, não documentado no dump da árvore): todo
   # teste usa os 4 tipos juntos, como o exemplo oficial faz.
   defp message(mod) do
-    %Reda022{
+    %REDA022{
       msg_id: "M123456780123456789abcdefghijklm",
       created_at: DateTime.utc_now() |> DateTime.truncate(:millisecond),
       ispb: "11111111",
@@ -46,8 +46,8 @@ defmodule Isox.Reda022Test do
   test "as 4 modificações, monta e volta pra struct sem perder nenhum campo" do
     mod = [@contact, @director, @tech_adr, @mkt_spcfc_attr]
 
-    assert {:ok, xml} = Reda022.encode(message(mod), @header, :v1_4)
-    assert {:ok, de_volta, :v1_4} = Reda022.decode(xml)
+    assert {:ok, xml} = REDA022.encode(message(mod), @header, :v1_4)
+    assert {:ok, de_volta, :v1_4} = REDA022.decode(xml)
 
     assert de_volta.mod == mod
     assert xml =~ "<Nm>Fulano Diretor de Tal</Nm>"
@@ -55,19 +55,19 @@ defmodule Isox.Reda022Test do
   end
 
   test "menos de 4 modificações é rejeitado (Mod exige exatamente 4 no schema real)" do
-    assert {:error, reason} = Reda022.encode(message([@contact]), @header, :v1_4)
+    assert {:error, reason} = REDA022.encode(message([@contact]), @header, :v1_4)
     assert reason =~ "mod"
   end
 
   test "mais de 4 modificações é rejeitado" do
     mod = [@contact, @director, @tech_adr, @mkt_spcfc_attr, @tech_adr]
-    assert {:error, reason} = Reda022.encode(message(mod), @header, :v1_4)
+    assert {:error, reason} = REDA022.encode(message(mod), @header, :v1_4)
     assert reason =~ "mod"
   end
 
   test "4 modificações mas com tipo repetido (faltando algum) é rejeitado" do
     mod = [@contact, @contact, @tech_adr, @mkt_spcfc_attr]
-    assert {:error, reason} = Reda022.encode(message(mod), @header, :v1_4)
+    assert {:error, reason} = REDA022.encode(message(mod), @header, :v1_4)
     assert reason =~ "mod"
   end
 
@@ -75,7 +75,7 @@ defmodule Isox.Reda022Test do
     contact_errado = %{@contact | rspnsblty: "DIRETORPSP"}
     mod = [contact_errado, @director, @tech_adr, @mkt_spcfc_attr]
 
-    assert {:error, reason} = Reda022.encode(message(mod), @header, :v1_4)
+    assert {:error, reason} = REDA022.encode(message(mod), @header, :v1_4)
     assert reason =~ "rspnsblty"
   end
 
@@ -83,7 +83,7 @@ defmodule Isox.Reda022Test do
     director_errado = %{@director | rspnsblty: "CONTATOPSP"}
     mod = [@contact, director_errado, @tech_adr, @mkt_spcfc_attr]
 
-    assert {:error, reason} = Reda022.encode(message(mod), @header, :v1_4)
+    assert {:error, reason} = REDA022.encode(message(mod), @header, :v1_4)
     assert reason =~ "rspnsblty"
   end
 
@@ -93,7 +93,7 @@ defmodule Isox.Reda022Test do
     <Envelope xmlns="https://www.bcb.gov.br/pi/reda.022/1.4"><Nada/></Envelope>
     """
 
-    assert {:error, _reason} = Reda022.decode(outro_xml)
+    assert {:error, _reason} = REDA022.decode(outro_xml)
   end
 
   @example_path (case System.get_env("CATALOGO_SPI_DIR") do
@@ -103,7 +103,7 @@ defmodule Isox.Reda022Test do
 
   if @example_path && File.exists?(@example_path) do
     test "parseia o exemplo oficial real, com os dois ramos ambíguos de CtctDtls" do
-      assert {:ok, message, :v1_4} = Reda022.decode(File.read!(@example_path))
+      assert {:ok, message, :v1_4} = REDA022.decode(File.read!(@example_path))
 
       assert [contact, director, tech_adr, cpf] = message.mod
       assert contact.type == :contact

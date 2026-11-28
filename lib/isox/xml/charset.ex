@@ -1,4 +1,4 @@
-defmodule Isox.Xml.Charset do
+defmodule ISOX.Xml.Charset do
   # Conjunto de caracteres aceito pelo catálogo do BCB (seção "Codificação
   # das Mensagens"): UTF-8, restrito a Basic Latin e Latin-1 Supplement
   # sem os controles C0 e C1, exceto tab, LF, CR e NEL (#x85):

@@ -1,9 +1,9 @@
-defmodule Isox.Dictionary.Pain012 do
+defmodule ISOX.Dictionary.PAIN012 do
   @moduledoc false
 
-  import Isox.Dictionary.Builder
+  import ISOX.Dictionary.Builder
 
-  alias Isox.Dictionary.Entry
+  alias ISOX.Dictionary.Entry
 
   @orgnl "MndtAccptncRpt/UndrlygAccptncDtls/OrgnlMndt/OrgnlMndt"
 

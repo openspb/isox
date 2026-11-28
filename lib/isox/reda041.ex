@@ -1,4 +1,4 @@
-defmodule Isox.Reda041 do
+defmodule ISOX.REDA041 do
   @moduledoc """
   Aviso de mudança no cadastro de um participante.
 
@@ -14,11 +14,11 @@ defmodule Isox.Reda041 do
   verdade, não simplificada para um item. `encode/3` não precisa validar o
   limite: o round-trip do `confirm/2` já rejeita 0 ou mais de 3.
 
-  #{Isox.Dictionary.doc(__MODULE__)}
+  #{ISOX.Dictionary.doc(__MODULE__)}
   """
 
-  alias Isox.AppHdr
-  alias Isox.Generated.Reda041.V1_7
+  alias ISOX.AppHdr
+  alias ISOX.Generated.REDA041.V1_7
 
   @type version :: :v1_7
 
@@ -58,7 +58,7 @@ defmodule Isox.Reda041 do
   @doc "Decodifica um XML de reda.041 de volta para a struct."
   @spec decode(binary()) :: {:ok, t(), version()} | {:error, term()}
   def decode(xml) when is_binary(xml) do
-    case Isox.Registry.decode(xml) do
+    case ISOX.Registry.decode(xml) do
       {:ok, module, term} ->
         case Map.fetch(@version_by_module, module) do
           {:ok, version} -> {:ok, struct_from_term(term), version}

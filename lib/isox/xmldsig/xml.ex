@@ -1,4 +1,4 @@
-defmodule Isox.Xmldsig.Xml do
+defmodule ISOX.Xmldsig.Xml do
   @moduledoc false
 
   require Record

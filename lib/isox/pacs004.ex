@@ -1,11 +1,11 @@
-defmodule Isox.Pacs004 do
+defmodule ISOX.PACS004 do
   @moduledoc """
   Devolução: a ordem que faz o dinheiro de um Pix já liquidado voltar.
 
   Versão 1.5. Aponta o pagamento original por `orgnl_end_to_end_id`, e
   ganha identificador próprio em `rtr_id`, que segue o mesmo formato do
   idFimAFim mas começa com `D` em vez de `E`. A resposta é uma
-  `Isox.Pacs002`.
+  `ISOX.PACS002`.
 
   Devolução parcial é permitida, então `value` pode ser menor que o
   original. Maior, não, e a soma das devoluções também não pode passar do
@@ -22,11 +22,11 @@ defmodule Isox.Pacs004 do
   aceita uma mensagem ou uma lista, e `decode/1` devolve uma struct ou uma
   lista, conforme o XML.
 
-  #{Isox.Dictionary.doc(__MODULE__)}
+  #{ISOX.Dictionary.doc(__MODULE__)}
   """
 
-  alias Isox.AppHdr
-  alias Isox.Generated.Pacs004.V1_5
+  alias ISOX.AppHdr
+  alias ISOX.Generated.PACS004.V1_5
 
   @type version :: :v1_5
 
@@ -112,7 +112,7 @@ defmodule Isox.Pacs004 do
   """
   @spec decode(binary()) :: {:ok, t() | [t(), ...], version()} | {:error, term()}
   def decode(xml) when is_binary(xml) do
-    with {:ok, module, term} <- Isox.Registry.decode(xml),
+    with {:ok, module, term} <- ISOX.Registry.decode(xml),
          {:ok, version} <- version_for(module),
          {:ok, message_or_messages} <- struct_from_term(term) do
       {:ok, message_or_messages, version}

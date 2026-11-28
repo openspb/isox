@@ -1,7 +1,7 @@
-defmodule Isox.Pain014Test do
+defmodule ISOX.Pain014Test do
   use ExUnit.Case, async: true
 
-  alias Isox.{AppHdr, Pain014}
+  alias ISOX.{AppHdr, PAIN014}
 
   @agora DateTime.utc_now() |> DateTime.truncate(:millisecond)
 
@@ -12,7 +12,7 @@ defmodule Isox.Pain014Test do
     created_at: @agora
   }
 
-  @message %Pain014{
+  @message %PAIN014{
     msg_id: "M123456780123456789abcdefghijklm",
     created_at: @agora,
     orgnl_pmt_inf_id: "PMTINF001",
@@ -24,8 +24,8 @@ defmodule Isox.Pain014Test do
   }
 
   test "aceite, sem reason, monta e volta pra struct" do
-    assert {:ok, xml} = Pain014.encode(@message, @header, :v2_4)
-    assert {:ok, de_volta, :v2_4} = Pain014.decode(xml)
+    assert {:ok, xml} = PAIN014.encode(@message, @header, :v2_4)
+    assert {:ok, de_volta, :v2_4} = PAIN014.decode(xml)
 
     assert de_volta.orgnl_end_to_end_id == @message.orgnl_end_to_end_id
     assert de_volta.tx_sts == "ACSP"
@@ -37,15 +37,15 @@ defmodule Isox.Pain014Test do
   test "rejeição com reason, e 2.3 também funciona" do
     message = %{@message | tx_sts: "RJCT", rsn_prtry: "AC05"}
 
-    assert {:ok, xml} = Pain014.encode(message, @header, :v2_3)
-    assert {:ok, de_volta, :v2_3} = Pain014.decode(xml)
+    assert {:ok, xml} = PAIN014.encode(message, @header, :v2_3)
+    assert {:ok, de_volta, :v2_3} = PAIN014.decode(xml)
     assert de_volta.tx_sts == "RJCT"
     assert de_volta.rsn_prtry == "AC05"
   end
 
   test "campo obrigatório ausente é rejeitado antes de montar XML" do
     message = %{@message | dbtr_dcsn_dt_tm: nil}
-    assert {:error, reason} = Pain014.encode(message, @header, :v2_4)
+    assert {:error, reason} = PAIN014.encode(message, @header, :v2_4)
     assert reason =~ "dbtr_dcsn_dt_tm"
   end
 
@@ -55,20 +55,20 @@ defmodule Isox.Pain014Test do
     <Envelope xmlns="https://www.bcb.gov.br/pi/pain.014/2.4"><Nada/></Envelope>
     """
 
-    assert {:error, _reason} = Pain014.decode(outro_xml)
+    assert {:error, _reason} = PAIN014.decode(outro_xml)
   end
 
   test "ACSP com rsn_prtry preenchido é rejeitado" do
     message = %{@message | tx_sts: "ACSP", rsn_prtry: "AC05"}
 
-    assert {:error, reason} = Pain014.encode(message, @header, :v2_4)
+    assert {:error, reason} = PAIN014.encode(message, @header, :v2_4)
     assert reason =~ "rsn_prtry"
   end
 
   test "RJCT sem rsn_prtry é rejeitado" do
     message = %{@message | tx_sts: "RJCT", rsn_prtry: nil}
 
-    assert {:error, reason} = Pain014.encode(message, @header, :v2_4)
+    assert {:error, reason} = PAIN014.encode(message, @header, :v2_4)
     assert reason =~ "rsn_prtry"
   end
 end

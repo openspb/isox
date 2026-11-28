@@ -1,9 +1,9 @@
-defmodule Isox.Dictionary.Pain013 do
+defmodule ISOX.Dictionary.PAIN013 do
   @moduledoc false
 
-  import Isox.Dictionary.Builder
+  import ISOX.Dictionary.Builder
 
-  alias Isox.Dictionary.Entry
+  alias ISOX.Dictionary.Entry
 
   @pmt "CdtrPmtActvtnReq/PmtInf"
   @tx "#{@pmt}/CdtTrfTx"

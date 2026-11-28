@@ -1,4 +1,4 @@
-defmodule Isox.Xml.Records do
+defmodule ISOX.Xml.Records do
   @moduledoc false
 
   require Record

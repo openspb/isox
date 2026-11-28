@@ -1,0 +1,576 @@
+# Mensagens do catálogo
+
+Para que serve cada mensagem e o que quer dizer cada campo. Este arquivo
+é gerado por `mix isox.cheatsheet` a partir de `Isox.Dictionary`; não
+edite à mão.
+
+## Como ler
+{: .col-2}
+
+### As tabelas
+
+- sem marca: campo obrigatório
+- **cond.**: obrigatório sob condição
+- **opc.**: opcional
+- `lista[].campo`: campo de cada item de uma lista
+
+Entre parênteses, no fim da descrição, vem o nome que o BCB dá ao
+campo, o que se procura nos manuais e na planilha do catálogo.
+
+### No IEx
+
+```elixir
+Isox.Dictionary.explain(Isox.Pacs008, :end_to_end_id)
+Isox.Dictionary.search("devolução")
+Isox.Dictionary.codes(Isox.Pacs002, :sts_rsn_cd)
+```
+
+Caminho no XML, tipo, tamanho, regra e domínio de cada campo ficam na
+página de cada mensagem e em `explain/2`.
+
+## Cabeçalho
+
+### head.001 (AppHdr)
+
+BAH (`head.001`): o cabeçalho que toda mensagem do catálogo carrega (Manual VIII). Detalhes em `Isox.AppHdr`.
+
+| Campo | O que é |
+| --- | --- |
+| `from_ispb` | ISPB de quem está mandando a mensagem. *(ispbRemetente)* |
+| `to_ispb` | ISPB de quem deve receber a mensagem. *(ispbDestinatario)* |
+| `biz_msg_idr` | Identificador desta mensagem no cabeçalho, no mesmo formato do msg_id. |
+| `created_at` | Quando o cabeçalho foi criado. *(dataHoraCriacaoParaEmissao)* |
+
+## Pagamento e devolução
+
+### pacs.008
+
+Ordem de crédito: a mensagem que move o dinheiro de um Pix. Detalhes em `Isox.Pacs008`.
+
+| Campo | O que é |
+| --- | --- |
+| `msg_id` | Identificador da mensagem XML, único para sempre dentro do emissor. *(idMensagem)* |
+| `created_at` | Quando a mensagem foi criada por quem a envia. *(dataHoraCriacaoParaEmissao)* |
+| `instr_prty` | Se o pagamento é prioritário. *(prioridadePagamento)* |
+| `svc_lvl_prtry` | Por que o pagamento tem a prioridade que tem. *(tipoPrioridadePagamento)* |
+| `end_to_end_id` | Identificador do Pix, o mesmo do começo ao fim da cadeia. É por ele que se correlaciona a pacs.008 com a pacs.002 que responde a ela. *(idFimAFim)* |
+| `tx_id` **cond.** | Identificador que o recebedor usa para conciliar o pagamento com a cobrança. *(idConciliacaoRecebedor)* |
+| `instr_id` **cond.** | A transação original que deu origem a uma contestação no MED. *(idTransacaoRaizContestacao)* |
+| `value` | Quanto sai da conta do pagador e entra na do recebedor. *(valor)* |
+| `accptnc_dt_tm` | Quando o PSP do pagador recebeu o pedido do usuário. *(dataHoraRecebimentoPeloParticipanteDoUsuarioPagador)* |
+| `lcl_instrm` | Como o pagador iniciou o Pix. Decide quais outros campos são obrigatórios. *(formaDeIniciacao)* |
+| `initg_pty_id` **opc.** | CNPJ do iniciador, quando o Pix nasceu de um serviço de iniciação. *(cnpjIniciadorPagamento)* |
+| `dbtr_name` | Nome de quem paga. *(nomeUsuarioPagador)* |
+| `dbtr_cpf_cnpj` | CPF ou CNPJ de quem paga, só os dígitos. *(cpfCnpjUsuarioPagador)* |
+| `dbtr_acct_id` | Número da conta de onde o dinheiro sai, como o PSP do pagador a identifica. *(contaUsuarioPagador)* |
+| `dbtr_acct_issr` **opc.** | Agência da conta pagadora, para o PSP que trabalha com agência. *(agenciaUsuarioPagador)* |
+| `dbtr_acct_type` | Que tipo de conta é a do pagador. *(tipoContaUsuarioPagador)* |
+| `dbtr_agt_ispb` | ISPB do participante direto que atende o pagador, ou seja, quem vai ser debitado. *(participanteDoUsuarioPagador)* |
+| `cdtr_cpf_cnpj` | CPF ou CNPJ de quem recebe, só os dígitos. *(cpfCnpjUsuarioRecebedor)* |
+| `cdtr_acct_id` | Número da conta que recebe o dinheiro. *(contaUsuarioRecebedor)* |
+| `cdtr_acct_issr` **opc.** | Agência da conta recebedora. *(agenciaUsuarioRecebedor)* |
+| `cdtr_acct_type` | Que tipo de conta é a do recebedor. *(tipoContaUsuarioRecebedor)* |
+| `cdtr_acct_proxy` **cond.** | A chave Pix da conta recebedora. *(idContaTransacional)* |
+| `cdtr_agt_ispb` | ISPB do participante direto que atende o recebedor, ou seja, quem vai ser creditado. *(participanteDoUsuarioRecebedor)* |
+| `purp_cd` | Para que serve este pagamento. Muda a regra de vários outros campos. *(finalidadeDaTransacao)* |
+| `rmt_inf` **opc.** | A mensagem que o pagador escreve para o recebedor. *(informacoesEntreUsuarios)* |
+
+### pacs.002
+
+Relatório de status: a resposta a uma `Isox.Pacs008` ou a uma `Isox.Pacs004`. Detalhes em `Isox.Pacs002`.
+
+| Campo | O que é |
+| --- | --- |
+| `msg_id` | Identificador desta resposta. Em lote, vale para o XML inteiro. *(idMensagem)* |
+| `created_at` | Quando a resposta foi criada. Em lote, vale para o XML inteiro. *(dataHoraCriacaoParaEmissao)* |
+| `orgnl_instr_id` | O identificador da mensagem original que está sendo respondida. *(idInstrucaoOriginal)* |
+| `orgnl_end_to_end_id` | O idFimAFim do pagamento de que esta resposta trata. *(idFimAFimOriginal)* |
+| `tx_sts` | O desfecho da transação. É o campo que se lê primeiro. *(situacaoDaTransacao)* |
+| `sts_rsn_cd` **cond.** | Por que a transação foi rejeitada. *(codigoDeErro)* |
+| `sts_rsn_addtl_inf` **opc.** | Detalhes do erro em texto livre, um por item da lista. *(detalhamentoDoErro)* |
+| `fctv_intr_bk_sttlm_dt` **cond.** | O instante exato em que o SPI liquidou. *(dataHoraLiquidacao)* |
+| `orgnl_intr_bk_sttlm_dt` **opc.** | Data contábil da liquidação. *(dataContabil)* |
+
+### pacs.004
+
+Devolução: a ordem que faz o dinheiro de um Pix já liquidado voltar. Detalhes em `Isox.Pacs004`.
+
+| Campo | O que é |
+| --- | --- |
+| `msg_id` | Identificador desta mensagem. Em lote, vale para o XML inteiro. *(idMensagem)* |
+| `created_at` | Quando a devolução foi criada. Em lote, vale para o XML inteiro. *(dataHoraCriacaoParaEmissao)* |
+| `rtr_id` | Identificador desta devolução, o equivalente ao idFimAFim de um pagamento. *(idOperacao)* |
+| `orgnl_end_to_end_id` | O idFimAFim do pagamento que está sendo devolvido. *(idFimAFim)* |
+| `value` | Quanto está sendo devolvido. *(valor)* |
+| `sttlm_prty` | Se a devolução é prioritária. *(prioridadePagamento)* |
+| `rtr_rsn_cd` | Por que o pagamento está sendo devolvido. Decide as regras que o SPI aplica. *(codigoDevolucao)* |
+| `rtr_rsn_addtl_inf` **opc.** | Explicação da devolução em texto livre. *(motivoDevolucao)* |
+| `rmt_inf_ustrd` **opc.** | Mensagem para o usuário que recebe a devolução. *(informacoesEntreUsuarios)* |
+| `dbtr_agt_ispb` | ISPB do participante do pagador do pagamento original. *(participanteDoUsuarioPagador)* |
+| `cdtr_agt_ispb` | ISPB do participante do recebedor do pagamento original, que agora devolve. *(participanteDoUsuarioRecebedor)* |
+
+## Pix Automático
+
+### pain.009
+
+Solicitação de recorrência do Pix Automático: pede ao participante do pagador que autorize uma série de cobranças. Detalhes em `Isox.Pain009`.
+
+| Campo | O que é |
+| --- | --- |
+| `msg_id` | Identificador desta mensagem. Em lote, vale para o XML inteiro. *(idMensagem)* |
+| `created_at` | Quando a solicitação foi criada. Em lote, vale para o XML inteiro. *(dataHoraCriacaoParaEmissao)* |
+| `mndt_id` | Identificador da recorrência, o que amarra toda a vida do Pix Automático. *(idRecorrencia)* |
+| `mndt_req_id` | Identificador desta solicitação, distinto do identificador da recorrência. *(idSolicitacaoRecorrencia)* |
+| `frqcy_tp` | De quanto em quanto tempo a cobrança se repete. *(tipoFrequencia)* |
+| `frst_colltn_dt` | Data da primeira cobrança. *(dataInicialRecorrencia)* |
+| `fnl_colltn_dt` **opc.** | Data da última cobrança. Sem ela, a recorrência não tem fim previsto. *(dataFinalRecorrencia)* |
+| `trckg_ind` | Se a retentativa de cobrança é obrigatória quando o pagamento falha. *(indicadorObrigatorio)* |
+| `colltn_amt` **opc.** | Valor fixo de cada cobrança. *(valor)* |
+| `adjstmnt_dt_ind` **cond.** | Se o valor ao lado é piso ou teto. *(IndicadorPisoValorMaximo)* |
+| `adjstmnt_amt` **cond.** | O limite de valor da cobrança variável, piso ou teto conforme o indicador. *(pisoValorMaximo)* |
+| `cdtr_name` | Nome de quem vai cobrar. *(nomeUsuarioRecebedor)* |
+| `cdtr_cpf_cnpj` | CNPJ de quem vai cobrar. *(cpfCnpjUsuarioRecebedor)* |
+| `cdtr_agt_ispb` | ISPB do participante de quem cobra. *(participanteDoUsuarioRecebedor)* |
+| `dbtr_cpf_cnpj` | CPF ou CNPJ de quem vai pagar. *(cpfCnpjUsuarioPagador)* |
+| `dbtr_acct_id` | Conta de onde as cobranças vão sair. *(contaUsuarioPagador)* |
+| `dbtr_acct_issr` **opc.** | Agência da conta pagadora. *(agenciaUsuarioPagador)* |
+| `dbtr_agt_ispb` | ISPB do participante de quem paga. É ele que precisa autorizar a recorrência. *(participanteDoUsuarioPagador)* |
+| `ultmt_dbtr_name` **opc.** | Nome do devedor final, quando quem paga não é quem deve. *(nomeDevedor)* |
+| `ultmt_dbtr_cpf_cnpj` **opc.** | CPF ou CNPJ do devedor final. *(cpfCnpjDevedor)* |
+| `rfrd_doc_nb` | Número do contrato que originou a recorrência. *(numeroContrato)* |
+| `rfrd_doc_cdtr_ref` **opc.** | Descrição livre do contrato, para o pagador reconhecer o que está autorizando. *(descricao)* |
+| `mndt_prcg_dtls` | As três datas do ciclo de autorização, sempre juntas e nesta ordem. |
+| `mndt_prcg_dtls[].tp` | Que marco do ciclo esta data registra. *(tipoSituacaoDaRecorrencia)* |
+| `mndt_prcg_dtls[].dt_tm` | Quando aquele marco aconteceu. *(dataHoraTipoSituacaoDaRecorrencia)* |
+
+### pain.011
+
+Cancelamento de recorrência do Pix Automático. Detalhes em `Isox.Pain011`.
+
+| Campo | O que é |
+| --- | --- |
+| `msg_id` | Identificador desta mensagem. *(idMensagem)* |
+| `created_at` | Quando o pedido de cancelamento foi criado. *(dataHoraCriacaoParaEmissao)* |
+| `instg_agt_ispb` | ISPB de quem está pedindo o cancelamento. *(participanteEmissor)* |
+| `cxl_orgtr_cpf_cnpj` | CPF ou CNPJ de quem pediu o cancelamento. *(cpfCnpjSolicitanteCancelamento)* |
+| `cxl_rsn_prtry` | Por que a recorrência está sendo cancelada. *(motivoCancelamento)* |
+| `orgnl_mndt_id` | Identificador da recorrência que se quer cancelar. *(idRecorrencia)* |
+| `orgnl_mndt_req_id` | Identificador da solicitação que criou a recorrência. *(idSolicitacaoRecorrencia)* |
+| `orgnl_frqcy_tp` | A frequência da recorrência original, repetida da pain.009. *(tipoFrequencia)* |
+| `orgnl_frst_colltn_dt` | Data da primeira cobrança, repetida da pain.009. *(dataInicialRecorrencia)* |
+| `orgnl_fnl_colltn_dt` **opc.** | Data da última cobrança, repetida da pain.009. *(dataFinalRecorrencia)* |
+| `orgnl_trckg_ind` | Se a retentativa era obrigatória, repetido da pain.009. *(indicadorObrigatorio)* |
+| `orgnl_colltn_amt` **opc.** | Valor de cada cobrança, repetido da pain.009. *(valor)* |
+| `orgnl_cdtr_name` | Nome de quem cobrava. *(nomeUsuarioRecebedor)* |
+| `orgnl_cdtr_cpf_cnpj` | CNPJ de quem cobrava. *(cpfCnpjUsuarioRecebedor)* |
+| `orgnl_cdtr_agt_ispb` | ISPB do participante de quem cobrava. *(participanteDoUsuarioRecebedor)* |
+| `orgnl_dbtr_cpf_cnpj` | CPF ou CNPJ de quem pagava. *(cpfCnpjUsuarioPagador)* |
+| `orgnl_dbtr_acct_id` | Conta de onde as cobranças saíam. *(contaUsuarioPagador)* |
+| `orgnl_dbtr_acct_issr` **opc.** | Agência da conta pagadora. *(agenciaUsuarioPagador)* |
+| `orgnl_dbtr_agt_ispb` | ISPB do participante de quem pagava. *(participanteDoUsuarioPagador)* |
+| `orgnl_ultmt_dbtr_name` **opc.** | Nome do devedor final, quando havia um. *(nomeDevedor)* |
+| `orgnl_ultmt_dbtr_cpf_cnpj` **opc.** | CPF ou CNPJ do devedor final. *(cpfCnpjDevedor)* |
+| `orgnl_rfrd_doc_nb` | Número do contrato da recorrência. *(numeroContrato)* |
+| `orgnl_rfrd_doc_cdtr_ref` **opc.** | Descrição do contrato. *(descricao)* |
+| `mndt_prcg_dtls` | As duas datas do ciclo, sempre juntas e nesta ordem. |
+| `mndt_prcg_dtls[].tp` | Que marco esta data registra. *(tipoSituacaoDaRecorrencia)* |
+| `mndt_prcg_dtls[].dt_tm` | Quando aquele marco aconteceu. *(dataHoraTipoSituacaoDaRecorrencia)* |
+
+### pain.012
+
+Resposta sobre uma recorrência do Pix Automático: aceita ou recusa uma `Isox.Pain009` ou uma `Isox.Pain011`. Detalhes em `Isox.Pain012`.
+
+| Campo | O que é |
+| --- | --- |
+| `msg_id` | Identificador desta resposta. Em lote, vale para o XML inteiro. *(idMensagem)* |
+| `created_at` | Quando a resposta foi criada. Em lote, vale para o XML inteiro. *(dataHoraCriacaoParaEmissao)* |
+| `instg_agt_ispb` | ISPB de quem está respondendo. *(participanteEmissor)* |
+| `accptd` | Se a solicitação foi aceita. É o campo que se lê primeiro. *(status)* |
+| `rjct_rsn_prtry` **cond.** | Por que a solicitação foi recusada. *(codigoDeErro)* |
+| `mndt_sts` **opc.** | Em que estado a recorrência ficou. *(statusRecorrencia)* |
+| `orgnl_mndt_id` | Identificador da recorrência de que esta resposta trata. *(idRecorrencia)* |
+| `orgnl_mndt_req_id` | Identificador da solicitação que está sendo respondida. *(idSolicitacaoRecorrencia)* |
+| `orgnl_mndt_ref` **opc.** | A solicitação anterior, quando esta substitui outra. *(idSolicitacaoOriginal)* |
+| `orgnl_frqcy_tp` | A frequência da recorrência, repetida da pain.009. *(tipoFrequencia)* |
+| `orgnl_frst_colltn_dt` | Data da primeira cobrança. *(dataInicialRecorrencia)* |
+| `orgnl_fnl_colltn_dt` **opc.** | Data da última cobrança. *(dataFinalRecorrencia)* |
+| `orgnl_trckg_ind` | Se a retentativa é obrigatória. *(indicadorObrigatorio)* |
+| `orgnl_colltn_amt` **opc.** | Valor de cada cobrança. *(valor)* |
+| `orgnl_cdtr_name` | Nome de quem cobra. *(nomeUsuarioRecebedor)* |
+| `orgnl_cdtr_cpf_cnpj` | CNPJ de quem cobra. *(cpfCnpjUsuarioRecebedor)* |
+| `orgnl_cdtr_agt_ispb` | ISPB do participante de quem cobra. *(participanteDoUsuarioRecebedor)* |
+| `orgnl_dbtr_twn_nm` | Código IBGE do município do pagador. *(codMunIBGE)* |
+| `orgnl_dbtr_cpf_cnpj` | CPF ou CNPJ de quem paga. *(cpfCnpjUsuarioPagador)* |
+| `orgnl_dbtr_acct_id` | Conta de onde as cobranças saem. *(contaUsuarioPagador)* |
+| `orgnl_dbtr_acct_issr` **opc.** | Agência da conta pagadora. *(agenciaUsuarioPagador)* |
+| `orgnl_dbtr_agt_ispb` | ISPB do participante de quem paga. *(participanteDoUsuarioPagador)* |
+| `orgnl_ultmt_dbtr_name` **opc.** | Nome do devedor final, quando há um. *(nomeDevedor)* |
+| `orgnl_ultmt_dbtr_cpf_cnpj` **opc.** | CPF ou CNPJ do devedor final. *(cpfCnpjDevedor)* |
+| `orgnl_rfrd_doc_nb` | Número do contrato da recorrência. *(numeroContrato)* |
+| `orgnl_rfrd_doc_cdtr_ref` **opc.** | Descrição do contrato. *(descricao)* |
+| `mndt_prcg_dtls` | As datas do ciclo da recorrência. |
+| `mndt_prcg_dtls[].tp` | Que marco esta data registra. *(tipoSituacaoDaRecorrencia)* |
+| `mndt_prcg_dtls[].dt_tm` | Quando aquele marco aconteceu. *(dataHoraTipoSituacaoDaRecorrencia)* |
+
+### pain.013
+
+Instrução de pagamento agendada, vinculada a uma recorrência ativa do Pix Automático. Detalhes em `Isox.Pain013`.
+
+| Campo | O que é |
+| --- | --- |
+| `msg_id` | Identificador desta mensagem. Em lote, vale para o XML inteiro. *(idMensagem)* |
+| `created_at` | Quando a instrução foi criada. Em lote, vale para o XML inteiro. *(dataHoraCriacaoParaEmissao)* |
+| `pmt_inf_id` | Identificador da cobrança para o recebedor conciliar. *(idConciliacaoRecebedor)* |
+| `reqd_exctn_dt` **cond.** | Quando o pagamento deve ser executado. *(dataHoraRecebimentoPeloParticipanteDoUsuarioRecebedor)* |
+| `xpry_dt` | Data de vencimento da cobrança. *(dataDeVencimento)* |
+| `end_to_end_id` | O idFimAFim que a pacs.008 vai carregar quando a data chegar. *(idFimAFim)* |
+| `value` | Quanto vai ser cobrado. *(valor)* |
+| `mndt_id` | A recorrência que autoriza esta cobrança. *(idRecorrencia)* |
+| `purp_prtry` | Que tentativa é esta. *(finalidadeDoAgendamento)* |
+| `rmt_inf` **opc.** | Mensagem para o pagador. *(informacoesEntreUsuarios)* |
+| `dbtr_cpf_cnpj` | CPF ou CNPJ de quem paga. *(cpfCnpjUsuarioPagador)* |
+| `dbtr_agt_ispb` | ISPB do participante de quem paga, que é quem responde com a pain.014. *(participanteDoUsuarioPagador)* |
+| `ultmt_dbtr_name` **opc.** | Nome do devedor final, quando quem paga não é quem deve. *(nomeDevedor)* |
+| `ultmt_dbtr_cpf_cnpj` **opc.** | CPF ou CNPJ do devedor final. *(cpfCnpjDevedor)* |
+| `cdtr_agt_ispb` | ISPB do participante de quem cobra. *(participanteDoUsuarioRecebedor)* |
+| `cdtr_cpf_cnpj` | CNPJ de quem cobra. *(cpfCnpjUsuarioRecebedor)* |
+| `cdtr_acct_id` | Conta que vai receber. *(contaUsuarioRecebedor)* |
+| `cdtr_acct_issr` **opc.** | Agência da conta recebedora. *(agenciaUsuarioRecebedor)* |
+| `cdtr_acct_type` | Tipo da conta recebedora. *(tipoContaUsuarioRecebedor)* |
+| `tax_ref_nb` **opc.** | Número do documento fiscal da cobrança. *(docFiscal)* |
+| `tax_records` **opc.** | Os tributos do Split Payment, quando a cobrança tem divisão de IBS e CBS. *(registro)* |
+| `tax_records[].tp` | Qual tributo. *(tipoTributo)* |
+| `tax_records[].ctgy` | Se este valor é o declarado ou o corrigido. *(categoriaTributo)* |
+| `tax_records[].ttl_amt` | Quanto é o tributo. *(valorDoTributo)* |
+
+### pain.014
+
+Resposta a uma instrução agendada: o participante do pagador aceita ou recusa a `Isox.Pain013`. Detalhes em `Isox.Pain014`.
+
+| Campo | O que é |
+| --- | --- |
+| `msg_id` | Identificador desta resposta. Em lote, vale para o XML inteiro. *(idMensagem)* |
+| `created_at` | Quando a resposta foi criada. Em lote, vale para o XML inteiro. *(dataHoraCriacaoParaEmissao)* |
+| `orgnl_pmt_inf_id` | O pmt_inf_id da pain.013 que está sendo respondida. *(idConciliacaoRecebedorOriginal)* |
+| `orgnl_end_to_end_id` | O idFimAFim da instrução agendada. *(idFimAFimOriginal)* |
+| `tx_sts` | Se o participante do pagador aceitou a instrução. *(situacaoDaTransacao)* |
+| `rsn_prtry` **cond.** | Por que a instrução foi rejeitada. *(codigoDeErro)* |
+| `dbtr_dcsn_dt_tm` | Quando o participante do pagador decidiu. *(dataHoraAceitacaoOuRejeicaoDoAgendamento)* |
+| `cdtr_agt_ispb` | ISPB do participante de quem cobra, repetido da pain.013. *(participanteDoUsuarioRecebedor)* |
+| `cdtr_cpf_cnpj` | CPF ou CNPJ de quem cobra, repetido da pain.013. *(cpfCnpjUsuarioRecebedor)* |
+
+## Pix Agendado
+
+### camt.055
+
+Pedido de cancelamento de Pix Agendado. Detalhes em `Isox.Camt055`.
+
+| Campo | O que é |
+| --- | --- |
+| `assgnmt_id` | Identificador desta mensagem de pedido de cancelamento. *(idMensagemDoCancelamento)* |
+| `created_at` | Quando o pedido foi criado. *(dataHoraCriacaoParaEmissao)* |
+| `assgnr_ispb` | ISPB de quem está pedindo o cancelamento. *(participanteSolicitanteDoCancelamento)* |
+| `assgne_ispb` | ISPB de quem precisa responder ao pedido. *(participanteDestinatarioDoCancelamento)* |
+| `pmt_cxl_id` | Identificador deste cancelamento, o que a camt.029 devolve para responder. *(idCancelamentoAgendamento)* |
+| `orgnl_pmt_inf_id` | O idConciliacaoRecebedor do agendamento que se quer cancelar. *(idConciliacaoRecebedorOriginal)* |
+| `orgtr_cpf_cnpj` | CPF ou CNPJ do usuário que pediu o cancelamento. *(cpfCnpjUsuarioSolicitanteDoCancelamento)* |
+| `rsn_prtry` | Por que o agendamento está sendo cancelado. *(motivoDoCancelamento)* |
+| `orgnl_end_to_end_id` | O idFimAFim do pagamento agendado que se quer cancelar. *(idFimAFimOriginal)* |
+| `cxl_prcg_tp` | Se esta mensagem pede o cancelamento ou apenas informa que ele já aconteceu. *(tipoSolicitacaoOuInformacao)* |
+| `prcg_dt_tm` | Quando o pedido, ou o cancelamento informado, aconteceu. *(dataHoraDaSolicitacaoOuInformacao)* |
+
+### camt.029
+
+Resposta ao pedido de cancelamento de Pix Agendado: aceita ou recusa a `Isox.Camt055`. Detalhes em `Isox.Camt029`.
+
+| Campo | O que é |
+| --- | --- |
+| `assgnmt_id` | Identificador desta resposta. *(idMensagemDoCancelamento)* |
+| `created_at` | Quando a resposta foi criada. *(dataHoraCriacaoParaEmissao)* |
+| `assgnr_ispb` | ISPB de quem está respondendo ao pedido de cancelamento. *(participanteAtualizaSolicitacaoDoCancelamento)* |
+| `assgne_ispb` | ISPB de quem pediu o cancelamento e agora recebe a resposta. *(participanteRecebeAtualizacaoDoCancelamento)* |
+| `orgnl_pmt_inf_cxl_id` | O pmt_cxl_id da camt.055 que está sendo respondida. *(idCancelamentoAgendamentoOriginal)* |
+| `orgnl_pmt_inf_id` | O idConciliacaoRecebedor do agendamento, repetido da camt.055. *(idConciliacaoRecebedorOriginal)* |
+| `pmt_inf_cxl_sts` | Se o cancelamento foi aceito. *(statusDoCancelamento)* |
+| `rsn_prtry` **cond.** | Por que o cancelamento foi recusado. *(codigoDeRejeicaoDoCancelamento)* |
+| `orgnl_end_to_end_id` | O idFimAFim do pagamento agendado, repetido da camt.055. *(idFimAFimOriginal)* |
+| `cxl_prcg_tp` | Se o que está sendo datado é a aceitação ou a rejeição. *(tipoAceitacaoOuRejeicao)* |
+| `prcg_dt_tm` | Quando o cancelamento foi aceito ou rejeitado. *(dataHoraAceitacaoOuRejeicaoDoCancelamento)* |
+
+## Conta PI
+
+### camt.060
+
+Consulta à Conta PI: saldo, extrato, relação de lançamentos ou detalhe de um lançamento. Detalhes em `Isox.Camt060`.
+
+| Campo | O que é |
+| --- | --- |
+| `msg_id` | Identificador desta consulta. A resposta devolve este valor para casar as duas. *(idMensagem)* |
+| `created_at` | Quando a consulta foi criada. *(dataHoraCriacaoParaEmissao)* |
+| `reqd_msg_nm_id` | Em que mensagem a resposta deve vir. É o campo que decide o que se está pedindo. *(tipoConsulta)* |
+| `acct_ownr_ispb` | ISPB do dono da Conta PI que se quer consultar. *(participanteDireto)* |
+| `id` **cond.** | O lançamento específico que se quer detalhar. *(idOriginal)* |
+| `rptg_prd_fr_dt` **cond.** | Primeiro dia do período consultado. *(dataInicialResultado)* |
+| `rptg_prd_to_dt` **opc.** | Último dia do período consultado. *(dataFinalResultado)* |
+| `rptg_prd_fr_tm` **cond.** | Hora inicial, para afinar o período dentro do dia. *(horarioInicialResultado)* |
+| `rptg_prd_to_tm` **cond.** | Hora final do período. *(horarioFinalResultado)* |
+| `reqd_bal_tp_prtry` **cond.** | Qual variante da consulta, dentro do tipo escolhido em reqd_msg_nm_id. *(tipoArquivoOuSolicitacao)* |
+
+### camt.052
+
+Relação de lançamentos da Conta PI: a resposta a uma `Isox.Camt060` que pediu `REL`, `TRD` ou `TRT`. Detalhes em `Isox.Camt052`.
+
+| Campo | O que é |
+| --- | --- |
+| `msg_id` | Identificador desta resposta. Em lote, vale para o XML inteiro. *(idMensagem)* |
+| `created_at` | Quando a resposta foi criada. Em lote, vale para o XML inteiro. *(dataHoraCriacaoParaEmissao)* |
+| `rpt_id` | O msg_id da camt.060 que pediu este relatório. *(idMensagemOriginal)* |
+| `acct_ispb` | ISPB do dono da Conta PI de que o relatório trata. *(participanteDireto)* |
+| `nb_of_ntries` | Quantos lançamentos o arquivo gerado tem. *(quantidadeLancamentos)* |
+| `addtl_rpt_inf` | Hash do arquivo gerado, para conferir a integridade depois de baixá-lo. *(hashArquivoGerado)* |
+
+### camt.053
+
+Saldo da Conta PI: a resposta a uma `Isox.Camt060` que pediu `CSA` ou `CRE`. Detalhes em `Isox.Camt053`.
+
+| Campo | O que é |
+| --- | --- |
+| `msg_id` | Identificador desta resposta. Em lote, vale para o XML inteiro. *(idMensagem)* |
+| `created_at` | Quando a resposta foi criada. Em lote, vale para o XML inteiro. *(dataHoraCriacaoParaEmissao)* |
+| `stmt_id` | O msg_id da camt.060 que pediu este extrato. *(idMensagemOriginal)* |
+| `acct_ispb` | ISPB do dono da Conta PI. *(participanteDireto)* |
+| `balances` | Os saldos reportados, um item por tipo. |
+| `balances[].tp_prtry` | Que saldo é este. *(tipoValor)* |
+| `balances[].value` | Quanto é este saldo. *(valor)* |
+| `balances[].dt_tm` | A que momento o saldo se refere. *(dataHoraValor)* |
+
+### camt.054
+
+Detalhe de um lançamento da Conta PI: a contrapartida contábil de cada pagamento liquidado. Detalhes em `Isox.Camt054`.
+
+| Campo | O que é |
+| --- | --- |
+| `msg_id` | Identificador desta mensagem. Em lote, vale para o XML inteiro. *(idMensagem)* |
+| `created_at` | Quando a mensagem foi criada. Em lote, vale para o XML inteiro. *(dataHoraCriacaoParaEmissao)* |
+| `ntfctn_id` | Identificador desta notificação. *(idMensagemOriginal)* |
+| `acct_ispb` | ISPB do dono da Conta PI onde o lançamento caiu. *(participanteDireto)* |
+| `value` | Valor do lançamento. *(valor)* |
+| `cdt_dbt_ind` | De que lado da Conta PI o valor entrou. *(creditoOuDebito)* |
+| `sts_cd` | Se o lançamento moveu dinheiro de verdade. *(situacaoDaTransacao)* |
+| `bookg_dt` **opc.** | Data contábil do lançamento. *(dataContabil)* |
+| `val_dt` **opc.** | Quando o lançamento entrou na situação em que está. *(dataHoraSituacao)* |
+| `bktxcd_domn_cd` | A classificação mais ampla do lançamento. *(dominio)* |
+| `bktxcd_fmly_cd` | A família dentro do domínio. *(familia)* |
+| `bktxcd_sub_fmly_cd` | A subfamília, o nível mais fino da classificação. *(subfamilia)* |
+| `msg_nm_id` | Que mensagem deu origem ao lançamento, por exemplo pacs.008. *(nomeMensagemOrigem)* |
+| `end_to_end_id` | O idFimAFim do pagamento que gerou o lançamento. *(IdFimAFim)* |
+| `instr_id` **opc.** | Identificador da instrução, quando a mensagem de origem trouxe um. *(idInstrucao)* |
+| `tx_id` **opc.** | O identificador de conciliação do recebedor, repetido da mensagem de origem. *(idConciliacaoRecebedor)* |
+| `clr_sys_ref` **opc.** | Número de controle no STR, quando o lançamento passou por lá. *(numeroControleSTR)* |
+| `prtry_ref` **opc.** | A prioridade do pagamento original. *(tipoPrioridadePagamento)* |
+| `initg_pty_id` **opc.** | CNPJ do iniciador, quando houve um. *(cnpjIniciadorPagamento)* |
+| `dbtr_name` | Nome de quem pagou. *(nomeUsuarioPagador)* |
+| `dbtr_cpf_cnpj` | CPF ou CNPJ de quem pagou. *(cpfCnpjUsuarioPagador)* |
+| `dbtr_acct_id` | Conta de onde o dinheiro saiu. *(contaUsuarioPagador)* |
+| `dbtr_acct_issr` **opc.** | Agência da conta pagadora. *(agenciaUsuarioPagador)* |
+| `dbtr_acct_type` | Tipo da conta pagadora. *(tipoContaUsuarioPagador)* |
+| `cdtr_cpf_cnpj` | CPF ou CNPJ de quem recebeu. *(cpfCnpjUsuarioRecebedor)* |
+| `cdtr_acct_id` | Conta que recebeu o dinheiro. *(contaUsuarioRecebedor)* |
+| `cdtr_acct_issr` **opc.** | Agência da conta recebedora. *(agenciaUsuarioRecebedor)* |
+| `cdtr_acct_type` | Tipo da conta recebedora. *(tipoContaUsuarioRecebedor)* |
+| `cdtr_acct_proxy` **opc.** | A chave Pix da conta recebedora, quando o pagamento nasceu de uma. *(idContaTransacional)* |
+| `dbtr_agt_ispb` **opc.** | ISPB do participante do pagador. *(participanteDoUsuarioPagador)* |
+| `cdtr_agt_ispb` **opc.** | ISPB do participante do recebedor. *(participanteDoUsuarioRecebedor)* |
+| `lcl_instrm` **opc.** | Como o pagamento original foi iniciado. *(formaDeIniciacao)* |
+| `purp_cd` **opc.** | Para que servia o pagamento original. *(finalidadeDaTransacao)* |
+| `rmt_inf` **opc.** | A mensagem que o pagador escreveu. *(informacoesEntreUsuarios)* |
+| `accptnc_dt_tm` **opc.** | Quando o participante do pagador recebeu o pedido do usuário. *(dataHoraRecebimentoPeloParticipanteDoUsuarioPagador)* |
+| `rtr_rsn_cd` **cond.** | Por que o pagamento foi devolvido. *(codigoDevolucao)* |
+| `rtr_rsn_addtl_inf` **opc.** | Detalhe da devolução em texto livre. *(motivoDevolucao)* |
+| `addtl_tx_inf` **opc.** | A prioridade da transação original. *(prioridadePagamento)* |
+| `addtl_ntry_inf` **opc.** | Código do erro, quando a consulta que gerou esta resposta deu errado. *(codigoDeErro)* |
+| `addtl_ntfctn_inf` **opc.** | Detalhe do erro em texto livre. *(detalhamentoDoErro)* |
+
+## Transferência interna
+
+### trck.002
+
+Autorrelato de transferência interna: o participante avisa ao BC um pagamento que ele liquidou por dentro, sem passar pelo SPI. Detalhes em `Isox.Trck002`.
+
+| Campo | O que é |
+| --- | --- |
+| `msg_id` | Identificador deste reporte. Em lote, vale para o XML inteiro. *(idMensagem)* |
+| `created_at` | Quando o reporte foi criado. Em lote, vale para o XML inteiro. *(dataHoraCriacaoParaEmissao)* |
+| `end_to_end_id` | O idFimAFim da transação que está sendo reportada. *(idFimAFim)* |
+| `instr_id` **cond.** | O idOperacao da devolução, quando o que se reporta é uma devolução. *(idInstrucaoDevolucao)* |
+| `lcl_instrm` | Como o pagamento foi iniciado. Decide se a chave Pix é obrigatória ou proibida. *(formaDeIniciacao)* |
+| `pmt_scnro_prtry` | Se pagador e recebedor estão no mesmo participante. *(tipoDaTransacaoReportada)* |
+| `value` | Valor da transação reportada. *(valor)* |
+| `reqd_exctn_dt` | Quando o participante liquidou a transação internamente. *(DataHoraDaTransacao)* |
+| `dbtr_cpf_cnpj` | CPF ou CNPJ de quem pagou. *(cpfCnpjUsuarioPagador)* |
+| `dbtr_acct_id` | Conta de onde o dinheiro saiu. *(contaUsuarioPagador)* |
+| `dbtr_acct_issr` **opc.** | Agência da conta pagadora. *(agenciaUsuarioPagador)* |
+| `dbtr_acct_type` | Tipo da conta pagadora. *(tipoContaUsuarioPagador)* |
+| `dbtr_agt_ispb` | ISPB do participante do pagador. *(participanteDoUsuarioPagador)* |
+| `cdtr_agt_ispb` | ISPB do participante do recebedor. *(participanteDoUsuarioRecebedor)* |
+| `cdtr_cpf_cnpj` | CPF ou CNPJ de quem recebeu. *(cpfCnpjUsuarioRecebedor)* |
+| `cdtr_acct_id` | Conta que recebeu o dinheiro. *(contaUsuarioRecebedor)* |
+| `cdtr_acct_issr` **opc.** | Agência da conta recebedora. *(agenciaUsuarioRecebedor)* |
+| `cdtr_acct_type` | Tipo da conta recebedora. *(tipoContaUsuarioRecebedor)* |
+| `cdtr_acct_proxy` **cond.** | A chave Pix da conta recebedora. *(idContaTransacional)* |
+
+### camt.025
+
+Recibo: a resposta a uma ou mais `Isox.Trck002`. Detalhes em `Isox.Camt025`.
+
+| Campo | O que é |
+| --- | --- |
+| `msg_id` | Identificador deste recibo. *(idMensagem)* |
+| `created_at` | Quando o recibo foi criado. *(dataHoraCriacaoParaEmissao)* |
+| `confirmations` | As confirmações, uma por trck.002 que está sendo respondida. |
+| `confirmations[].orgnl_msg_id` | O msg_id da trck.002 que está sendo confirmada. *(idMensagemOriginal)* |
+| `confirmations[].orgnl_pmt_id` | O identificador da transação dentro daquela trck.002. *(idInstrucaoOriginal)* |
+| `confirmations[].sts` | Se aquele reporte foi aceito. *(situacaoDaTransacao)* |
+| `confirmations[].rsn_prtry` **cond.** | Por que o reporte foi rejeitado. *(codigoDeErro)* |
+| `confirmations[].addtl_inf` **opc.** | Detalhe do erro em texto livre. *(detalhamentoDoErro)* |
+
+## Cadastro de participantes
+
+### camt.014
+
+Identificação de participante: quem é o dono de um ISPB e em que situação ele está. Detalhes em `Isox.Camt014`.
+
+| Campo | O que é |
+| --- | --- |
+| `msg_id` | Identificador desta mensagem. *(idMensagem)* |
+| `created_at` | Quando o aviso foi criado. *(dataHoraCriacaoParaEmissao)* |
+| `mmb_id_ispb` | ISPB do participante de que este aviso trata. *(participante)* |
+| `mmb_nm` | Nome curto do participante, o que aparece para o usuário final. *(nomeReduzidoParticipante)* |
+| `mmb_rtr_adr` | CNPJ do participante. *(cnpjDoParticipante)* |
+| `mmb_tp_cd` | Se o participante liquida direto no SPI ou depende de um liquidante. *(tipoParticipanteSpi)* |
+| `mmb_sts_cd` | O que mudou na situação do participante. *(situacaoParticipante)* |
+| `full_lgl_nm` | Razão social do participante. *(nomeCompletoParticipante)* |
+| `role_plyr_prtry` | O papel que a instituição exerce no arranjo Pix. *(modalidadeParticipacaoPix)* |
+
+### reda.014
+
+Pedido de registro de participante indireto sob um direto. Detalhes em `Isox.Reda014`.
+
+| Campo | O que é |
+| --- | --- |
+| `msg_id` | Identificador desta mensagem. É por ele que a reda.016 de resposta se amarra. *(idMensagem)* |
+| `created_at` | Quando o pedido foi criado. *(dataHoraCriacaoParaEmissao)* |
+| `ispb` | ISPB do participante direto que está pedindo o registro, ou seja, o liquidante. *(participanteDireto)* |
+| `cnpj` | CNPJ do participante indireto que está sendo registrado. *(cnpjParticipanteIndireto)* |
+
+### reda.016
+
+Resposta a um pedido de cadastro: o desfecho de uma `Isox.Reda014`, `Isox.Reda022` ou `Isox.Reda031`. Detalhes em `Isox.Reda016`.
+
+| Campo | O que é |
+| --- | --- |
+| `msg_id` | Identificador desta resposta. *(idMensagem)* |
+| `created_at` | Quando a resposta foi criada. *(dataHoraCriacaoParaEmissao)* |
+| `orgnl_msg_id` | O msg_id do pedido que está sendo respondido, seja reda.014, reda.022 ou reda.031. *(idMensagemOriginal)* |
+| `sts` | O que aconteceu com o pedido. *(situacaoSolicitacao)* |
+| `rsn_prtry` **cond.** | Por que o pedido não passou direto. *(codigoDeErro)* |
+| `sys_pty_ispb` **cond.** | ISPB do participante que o pedido tratava. *(participante)* |
+| `rspnsbl_pty_ispb` **opc.** | ISPB do participante direto que passou a liquidar para ele. *(participanteDireto)* |
+
+### reda.017
+
+Relatório de dados de participante. Detalhes em `Isox.Reda017`.
+
+| Campo | O que é |
+| --- | --- |
+| `msg_id` | Identificador desta mensagem. *(idMensagem)* |
+| `created_at` | Quando o relatório foi criado. *(dataHoraCriacaoParaEmissao)* |
+| `ispb` | ISPB do participante indireto de que este relatório trata. *(participanteIndireto)* |
+| `confirmation_deadline` | Até quando o liquidante atual tem para confirmar o fim do relacionamento. *(dataHoraLimiteConfirmacaoEncerramento)* |
+
+### reda.022
+
+Alteração do cadastro de um participante direto: contatos, diretor responsável, palavra-chave e CPF do diretor. Detalhes em `Isox.Reda022`.
+
+| Campo | O que é |
+| --- | --- |
+| `msg_id` | Identificador desta mensagem. *(idMensagem)* |
+| `created_at` | Quando o pedido foi criado. *(dataHoraCriacaoParaEmissao)* |
+| `ispb` | ISPB do participante direto cujo cadastro está sendo alterado. *(participanteDireto)* |
+| `mod` | As quatro alterações, sempre juntas: contato, diretor, palavra-chave e CPF do diretor. *(tipoModificacao)* |
+| `mod[].type` | Qual das quatro variantes é este item. |
+| `mod[].nm` | Nome do diretor. Só na variante director, e é o campo que a distingue de contact. *(nomeDiretor)* |
+| `mod[].phne_nb` | Telefone principal, nas variantes contact e director. *(telefone01)* |
+| `mod[].mob_nb` **opc.** | Segundo telefone. *(telefone02)* |
+| `mod[].fax_nb` **opc.** | Terceiro telefone. Só existe na variante contact. *(telefone03Responsavel)* |
+| `mod[].email_adr` | E-mail para onde o SPI manda informe. *(email)* |
+| `mod[].rspnsblty` | Que papel a pessoa tem. *(tipoResponsavel)* |
+| `mod[].tech_adr` | A palavra-chave do participante. Só na variante tech_adr. *(palavraChave)* |
+| `mod[].val` | CPF do diretor. Só na variante mkt_spcfc_attr. *(cpfDiretor)* |
+
+### reda.031
+
+Pedido de encerramento do serviço de liquidação para um participante indireto. Detalhes em `Isox.Reda031`.
+
+| Campo | O que é |
+| --- | --- |
+| `msg_id` | Identificador desta mensagem. *(idMensagem)* |
+| `created_at` | Quando o pedido foi criado. *(dataHoraCriacaoParaEmissao)* |
+| `ispb` | ISPB do participante indireto para quem o serviço de liquidação vai acabar. *(participanteIndireto)* |
+
+### reda.041
+
+Aviso de mudança no cadastro de um participante. Detalhes em `Isox.Reda041`.
+
+| Campo | O que é |
+| --- | --- |
+| `msg_id` | Identificador desta mensagem. *(idMensagem)* |
+| `created_at` | Quando o aviso foi criado. *(dataHoraCriacaoParaEmissao)* |
+| `ispb` | ISPB do participante que mudou. *(participante)* |
+| `changes` | O que mudou no cadastro, um item por campo alterado. |
+| `changes[].fld_nm` | Qual campo mudou. *(valorAlterado)* |
+| `changes[].od_fld_val` | Como era antes. *(valorAntigo)* |
+| `changes[].new_fld_val` | Como ficou. *(valorNovo)* |
+
+## Sistema
+
+### admi.002
+
+Recusa de mensagem: o que o SPI responde quando nem chegou a entender o que recebeu. Detalhes em `Isox.Admi002`.
+
+| Campo | O que é |
+| --- | --- |
+| `ref` | A mensagem que foi recusada, identificada pelo msg_id dela. *(Referencia)* |
+| `rjctg_pty_rsn` | O motivo da recusa, em texto livre e curto. *(MotivoDoErro)* |
+| `rjctn_dt_tm` **opc.** | Quando a recusa aconteceu. *(DataHoraDoErro)* |
+| `err_lctn` **opc.** | Onde na mensagem estava o problema, por exemplo o caminho do elemento. *(LocalizacaoDoErro)* |
+| `rsn_desc` **opc.** | A explicação longa, que não coube no rjctg_pty_rsn. *(DescricaoDoErro)* |
+| `addtl_data` **opc.** | Qualquer dado extra que ajude a entender a recusa. *(DadosAdicionaisDoErro)* |
+
+### admi.004
+
+Evento de sistema: o aviso que o SPI manda a todos os participantes, sem relação com transação nenhuma. Detalhes em `Isox.Admi004`.
+
+| Campo | O que é |
+| --- | --- |
+| `description` | O texto do aviso que o SPI está mandando a todos os participantes. *(aviso)* |
+
+### pibr.001
+
+Eco: o ping do SPI. Detalhes em `Isox.Pibr001`.
+
+| Campo | O que é |
+| --- | --- |
+| `msg_id` | Identificador desta mensagem. *(idMensagem)* |
+| `created_at` | Quando a mensagem foi criada. *(dataHoraCriacaoParaEmissao)* |
+| `data` | O texto que vai e volta. Serve só para provar que o canal está de pé. *(dados)* |
+
+### pibr.002
+
+Eco: o pong do SPI. Detalhes em `Isox.Pibr002`.
+
+| Campo | O que é |
+| --- | --- |
+| `msg_id` | Identificador desta resposta, não o da pibr.001 que a provocou. *(idMensagem)* |
+| `created_at` | Quando a resposta foi criada. *(dataHoraCriacaoParaEmissao)* |
+| `orgnl_data` | O mesmo texto que veio no data da pibr.001, devolvido sem alteração. *(dadosOriginais)* |

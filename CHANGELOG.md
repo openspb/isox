@@ -5,6 +5,15 @@ este projeto segue [versionamento semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+### Adicionado
+
+- Cheatsheet das mensagens na documentação: as 28 mensagens agrupadas por
+  fluxo (pagamento, Pix Automático, Conta PI, cadastro e outros), cada uma
+  com a frase de para que serve e a tabela dos seus campos, com o nome que
+  o BCB dá a cada um. É gerado de `Isox.Dictionary` por
+  `mix isox.cheatsheet`, e um teste falha se o arquivo ficar para trás do
+  dicionário.
+
 ### Modificado
 
 - `encode` e `decode` passam a aplicar o conjunto de caracteres do

@@ -53,7 +53,13 @@ defmodule Isox.MixProject do
   defp docs do
     [
       main: "readme",
-      extras: ["README.md", "CHANGELOG.md", "LICENSE"],
+      extras: [
+        "README.md",
+        "guides/mensagens.cheatmd": [title: "Mensagens (cheatsheet)"],
+        "CHANGELOG.md": [],
+        LICENSE: []
+      ],
+      groups_for_extras: [Guias: ~r{guides/}],
       source_url: @source_url,
       source_ref: "v#{@version}",
       groups_for_modules: [

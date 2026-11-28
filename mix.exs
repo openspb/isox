@@ -120,6 +120,7 @@ defmodule Isox.MixProject do
 
   defp aliases do
     [
+      docs: ["docs", &titles_without_dash/1],
       precommit: [
         "compile --warnings-as-errors",
         "deps.unlock --unused",
@@ -128,5 +129,21 @@ defmodule Isox.MixProject do
         "test"
       ]
     ]
+  end
+
+  # O ExDoc separa a página do projeto no <title> com travessão, fixo no
+  # template dele, sem opção para trocar. O projeto não usa travessão em
+  # texto nenhum, então a doc gerada troca o separador por ponto médio.
+  # O caractere vem por codepoint pelo mesmo motivo de Isox.EstiloTest.
+  defp titles_without_dash(_args) do
+    dash = " " <> <<0x2014::utf8>> <> " "
+
+    for path <- Path.wildcard("doc/**/*.html") do
+      content = File.read!(path)
+      fixed = Regex.replace(~r{<title>[^<]*</title>}, content, &String.replace(&1, dash, " · "))
+      if fixed != content, do: File.write!(path, fixed)
+    end
+
+    :ok
   end
 end

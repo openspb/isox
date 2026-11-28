@@ -31,6 +31,9 @@ este projeto segue [versionamento semântico](https://semver.org/lang/pt-BR/).
   renderização. Valor inválido numa lacuna levanta `ArgumentError`.
 - `decode` recusa conteúdo depois do elemento raiz, que antes era
   descartado sem aviso.
+- O título de cada página da documentação separa página e projeto com
+  ponto médio (`Isox.Pacs008 · Isox v0.3.0`), no lugar do travessão que o
+  ExDoc põe por padrão. `mix docs` faz a troca depois de gerar.
 
 ### Corrigido
 

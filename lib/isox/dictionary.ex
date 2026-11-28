@@ -1,4 +1,4 @@
-defmodule Isox.Dictionary do
+defmodule ISOX.Dictionary do
   @moduledoc """
   O que cada campo de cada mensagem quer dizer.
 
@@ -7,7 +7,7 @@ defmodule Isox.Dictionary do
   pagador e que `purp_cd` só aceita cinco valores. Este módulo traz essa
   informação para dentro do código.
 
-      iex> {:ok, entrada} = Isox.Dictionary.field(Isox.Pacs008, :dbtr_acct_id)
+      iex> {:ok, entrada} = ISOX.Dictionary.field(ISOX.PACS008, :dbtr_acct_id)
       iex> entrada.name_br
       "contaUsuarioPagador"
 
@@ -17,7 +17,7 @@ defmodule Isox.Dictionary do
     ou gerar formulário;
   - como texto para ler no IEx, em `explain/2`;
   - como tabela na documentação de cada mensagem, montada em tempo de
-    compilação por `doc/1`. A tabela que você vê em `Isox.Pacs008` é esta
+    compilação por `doc/1`. A tabela que você vê em `ISOX.PACS008` é esta
     aqui, renderizada.
 
   Isso é de propósito: descrição que mora em dois lugares diverge, e a que
@@ -38,41 +38,41 @@ defmodule Isox.Dictionary do
 
   Só os campos que as structs do isox expõem. As structs cobrem o caminho
   comum de cada mensagem, não a árvore inteira do XSD, então ramos raros que
-  a lib não modela também não aparecem no dicionário. `Isox.Pacs008`, por
+  a lib não modela também não aparecem no dicionário. `ISOX.PACS008`, por
   exemplo, não modela `Tax` nem `RmtInf.Strd`.
   """
 
-  alias Isox.Dictionary.Entry
+  alias ISOX.Dictionary.Entry
 
   @messages [
-    Isox.AppHdr,
-    Isox.Admi002,
-    Isox.Admi004,
-    Isox.Camt014,
-    Isox.Camt025,
-    Isox.Camt029,
-    Isox.Camt052,
-    Isox.Camt053,
-    Isox.Camt054,
-    Isox.Camt055,
-    Isox.Camt060,
-    Isox.Pacs002,
-    Isox.Pacs004,
-    Isox.Pacs008,
-    Isox.Pain009,
-    Isox.Pain011,
-    Isox.Pain012,
-    Isox.Pain013,
-    Isox.Pain014,
-    Isox.Pibr001,
-    Isox.Pibr002,
-    Isox.Reda014,
-    Isox.Reda016,
-    Isox.Reda017,
-    Isox.Reda022,
-    Isox.Reda031,
-    Isox.Reda041,
-    Isox.Trck002
+    ISOX.AppHdr,
+    ISOX.ADMI002,
+    ISOX.ADMI004,
+    ISOX.CAMT014,
+    ISOX.CAMT025,
+    ISOX.CAMT029,
+    ISOX.CAMT052,
+    ISOX.CAMT053,
+    ISOX.CAMT054,
+    ISOX.CAMT055,
+    ISOX.CAMT060,
+    ISOX.PACS002,
+    ISOX.PACS004,
+    ISOX.PACS008,
+    ISOX.PAIN009,
+    ISOX.PAIN011,
+    ISOX.PAIN012,
+    ISOX.PAIN013,
+    ISOX.PAIN014,
+    ISOX.PIBR001,
+    ISOX.PIBR002,
+    ISOX.REDA014,
+    ISOX.REDA016,
+    ISOX.REDA017,
+    ISOX.REDA022,
+    ISOX.REDA031,
+    ISOX.REDA041,
+    ISOX.TRCK002
   ]
 
   @doc """
@@ -84,7 +84,7 @@ defmodule Isox.Dictionary do
   @doc """
   Todos os campos de uma mensagem, na ordem em que aparecem no XML.
 
-      iex> Isox.Dictionary.fields(Isox.Pibr001) |> Enum.map(& &1.field)
+      iex> ISOX.Dictionary.fields(ISOX.PIBR001) |> Enum.map(& &1.field)
       [:msg_id, :created_at, :data]
   """
   @spec fields(module()) :: [Entry.t()]
@@ -98,11 +98,11 @@ defmodule Isox.Dictionary do
   @doc """
   Um campo específico.
 
-      iex> {:ok, entrada} = Isox.Dictionary.field(Isox.Pacs008, :purp_cd)
+      iex> {:ok, entrada} = ISOX.Dictionary.field(ISOX.PACS008, :purp_cd)
       iex> entrada.name_br
       "finalidadeDaTransacao"
 
-      iex> Isox.Dictionary.field(Isox.Pacs008, :nao_existe)
+      iex> ISOX.Dictionary.field(ISOX.PACS008, :nao_existe)
       :error
   """
   @spec field(module(), atom()) :: {:ok, Entry.t()} | :error
@@ -118,7 +118,7 @@ defmodule Isox.Dictionary do
   @doc """
   Os valores aceitos por um campo de domínio, com o significado de cada um.
 
-      iex> {:ok, codigos} = Isox.Dictionary.codes(Isox.Pacs008, :purp_cd)
+      iex> {:ok, codigos} = ISOX.Dictionary.codes(ISOX.PACS008, :purp_cd)
       iex> codigos["GSCB"]
       "Pix Troco: compra com saque de dinheiro em espécie no mesmo pagamento."
 
@@ -145,8 +145,8 @@ defmodule Isox.Dictionary do
   descrição. Ignora acento e caixa, porque ninguém lembra se o catálogo
   escreveu "transacao" ou "transação".
 
-      iex> Isox.Dictionary.search("idFimAFim") |> Enum.any?(fn {m, e} ->
-      ...>   m == Isox.Pacs008 and e.field == :end_to_end_id
+      iex> ISOX.Dictionary.search("idFimAFim") |> Enum.any?(fn {m, e} ->
+      ...>   m == ISOX.PACS008 and e.field == :end_to_end_id
       ...> end)
       true
   """
@@ -163,7 +163,7 @@ defmodule Isox.Dictionary do
   @doc """
   O campo explicado em texto corrido, para ler no IEx.
 
-      Isox.Pacs008 |> Isox.Dictionary.explain(:dbtr_acct_id) |> IO.puts()
+      ISOX.PACS008 |> ISOX.Dictionary.explain(:dbtr_acct_id) |> IO.puts()
   """
   @spec explain(module(), atom()) :: String.t()
   def explain(message, field) do
@@ -207,7 +207,7 @@ defmodule Isox.Dictionary do
     #{linhas}
 
     Caminho no XML e regra de preenchimento de cada campo:
-    `Isox.Dictionary.explain/2`.
+    `ISOX.Dictionary.explain/2`.
     """
     |> String.trim_trailing()
   end
@@ -307,7 +307,7 @@ defmodule Isox.Dictionary do
 
   defp data_module(message) do
     with true <- message in @messages,
-         module = Module.concat(Isox.Dictionary, message |> Module.split() |> List.last()),
+         module = Module.concat(ISOX.Dictionary, message |> Module.split() |> List.last()),
          true <- Code.ensure_loaded?(module) do
       {:ok, module}
     else

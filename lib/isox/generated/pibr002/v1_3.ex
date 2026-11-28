@@ -1,37 +1,37 @@
-defmodule Isox.Generated.Pibr002.V1_3 do
+defmodule ISOX.Generated.PIBR002.V1_3 do
   @moduledoc false
 
-  alias Isox.Xml.Codec
+  alias ISOX.Xml.Codec
 
   def namespace, do: "https://www.bcb.gov.br/pi/pibr.002/1.3"
   def msg_def_idr, do: "pibr.002.spi.1.3"
 
   def schema do
-    %Isox.Schema.Element{
+    %ISOX.Schema.Element{
       tag: "Envelope",
-      type: %Isox.Schema.ComplexType{
+      type: %ISOX.Schema.ComplexType{
         content: [
-          %Isox.Schema.Element{
+          %ISOX.Schema.Element{
             tag: "AppHdr",
-            type: Isox.Generated.Head001.type(),
+            type: ISOX.Generated.HEAD001.type(),
             min: 1,
             max: 1
           },
-          %Isox.Schema.Element{
+          %ISOX.Schema.Element{
             tag: "Document",
-            type: %Isox.Schema.ComplexType{
+            type: %ISOX.Schema.ComplexType{
               content: [
-                %Isox.Schema.Element{
+                %ISOX.Schema.Element{
                   tag: "EchoRpt",
-                  type: %Isox.Schema.ComplexType{
+                  type: %ISOX.Schema.ComplexType{
                     content: [
-                      %Isox.Schema.Element{
+                      %ISOX.Schema.Element{
                         tag: "GrpHdr",
-                        type: %Isox.Schema.ComplexType{
+                        type: %ISOX.Schema.ComplexType{
                           content: [
-                            %Isox.Schema.Element{
+                            %ISOX.Schema.Element{
                               tag: "MsgId",
-                              type: %Isox.Schema.SimpleType{
+                              type: %ISOX.Schema.SimpleType{
                                 base: "string",
                                 pattern: "[M][0-9A-Z]{8}[a-zA-Z0-9]{23}",
                                 enum: nil,
@@ -45,9 +45,9 @@ defmodule Isox.Generated.Pibr002.V1_3 do
                               min: 1,
                               max: 1
                             },
-                            %Isox.Schema.Element{
+                            %ISOX.Schema.Element{
                               tag: "CreDtTm",
-                              type: %Isox.Schema.SimpleType{
+                              type: %ISOX.Schema.SimpleType{
                                 base: "dateTime",
                                 pattern:
                                   "[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z",
@@ -69,13 +69,13 @@ defmodule Isox.Generated.Pibr002.V1_3 do
                         min: 1,
                         max: 1
                       },
-                      %Isox.Schema.Element{
+                      %ISOX.Schema.Element{
                         tag: "EchoTxInf",
-                        type: %Isox.Schema.ComplexType{
+                        type: %ISOX.Schema.ComplexType{
                           content: [
-                            %Isox.Schema.Element{
+                            %ISOX.Schema.Element{
                               tag: "OrgnlData",
-                              type: %Isox.Schema.SimpleType{
+                              type: %ISOX.Schema.SimpleType{
                                 base: "string",
                                 pattern: nil,
                                 enum: nil,

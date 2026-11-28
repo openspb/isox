@@ -1,7 +1,7 @@
-defmodule Isox.Reda016 do
+defmodule ISOX.REDA016 do
   @moduledoc """
-  Resposta a um pedido de cadastro: o desfecho de uma `Isox.Reda014`,
-  `Isox.Reda022` ou `Isox.Reda031`.
+  Resposta a um pedido de cadastro: o desfecho de uma `ISOX.REDA014`,
+  `ISOX.REDA022` ou `ISOX.REDA031`.
 
   Versão 1.5. A correlação com o pedido é por `orgnl_msg_id`.
 
@@ -9,7 +9,7 @@ defmodule Isox.Reda016 do
   O do meio é o que costuma surpreender: `"QUED"` não é erro, é o pedido
   de registro de um indireto que já tem liquidante. O liquidante atual
   ganha 24 horas para confirmar o fim do relacionamento, e o prazo vem na
-  `Isox.Reda017`.
+  `ISOX.REDA017`.
 
   ## Regra cruzada que o XSD não expressa
 
@@ -19,11 +19,11 @@ defmodule Isox.Reda016 do
   para apontar. `rspnsbl_pty_ispb` mora dentro do bloco de `sys_pty_ispb`,
   então não existe sem ele. `encode/3` valida tudo isso.
 
-  #{Isox.Dictionary.doc(__MODULE__)}
+  #{ISOX.Dictionary.doc(__MODULE__)}
   """
 
-  alias Isox.AppHdr
-  alias Isox.Generated.Reda016.V1_5
+  alias ISOX.AppHdr
+  alias ISOX.Generated.REDA016.V1_5
 
   @type version :: :v1_5
 
@@ -73,7 +73,7 @@ defmodule Isox.Reda016 do
   @doc "Decodifica um XML de reda.016 de volta para a struct."
   @spec decode(binary()) :: {:ok, t(), version()} | {:error, term()}
   def decode(xml) when is_binary(xml) do
-    case Isox.Registry.decode(xml) do
+    case ISOX.Registry.decode(xml) do
       {:ok, module, term} ->
         case Map.fetch(@version_by_module, module) do
           {:ok, version} -> {:ok, struct_from_term(term), version}

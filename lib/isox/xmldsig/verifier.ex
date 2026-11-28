@@ -1,4 +1,4 @@
-defmodule Isox.Xmldsig.Verifier do
+defmodule ISOX.Xmldsig.Verifier do
   @moduledoc """
   Verificação do perfil de assinatura SPI (Manual de Segurança do SFN Vol.
   II §3.3): recalcula os três digests com canonicalização real, porque os
@@ -22,7 +22,7 @@ defmodule Isox.Xmldsig.Verifier do
   pública dele pra verificar a assinatura.
   """
 
-  import Isox.Xmldsig.Xml
+  import ISOX.Xmldsig.Xml
 
   require Record
 
@@ -44,7 +44,7 @@ defmodule Isox.Xmldsig.Verifier do
     Record.extract(:OTPSubjectPublicKeyInfo, from_lib: "public_key/include/public_key.hrl")
   )
 
-  alias Isox.Xmldsig.{Canonicalizer, Signer, Transforms}
+  alias ISOX.Xmldsig.{Canonicalizer, Signer, Transforms}
 
   @type error ::
           :missing_app_hdr

@@ -1,7 +1,7 @@
-defmodule IsoxTest do
+defmodule ISOXTest do
   use ExUnit.Case, async: true
 
-  alias Isox.{AppHdr, Envelope, Pacs008}
+  alias ISOX.{AppHdr, Envelope, PACS008}
 
   @agora DateTime.utc_now() |> DateTime.truncate(:millisecond)
 
@@ -12,7 +12,7 @@ defmodule IsoxTest do
     created_at: @agora
   }
 
-  @message %Pacs008{
+  @message %PACS008{
     msg_id: "M123456780123456789abcdefghijklm",
     created_at: @agora,
     svc_lvl_prtry: "PAGPRI",
@@ -33,26 +33,26 @@ defmodule IsoxTest do
   test "encode/2 e decode/1 fazem o caminho de ida e volta via envelope" do
     envelope = %Envelope{header: @header, message: @message}
 
-    assert {:ok, xml} = Isox.encode(envelope, :v1_16)
-    assert {:ok, %Envelope{header: header, message: message}, :v1_16} = Isox.decode(xml)
+    assert {:ok, xml} = ISOX.encode(envelope, :v1_16)
+    assert {:ok, %Envelope{header: header, message: message}, :v1_16} = ISOX.decode(xml)
 
     assert message == @message
     assert header == @header
   end
 
   test "decode/1 identifica sozinho o tipo da mensagem, sem quem chama precisar saber qual é" do
-    {:ok, xml} = Pacs008.encode(@message, @header, :v1_15)
+    {:ok, xml} = PACS008.encode(@message, @header, :v1_15)
 
-    assert {:ok, %Envelope{message: %Pacs008{} = message}, :v1_15} = Isox.decode(xml)
+    assert {:ok, %Envelope{message: %PACS008{} = message}, :v1_15} = ISOX.decode(xml)
     assert message.end_to_end_id == @message.end_to_end_id
   end
 
   test "decode/1 erra claro pra XML de namespace desconhecido" do
-    assert {:error, {:unknown_namespace, nil}} = Isox.decode("<Envelope></Envelope>")
+    assert {:error, {:unknown_namespace, nil}} = ISOX.decode("<Envelope></Envelope>")
   end
 
   test "sign/4, verify/2 e generate_test_certificate/0 fecham o ciclo de assinatura" do
-    psp = Isox.generate_test_certificate()
+    psp = ISOX.generate_test_certificate()
 
     app_hdr_xml =
       ~s(<AppHdr xmlns="urn:pix"><Fr>11111111</Fr><To>22222222</To>) <>
@@ -64,7 +64,7 @@ defmodule IsoxTest do
       ~s(<Document xmlns="urn:pix:pacs.008"><FIToFICstmrCdtTrf><GrpHdr><MsgId>x</MsgId></GrpHdr></FIToFICstmrCdtTrf></Document>)
 
     signature_xml =
-      Isox.sign(app_hdr_xml, document_xml, psp.private_key_der, psp.certificate_der)
+      ISOX.sign(app_hdr_xml, document_xml, psp.private_key_der, psp.certificate_der)
 
     envelope_xml =
       ~s(<Envelope xmlns="urn:envelope">) <>
@@ -72,6 +72,6 @@ defmodule IsoxTest do
         document_xml <>
         ~s(</Envelope>)
 
-    assert :ok = Isox.verify(envelope_xml, psp.certificate_der)
+    assert :ok = ISOX.verify(envelope_xml, psp.certificate_der)
   end
 end

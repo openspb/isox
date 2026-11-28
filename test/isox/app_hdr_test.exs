@@ -1,7 +1,7 @@
-defmodule Isox.AppHdrTest do
+defmodule ISOX.AppHdrTest do
   use ExUnit.Case, async: true
 
-  alias Isox.AppHdr
+  alias ISOX.AppHdr
 
   test "term/2 e from_term/1 são inversos nos campos que from_term conhece" do
     header = %AppHdr{

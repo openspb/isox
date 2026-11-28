@@ -1,7 +1,7 @@
-defmodule Isox.Pain011Test do
+defmodule ISOX.Pain011Test do
   use ExUnit.Case, async: true
 
-  alias Isox.{AppHdr, Pain011}
+  alias ISOX.{AppHdr, PAIN011}
 
   @agora DateTime.utc_now() |> DateTime.truncate(:millisecond)
 
@@ -12,7 +12,7 @@ defmodule Isox.Pain011Test do
     created_at: @agora
   }
 
-  @message %Pain011{
+  @message %PAIN011{
     msg_id: "M123456780123456789abcdefghijklm",
     created_at: @agora,
     instg_agt_ispb: "22222222",
@@ -33,8 +33,8 @@ defmodule Isox.Pain011Test do
   }
 
   test "sem SplmtryData (opcional aqui), monta e volta pra struct" do
-    assert {:ok, xml} = Pain011.encode(@message, @header, :v1_3)
-    assert {:ok, de_volta, :v1_3} = Pain011.decode(xml)
+    assert {:ok, xml} = PAIN011.encode(@message, @header, :v1_3)
+    assert {:ok, de_volta, :v1_3} = PAIN011.decode(xml)
 
     assert de_volta.orgnl_mndt_id == @message.orgnl_mndt_id
     assert de_volta.cxl_rsn_prtry == "ACCL"
@@ -48,8 +48,8 @@ defmodule Isox.Pain011Test do
       | mndt_prcg_dtls: [%{tp: "CRTN", dt_tm: @agora}, %{tp: "CLTN", dt_tm: @agora}]
     }
 
-    assert {:ok, xml} = Pain011.encode(message, @header, :v1_3)
-    assert {:ok, de_volta, :v1_3} = Pain011.decode(xml)
+    assert {:ok, xml} = PAIN011.encode(message, @header, :v1_3)
+    assert {:ok, de_volta, :v1_3} = PAIN011.decode(xml)
     assert de_volta.mndt_prcg_dtls == message.mndt_prcg_dtls
   end
 
@@ -58,7 +58,7 @@ defmodule Isox.Pain011Test do
   # "pelo menos 1". Os 2 exemplos oficiais do BCB confirmam sempre 2.
   test "1 ou 3 itens em mndt_prcg_dtls é rejeitado (schema real exige exatamente 2)" do
     com_1 = %{@message | mndt_prcg_dtls: [%{tp: "CRTN", dt_tm: @agora}]}
-    assert {:error, _reason} = Pain011.encode(com_1, @header, :v1_3)
+    assert {:error, _reason} = PAIN011.encode(com_1, @header, :v1_3)
 
     com_3 = %{
       @message
@@ -69,18 +69,18 @@ defmodule Isox.Pain011Test do
         ]
     }
 
-    assert {:error, _reason} = Pain011.encode(com_3, @header, :v1_3)
+    assert {:error, _reason} = PAIN011.encode(com_3, @header, :v1_3)
   end
 
   test "orgnl_trckg_ind fora do léxico xs:boolean é rejeitado" do
     message = %{@message | orgnl_trckg_ind: "sim"}
-    assert {:error, reason} = Pain011.encode(message, @header, :v1_3)
+    assert {:error, reason} = PAIN011.encode(message, @header, :v1_3)
     assert reason =~ "boolean válido"
   end
 
   test "campo obrigatório ausente é rejeitado antes de montar XML" do
     message = %{@message | orgnl_mndt_id: nil}
-    assert {:error, reason} = Pain011.encode(message, @header, :v1_3)
+    assert {:error, reason} = PAIN011.encode(message, @header, :v1_3)
     assert reason =~ "orgnl_mndt_id"
   end
 
@@ -90,6 +90,6 @@ defmodule Isox.Pain011Test do
     <Envelope xmlns="https://www.bcb.gov.br/pi/pain.011/1.3"><Nada/></Envelope>
     """
 
-    assert {:error, _reason} = Pain011.decode(outro_xml)
+    assert {:error, _reason} = PAIN011.decode(outro_xml)
   end
 end

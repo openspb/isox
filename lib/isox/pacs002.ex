@@ -1,7 +1,7 @@
-defmodule Isox.Pacs002 do
+defmodule ISOX.PACS002 do
   @moduledoc """
-  Relatório de status: a resposta a uma `Isox.Pacs008` ou a uma
-  `Isox.Pacs004`.
+  Relatório de status: a resposta a uma `ISOX.PACS008` ou a uma
+  `ISOX.PACS004`.
 
   Versões 1.16 e 1.17 (ADR 0002). Aponta a mensagem original por
   `orgnl_instr_id` e `orgnl_end_to_end_id`, e diz em `tx_sts` o que
@@ -29,11 +29,11 @@ defmodule Isox.Pacs002 do
   cardinalidade. Isso inclui o enum de `Rsn.Cd`, que diverge entre 1.16 e
   1.17.
 
-  #{Isox.Dictionary.doc(__MODULE__)}
+  #{ISOX.Dictionary.doc(__MODULE__)}
   """
 
-  alias Isox.AppHdr
-  alias Isox.Generated.Pacs002.{V1_16, V1_17}
+  alias ISOX.AppHdr
+  alias ISOX.Generated.PACS002.{V1_16, V1_17}
 
   @type version :: :v1_16 | :v1_17
 
@@ -114,7 +114,7 @@ defmodule Isox.Pacs002 do
   """
   @spec decode(binary()) :: {:ok, t() | [t(), ...], version()} | {:error, term()}
   def decode(xml) when is_binary(xml) do
-    with {:ok, module, term} <- Isox.Registry.decode(xml),
+    with {:ok, module, term} <- ISOX.Registry.decode(xml),
          {:ok, version} <- version_for(module),
          {:ok, message_or_messages} <- struct_from_term(term) do
       {:ok, message_or_messages, version}

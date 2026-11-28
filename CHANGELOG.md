@@ -5,12 +5,35 @@ este projeto segue [versionamento semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+### Quebra de compatibilidade
+
+- O namespace da lib passa de `Isox` para `ISOX`, e o nome de cada módulo
+  de mensagem fica todo em caixa alta: `Isox.Pacs008` vira
+  `ISOX.PACS008`, `Isox.Camt053` vira `ISOX.CAMT053`, e assim por diante.
+  Os demais módulos só trocam o prefixo (`ISOX.AppHdr`, `ISOX.Envelope`,
+  `ISOX.Dictionary`, `ISOX.Xmldsig.Signer`). O nome do pacote no Hex, o
+  app (`:isox`) e as tarefas mix continuam iguais.
+
+  Não há camada de compatibilidade: struct com nome antigo não casa com
+  struct com nome novo, então a troca precisa ser feita de uma vez no
+  código de quem usa a lib. Na raiz do projeto, isto resolve o caso comum:
+
+  ```sh
+  grep -rlE '\bIsox\b|\b(Admi|Camt|Pacs|Pain|Pibr|Reda|Trck)[0-9]{3}\b' lib test config 2>/dev/null \
+    | xargs perl -pi -e 's/\bIsox\b/ISOX/g; s/\b(Admi|Camt|Pacs|Pain|Pibr|Reda|Trck)(\d{3})\b/uc($1).$2/ge'
+  ```
+
+  A segunda substituição pega também a mensagem usada por alias
+  (`alias ISOX.Pacs008` seguido de `Pacs008.encode(...)`). Confira o diff
+  antes de commitar: o comando troca qualquer `Isox` com essa grafia,
+  inclusive em texto.
+
 ### Adicionado
 
 - Cheatsheet das mensagens na documentação: as 28 mensagens agrupadas por
   fluxo (pagamento, Pix Automático, Conta PI, cadastro e outros), cada uma
   com a frase de para que serve e a tabela dos seus campos, com o nome que
-  o BCB dá a cada um. Um índice no topo leva direto a cada mensagem. É gerado de `Isox.Dictionary` por
+  o BCB dá a cada um. Um índice no topo leva direto a cada mensagem. É gerado de `ISOX.Dictionary` por
   `mix isox.cheatsheet`, e um teste falha se o arquivo ficar para trás do
   dicionário.
 
@@ -32,7 +55,7 @@ este projeto segue [versionamento semântico](https://semver.org/lang/pt-BR/).
 - `decode` recusa conteúdo depois do elemento raiz, que antes era
   descartado sem aviso.
 - O título de cada página da documentação separa página e projeto com
-  ponto médio (`Isox.Pacs008 · Isox v0.3.0`), no lugar do travessão que o
+  ponto médio (`ISOX.PACS008 · ISOX v0.3.0`), no lugar do travessão que o
   ExDoc põe por padrão. `mix docs` faz a troca depois de gerar.
 
 ### Corrigido

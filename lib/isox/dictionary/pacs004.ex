@@ -1,9 +1,9 @@
-defmodule Isox.Dictionary.Pacs004 do
+defmodule ISOX.Dictionary.PACS004 do
   @moduledoc false
 
-  import Isox.Dictionary.Builder
+  import ISOX.Dictionary.Builder
 
-  alias Isox.Dictionary.Entry
+  alias ISOX.Dictionary.Entry
 
   @tx "PmtRtr/TxInf"
 

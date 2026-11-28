@@ -1,11 +1,11 @@
-defmodule Isox.Pain009 do
+defmodule ISOX.PAIN009 do
   @moduledoc """
   Solicitação de recorrência do Pix Automático: pede ao participante do
   pagador que autorize uma série de cobranças.
 
   Versão 1.1. Cria a recorrência em estado pendente, com identificador,
-  frequência, vigência e valor. A resposta é uma `Isox.Pain012`, e o
-  cancelamento é uma `Isox.Pain011`.
+  frequência, vigência e valor. A resposta é uma `ISOX.PAIN012`, e o
+  cancelamento é uma `ISOX.PAIN011`.
 
   São dois identificadores, e eles não se confundem: `mndt_id` é a
   recorrência, o vínculo que dura; `mndt_req_id` é este pedido de
@@ -25,11 +25,11 @@ defmodule Isox.Pain009 do
   `Mndt` é ilimitado no schema. `encode/3` aceita uma mensagem ou uma
   lista, e `decode/1` devolve uma struct ou uma lista, conforme o XML.
 
-  #{Isox.Dictionary.doc(__MODULE__)}
+  #{ISOX.Dictionary.doc(__MODULE__)}
   """
 
-  alias Isox.AppHdr
-  alias Isox.Generated.Pain009.V1_1
+  alias ISOX.AppHdr
+  alias ISOX.Generated.PAIN009.V1_1
 
   @type version :: :v1_1
 
@@ -122,7 +122,7 @@ defmodule Isox.Pain009 do
   """
   @spec decode(binary()) :: {:ok, t() | [t(), ...], version()} | {:error, term()}
   def decode(xml) when is_binary(xml) do
-    with {:ok, module, term} <- Isox.Registry.decode(xml),
+    with {:ok, module, term} <- ISOX.Registry.decode(xml),
          {:ok, version} <- version_for(module),
          {:ok, message_or_messages} <- struct_from_term(term) do
       {:ok, message_or_messages, version}

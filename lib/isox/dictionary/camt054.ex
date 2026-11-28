@@ -1,9 +1,9 @@
-defmodule Isox.Dictionary.Camt054 do
+defmodule ISOX.Dictionary.CAMT054 do
   @moduledoc false
 
-  import Isox.Dictionary.Builder
+  import ISOX.Dictionary.Builder
 
-  alias Isox.Dictionary.Entry
+  alias ISOX.Dictionary.Entry
 
   @ntry "BkToCstmrDbtCdtNtfctn/Ntfctn/Ntry"
   @tx "#{@ntry}/NtryDtls/TxDtls"

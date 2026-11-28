@@ -1,8 +1,8 @@
-defmodule Isox.Xsd.CompilerTest do
+defmodule ISOX.Xsd.CompilerTest do
   use ExUnit.Case, async: true
 
-  alias Isox.Schema.{Attribute, Choice, ComplexType, Element, SimpleType}
-  alias Isox.Xsd.{Compiler, Reader}
+  alias ISOX.Schema.{Attribute, Choice, ComplexType, Element, SimpleType}
+  alias ISOX.Xsd.{Compiler, Reader}
 
   defp root(xsd) do
     xsd |> Reader.read_content() |> Compiler.resolve_root()

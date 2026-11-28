@@ -1,4 +1,4 @@
-# Isox
+# ISOX
 
 [![CI](https://github.com/openspb/isox/actions/workflows/ci.yml/badge.svg)](https://github.com/openspb/isox/actions/workflows/ci.yml)
 [![Hex.pm](https://img.shields.io/hexpm/v/isox.svg)](https://hex.pm/packages/isox)
@@ -26,21 +26,21 @@ end
 
 ## Uso
 
-Toda mensagem do catálogo viaja com um cabeçalho comum (`Isox.AppHdr`). Os
-dois juntos formam um `Isox.Envelope`, que é a entrada de `Isox.encode/2` e
-a saída de `Isox.decode/1`.
+Toda mensagem do catálogo viaja com um cabeçalho comum (`ISOX.AppHdr`). Os
+dois juntos formam um `ISOX.Envelope`, que é a entrada de `ISOX.encode/2` e
+a saída de `ISOX.decode/1`.
 
 ```elixir
 # Truncar pra milissegundo importa: é a precisão que o XML carrega de volta.
 # Sem truncar, o valor devolvido por decode/1 não é `==` ao original.
-header = %Isox.AppHdr{
+header = %ISOX.AppHdr{
   from_ispb: "11111111",
   to_ispb: "22222222",
   biz_msg_idr: "M123456780123456789abcdefghijklm",
   created_at: DateTime.utc_now() |> DateTime.truncate(:millisecond)
 }
 
-mensagem = %Isox.Pacs008{
+mensagem = %ISOX.PACS008{
   msg_id: "M123456780123456789abcdefghijklm",
   created_at: DateTime.utc_now() |> DateTime.truncate(:millisecond),
   svc_lvl_prtry: "PAGPRI",
@@ -58,13 +58,13 @@ mensagem = %Isox.Pacs008{
   purp_cd: "IPAY"
 }
 
-envelope = %Isox.Envelope{header: header, message: mensagem}
+envelope = %ISOX.Envelope{header: header, message: mensagem}
 
-{:ok, xml} = Isox.encode(envelope, :v1_16)
-{:ok, %Isox.Envelope{message: ^mensagem}, :v1_16} = Isox.decode(xml)
+{:ok, xml} = ISOX.encode(envelope, :v1_16)
+{:ok, %ISOX.Envelope{message: ^mensagem}, :v1_16} = ISOX.decode(xml)
 ```
 
-`Isox.decode/1` descobre o tipo da mensagem e a versão do schema pelo
+`ISOX.decode/1` descobre o tipo da mensagem e a versão do schema pelo
 namespace do XML, então você não precisa saber de antemão o que está
 chegando.
 
@@ -72,22 +72,22 @@ Quando o tipo já é conhecido, cada mensagem tem seu módulo de baixo nível,
 com a mesma forma de API e sem o despacho automático:
 
 ```elixir
-{:ok, xml} = Isox.Pacs008.encode(mensagem, header, :v1_16)
-{:ok, ^mensagem, :v1_16} = Isox.Pacs008.decode(xml)
+{:ok, xml} = ISOX.PACS008.encode(mensagem, header, :v1_16)
+{:ok, ^mensagem, :v1_16} = ISOX.PACS008.decode(xml)
 ```
 
-Mensagens cobertas: `Admi002`, `Admi004`, `Camt014`, `Camt025`, `Camt029`,
-`Camt052`, `Camt053`, `Camt054`, `Camt055`, `Camt060`, `Pacs002`,
-`Pacs004`, `Pacs008`, `Pain009`, `Pain011`, `Pain012`, `Pain013`,
-`Pain014`, `Pibr001`, `Pibr002`, `Reda014`, `Reda016`, `Reda017`,
-`Reda022`, `Reda031`, `Reda041`, `Trck002`.
+Mensagens cobertas: `ADMI002`, `ADMI004`, `CAMT014`, `CAMT025`, `CAMT029`,
+`CAMT052`, `CAMT053`, `CAMT054`, `CAMT055`, `CAMT060`, `PACS002`,
+`PACS004`, `PACS008`, `PAIN009`, `PAIN011`, `PAIN012`, `PAIN013`,
+`PAIN014`, `PIBR001`, `PIBR002`, `REDA014`, `REDA016`, `REDA017`,
+`REDA022`, `REDA031`, `REDA041`, `TRCK002`.
 
 ### Lote
 
 Onze mensagens aceitam várias transações num XML só, porque o elemento de
-transação é `max: ilimitado` no XSD: `Pacs002`, `Pacs004`, `Pacs008`,
-`Camt052`, `Camt053`, `Camt054`, `Pain009`, `Pain012`, `Pain013`,
-`Pain014` e `Trck002`.
+transação é `max: ilimitado` no XSD: `PACS002`, `PACS004`, `PACS008`,
+`CAMT052`, `CAMT053`, `CAMT054`, `PAIN009`, `PAIN012`, `PAIN013`,
+`PAIN014` e `TRCK002`.
 
 `encode/3` aceita uma mensagem ou uma lista. `decode/1` devolve uma struct
 ou uma lista, conforme o que o XML trouxer. É a mesma função nos dois
@@ -95,14 +95,14 @@ casos, sem API paralela:
 
 ```elixir
 # enviando um lote de 2 devoluções (pacs.004)
-{:ok, xml} = Isox.Pacs004.encode([devolucao1, devolucao2], header, :v1_5)
+{:ok, xml} = ISOX.PACS004.encode([devolucao1, devolucao2], header, :v1_5)
 
 # recebendo: decode devolve lista quando o XML trouxer mais de 1 item
-{:ok, [d1, d2], :v1_5} = Isox.Pacs004.decode(xml)
+{:ok, [d1, d2], :v1_5} = ISOX.PACS004.decode(xml)
 
 # 1 mensagem continua funcionando igual, sem lista
-{:ok, xml} = Isox.Pacs004.encode(devolucao1, header, :v1_5)
-{:ok, ^devolucao1, :v1_5} = Isox.Pacs004.decode(xml)
+{:ok, xml} = ISOX.PACS004.encode(devolucao1, header, :v1_5)
+{:ok, ^devolucao1, :v1_5} = ISOX.PACS004.decode(xml)
 ```
 
 Campos de `GrpHdr` como `msg_id` e `created_at` são únicos por XML, não por
@@ -114,11 +114,11 @@ primeiro e ignorar o resto em silêncio.
 
 Integrar com o SPI é passar o dia com a planilha do catálogo aberta do lado
 do editor para descobrir que `dbtr_acct_id` é a conta do pagador. O
-`Isox.Dictionary` traz essa informação para dentro do código.
+`ISOX.Dictionary` traz essa informação para dentro do código.
 
 ```elixir
-iex> Isox.Pacs008 |> Isox.explain(:dbtr_acct_id) |> IO.puts()
-Campo            Isox.Pacs008.dbtr_acct_id
+iex> ISOX.PACS008 |> ISOX.explain(:dbtr_acct_id) |> IO.puts()
+Campo            ISOX.PACS008.dbtr_acct_id
 Nome no catálogo contaUsuarioPagador
 Caminho XML      FIToFICstmrCdtTrf/CdtTrfTxInf/DbtrAcct/Id/Othr/Id
 Tipo             texto, até 20 caracteres
@@ -132,7 +132,7 @@ qualquer documento oficial do Pix.
 Campo de domínio traz os valores aceitos, com o significado de cada um:
 
 ```elixir
-{:ok, codigos} = Isox.Dictionary.codes(Isox.Pacs008, :purp_cd)
+{:ok, codigos} = ISOX.Dictionary.codes(ISOX.PACS008, :purp_cd)
 codigos["GSCB"]
 #=> "Pix Troco: compra com saque de dinheiro em espécie no mesmo pagamento."
 ```
@@ -141,16 +141,16 @@ Quando você não sabe em que mensagem o campo está, procure por qualquer
 termo. A busca ignora acento e caixa:
 
 ```elixir
-Isox.search("chave pix") |> Enum.map(fn {mensagem, campo} -> {mensagem, campo.field} end)
+ISOX.search("chave pix") |> Enum.map(fn {mensagem, campo} -> {mensagem, campo.field} end)
 #=> [
-#=>   {Isox.Camt054, :cdtr_acct_proxy},
-#=>   {Isox.Pacs008, :cdtr_acct_proxy},
-#=>   {Isox.Trck002, :lcl_instrm},
-#=>   {Isox.Trck002, :cdtr_acct_proxy}
+#=>   {ISOX.CAMT054, :cdtr_acct_proxy},
+#=>   {ISOX.PACS008, :cdtr_acct_proxy},
+#=>   {ISOX.TRCK002, :lcl_instrm},
+#=>   {ISOX.TRCK002, :cdtr_acct_proxy}
 #=> ]
 ```
 
-`Isox.fields/1` devolve a mensagem inteira como dado, útil para montar
+`ISOX.fields/1` devolve a mensagem inteira como dado, útil para montar
 formulário ou validação do seu lado. A documentação de cada mensagem traz a
 mesma informação em tabela, gerada a partir do mesmo dicionário.
 
@@ -173,13 +173,13 @@ atributo `URI`).
 ```elixir
 # app_hdr_xml e document_xml precisam vir já em forma canônica exclusiva.
 # sign/4 não canonicaliza: isso é responsabilidade de quem chama.
-signature_xml = Isox.sign(app_hdr_xml, document_xml, minha_chave_privada_der, meu_certificado_der)
+signature_xml = ISOX.sign(app_hdr_xml, document_xml, minha_chave_privada_der, meu_certificado_der)
 
-:ok = Isox.verify(envelope_recebido_xml, certificado_de_quem_assinou_der)
+:ok = ISOX.verify(envelope_recebido_xml, certificado_de_quem_assinou_der)
 ```
 
 Para controle mais fino, como montar um perfil com outro número de
-`<ds:Reference>`, use `Isox.Xmldsig.Signer` e `Isox.Xmldsig.Verifier`
+`<ds:Reference>`, use `ISOX.Xmldsig.Signer` e `ISOX.Xmldsig.Verifier`
 direto.
 
 ### Certificados
@@ -195,15 +195,15 @@ o Bacen faz o espelho disso.
 Para testar localmente, gere um par para cada lado:
 
 ```elixir
-psp = Isox.generate_test_certificate()
+psp = ISOX.generate_test_certificate()
 
-signature_xml = Isox.sign(app_hdr_xml, document_xml, psp.private_key_der, psp.certificate_der)
+signature_xml = ISOX.sign(app_hdr_xml, document_xml, psp.private_key_der, psp.certificate_der)
 
 # quem recebe verifica com o certificado do PSP, não com o próprio
-:ok = Isox.verify(envelope_xml, psp.certificate_der)
+:ok = ISOX.verify(envelope_xml, psp.certificate_der)
 ```
 
-`Isox.generate_test_certificate/0` gera tudo em memória e serve só para
+`ISOX.generate_test_certificate/0` gera tudo em memória e serve só para
 teste.
 
 Em produção, chave privada não entra em código nem em variável de ambiente
@@ -222,7 +222,7 @@ como dependência do seu projeto, não do isox:
 ```elixir
 # mix.exs: {:pkcs12, "~> 0.1"}
 p12 = PKCS12.decode!(File.read!("psp.pfx"), senha)
-Isox.sign(app_hdr_xml, document_xml, p12.private_key, p12.certificate)
+ISOX.sign(app_hdr_xml, document_xml, p12.private_key, p12.certificate)
 ```
 
 Para medir o throughput local de assinatura e verificação:

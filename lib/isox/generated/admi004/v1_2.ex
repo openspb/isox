@@ -1,37 +1,37 @@
-defmodule Isox.Generated.Admi004.V1_2 do
+defmodule ISOX.Generated.ADMI004.V1_2 do
   @moduledoc false
 
-  alias Isox.Xml.Codec
+  alias ISOX.Xml.Codec
 
   def namespace, do: "https://www.bcb.gov.br/pi/admi.004/1.2"
   def msg_def_idr, do: "admi.004.spi.1.2"
 
   def schema do
-    %Isox.Schema.Element{
+    %ISOX.Schema.Element{
       tag: "Envelope",
-      type: %Isox.Schema.ComplexType{
+      type: %ISOX.Schema.ComplexType{
         content: [
-          %Isox.Schema.Element{
+          %ISOX.Schema.Element{
             tag: "AppHdr",
-            type: Isox.Generated.Head001.type(),
+            type: ISOX.Generated.HEAD001.type(),
             min: 1,
             max: 1
           },
-          %Isox.Schema.Element{
+          %ISOX.Schema.Element{
             tag: "Document",
-            type: %Isox.Schema.ComplexType{
+            type: %ISOX.Schema.ComplexType{
               content: [
-                %Isox.Schema.Element{
+                %ISOX.Schema.Element{
                   tag: "SysEvtNtfctn",
-                  type: %Isox.Schema.ComplexType{
+                  type: %ISOX.Schema.ComplexType{
                     content: [
-                      %Isox.Schema.Element{
+                      %ISOX.Schema.Element{
                         tag: "EvtInf",
-                        type: %Isox.Schema.ComplexType{
+                        type: %ISOX.Schema.ComplexType{
                           content: [
-                            %Isox.Schema.Element{
+                            %ISOX.Schema.Element{
                               tag: "EvtCd",
-                              type: %Isox.Schema.SimpleType{
+                              type: %ISOX.Schema.SimpleType{
                                 base: "string",
                                 pattern: nil,
                                 enum: ["SPI"],
@@ -45,9 +45,9 @@ defmodule Isox.Generated.Admi004.V1_2 do
                               min: 1,
                               max: 1
                             },
-                            %Isox.Schema.Element{
+                            %ISOX.Schema.Element{
                               tag: "EvtDesc",
-                              type: %Isox.Schema.SimpleType{
+                              type: %ISOX.Schema.SimpleType{
                                 base: "string",
                                 pattern: nil,
                                 enum: nil,

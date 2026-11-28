@@ -1,7 +1,7 @@
-defmodule Isox.Pain012 do
+defmodule ISOX.PAIN012 do
   @moduledoc """
   Resposta sobre uma recorrência do Pix Automático: aceita ou recusa uma
-  `Isox.Pain009` ou uma `Isox.Pain011`.
+  `ISOX.PAIN009` ou uma `ISOX.PAIN011`.
 
   Versões 1.3 e 1.4 coexistindo. `accptd` é o campo que se lê primeiro, e
   `mndt_sts` diz a que mensagem esta resposta se refere: `"PDNG"` responde
@@ -36,11 +36,11 @@ defmodule Isox.Pain012 do
   `UndrlygAccptncDtls` é ilimitado no schema. `encode/3` aceita uma
   mensagem ou uma lista, e `decode/1` devolve uma struct ou uma lista.
 
-  #{Isox.Dictionary.doc(__MODULE__)}
+  #{ISOX.Dictionary.doc(__MODULE__)}
   """
 
-  alias Isox.AppHdr
-  alias Isox.Generated.Pain012.{V1_3, V1_4}
+  alias ISOX.AppHdr
+  alias ISOX.Generated.PAIN012.{V1_3, V1_4}
 
   @type version :: :v1_3 | :v1_4
 
@@ -141,7 +141,7 @@ defmodule Isox.Pain012 do
   """
   @spec decode(binary()) :: {:ok, t() | [t(), ...], version()} | {:error, term()}
   def decode(xml) when is_binary(xml) do
-    with {:ok, module, term} <- Isox.Registry.decode(xml),
+    with {:ok, module, term} <- ISOX.Registry.decode(xml),
          {:ok, version} <- version_for(module),
          {:ok, message_or_messages} <- struct_from_term(term) do
       {:ok, message_or_messages, version}

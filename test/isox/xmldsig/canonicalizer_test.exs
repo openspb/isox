@@ -1,7 +1,7 @@
-defmodule Isox.Xmldsig.CanonicalizerTest do
+defmodule ISOX.Xmldsig.CanonicalizerTest do
   use ExUnit.Case, async: true
 
-  alias Isox.Xmldsig.Canonicalizer
+  alias ISOX.Xmldsig.Canonicalizer
 
   test "elemento simples com namespace padrão, sem mudanças a fazer" do
     xml = ~s(<Envelope xmlns="urn:a"><Child>text</Child></Envelope>)

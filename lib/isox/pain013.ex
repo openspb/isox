@@ -1,11 +1,11 @@
-defmodule Isox.Pain013 do
+defmodule ISOX.PAIN013 do
   @moduledoc """
   Instrução de pagamento agendada, vinculada a uma recorrência ativa do
   Pix Automático.
 
-  Versão 2.2. Na data marcada, esta instrução vira uma `Isox.Pacs008`
+  Versão 2.2. Na data marcada, esta instrução vira uma `ISOX.PACS008`
   real, que repete o `end_to_end_id` gerado aqui. A resposta imediata é
-  uma `Isox.Pain014`, dizendo se o participante do pagador aceitou.
+  uma `ISOX.PAIN014`, dizendo se o participante do pagador aceitou.
 
   O valor vai em `Amt/InstdAmt`, não em `IntrBkSttlmAmt`, porque ainda não
   houve liquidação. `Purp` aqui é `Prtry`, com enum próprio, não `Cd` como
@@ -36,11 +36,11 @@ defmodule Isox.Pain013 do
   lista, com `NbOfTxs` ajustado, e `decode/1` devolve uma struct ou uma
   lista.
 
-  #{Isox.Dictionary.doc(__MODULE__)}
+  #{ISOX.Dictionary.doc(__MODULE__)}
   """
 
-  alias Isox.AppHdr
-  alias Isox.Generated.Pain013.V2_2
+  alias ISOX.AppHdr
+  alias ISOX.Generated.PAIN013.V2_2
 
   @type version :: :v2_2
 
@@ -132,7 +132,7 @@ defmodule Isox.Pain013 do
   """
   @spec decode(binary()) :: {:ok, t() | [t(), ...], version()} | {:error, term()}
   def decode(xml) when is_binary(xml) do
-    with {:ok, module, term} <- Isox.Registry.decode(xml),
+    with {:ok, module, term} <- ISOX.Registry.decode(xml),
          {:ok, version} <- version_for(module),
          {:ok, message_or_messages} <- struct_from_term(term) do
       {:ok, message_or_messages, version}

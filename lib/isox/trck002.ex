@@ -1,10 +1,10 @@
-defmodule Isox.Trck002 do
+defmodule ISOX.TRCK002 do
   @moduledoc """
   Autorrelato de transferência interna: o participante avisa ao BC um
   pagamento que ele liquidou por dentro, sem passar pelo SPI.
 
   Versão 1.1. É o chamado book transfer. Independe de pacs.008 e
-  pacs.002, e a resposta é uma `Isox.Camt025`.
+  pacs.002, e a resposta é uma `ISOX.CAMT025`.
 
   `TxSts.Sts` tem valor único (`"ACCC"`) e fica fixo: só se reporta o que
   já foi liquidado.
@@ -33,11 +33,11 @@ defmodule Isox.Trck002 do
   `TrckrStsAndTx/Tx` é ilimitado no schema. `encode/3` aceita uma mensagem
   ou uma lista, e `decode/1` devolve uma struct ou uma lista.
 
-  #{Isox.Dictionary.doc(__MODULE__)}
+  #{ISOX.Dictionary.doc(__MODULE__)}
   """
 
-  alias Isox.AppHdr
-  alias Isox.Generated.Trck002.V1_1
+  alias ISOX.AppHdr
+  alias ISOX.Generated.TRCK002.V1_1
 
   @type version :: :v1_1
 
@@ -126,7 +126,7 @@ defmodule Isox.Trck002 do
   """
   @spec decode(binary()) :: {:ok, t() | [t(), ...], version()} | {:error, term()}
   def decode(xml) when is_binary(xml) do
-    with {:ok, module, term} <- Isox.Registry.decode(xml),
+    with {:ok, module, term} <- ISOX.Registry.decode(xml),
          {:ok, version} <- version_for(module),
          {:ok, message_or_messages} <- struct_from_term(term) do
       {:ok, message_or_messages, version}

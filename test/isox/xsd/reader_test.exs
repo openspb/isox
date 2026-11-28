@@ -1,7 +1,7 @@
-defmodule Isox.Xsd.ReaderTest do
+defmodule ISOX.Xsd.ReaderTest do
   use ExUnit.Case, async: true
 
-  alias Isox.Xsd.Reader
+  alias ISOX.Xsd.Reader
 
   @xsd """
   <?xml version="1.0"?>

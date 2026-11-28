@@ -1,12 +1,12 @@
-defmodule Isox.Pain011 do
+defmodule ISOX.PAIN011 do
   @moduledoc """
   Cancelamento de recorrência do Pix Automático.
 
   Versão 1.3. Carrega uma cópia inteira da recorrência original, nos
   campos prefixados `orgnl_`, mais o motivo do cancelamento. A resposta é
-  uma `Isox.Pain012` com `mndt_sts` igual a `"CCLD"`.
+  uma `ISOX.PAIN012` com `mndt_sts` igual a `"CCLD"`.
 
-  A cópia tem o mesmo formato da `Isox.Pain009` sem o bloco `Adjstmnt`,
+  A cópia tem o mesmo formato da `ISOX.PAIN009` sem o bloco `Adjstmnt`,
   que não existe neste schema.
 
   `SplmtryData` é opcional aqui, ao contrário da pain.009, onde é
@@ -18,11 +18,11 @@ defmodule Isox.Pain011 do
   `UndrlygCxlDtls` é ilimitado no schema. `encode/3` aceita uma mensagem
   ou uma lista, e `decode/1` devolve uma struct ou uma lista.
 
-  #{Isox.Dictionary.doc(__MODULE__)}
+  #{ISOX.Dictionary.doc(__MODULE__)}
   """
 
-  alias Isox.AppHdr
-  alias Isox.Generated.Pain011.V1_3
+  alias ISOX.AppHdr
+  alias ISOX.Generated.PAIN011.V1_3
 
   @type version :: :v1_3
 
@@ -99,7 +99,7 @@ defmodule Isox.Pain011 do
   @doc "Decodifica um XML de pain.011 de volta para a struct."
   @spec decode(binary()) :: {:ok, t(), version()} | {:error, term()}
   def decode(xml) when is_binary(xml) do
-    case Isox.Registry.decode(xml) do
+    case ISOX.Registry.decode(xml) do
       {:ok, module, term} ->
         case Map.fetch(@version_by_module, module) do
           {:ok, version} -> {:ok, struct_from_term(term), version}

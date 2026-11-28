@@ -1,4 +1,4 @@
-defmodule Isox.Admi002 do
+defmodule ISOX.ADMI002 do
   @moduledoc """
   Recusa de mensagem: o que o SPI responde quando nem chegou a entender o
   que recebeu.
@@ -16,11 +16,11 @@ defmodule Isox.Admi002 do
   da ADR 0002: a unidade de versionamento é o par mensagem e versão, não o
   catálogo inteiro.
 
-  #{Isox.Dictionary.doc(__MODULE__)}
+  #{ISOX.Dictionary.doc(__MODULE__)}
   """
 
-  alias Isox.AppHdr
-  alias Isox.Generated.Admi002.V1_5
+  alias ISOX.AppHdr
+  alias ISOX.Generated.ADMI002.V1_5
 
   @type version :: :v1_5
 
@@ -60,7 +60,7 @@ defmodule Isox.Admi002 do
   @doc "Decodifica um XML de admi.002 de volta para a struct."
   @spec decode(binary()) :: {:ok, t(), version()} | {:error, term()}
   def decode(xml) when is_binary(xml) do
-    case Isox.Registry.decode(xml) do
+    case ISOX.Registry.decode(xml) do
       {:ok, module, term} ->
         case Map.fetch(@version_by_module, module) do
           {:ok, version} -> {:ok, struct_from_term(term), version}

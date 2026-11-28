@@ -1,7 +1,7 @@
-defmodule Isox.Pain009Test do
+defmodule ISOX.Pain009Test do
   use ExUnit.Case, async: true
 
-  alias Isox.{AppHdr, Pain009}
+  alias ISOX.{AppHdr, PAIN009}
 
   @agora DateTime.utc_now() |> DateTime.truncate(:millisecond)
 
@@ -12,7 +12,7 @@ defmodule Isox.Pain009Test do
     created_at: @agora
   }
 
-  @message %Pain009{
+  @message %PAIN009{
     msg_id: "M123456780123456789abcdefghijklm",
     created_at: @agora,
     mndt_id: "RR1234567820260912abcdefghijk",
@@ -35,8 +35,8 @@ defmodule Isox.Pain009Test do
   }
 
   test "monta e volta pra struct, só com o obrigatório" do
-    assert {:ok, xml} = Pain009.encode(@message, @header, :v1_1)
-    assert {:ok, de_volta, :v1_1} = Pain009.decode(xml)
+    assert {:ok, xml} = PAIN009.encode(@message, @header, :v1_1)
+    assert {:ok, de_volta, :v1_1} = PAIN009.decode(xml)
 
     assert de_volta.mndt_id == @message.mndt_id
     assert de_volta.frqcy_tp == "MNTH"
@@ -59,8 +59,8 @@ defmodule Isox.Pain009Test do
         fnl_colltn_dt: ~D[2027-09-12]
     }
 
-    assert {:ok, xml} = Pain009.encode(message, @header, :v1_1)
-    assert {:ok, de_volta, :v1_1} = Pain009.decode(xml)
+    assert {:ok, xml} = PAIN009.encode(message, @header, :v1_1)
+    assert {:ok, de_volta, :v1_1} = PAIN009.decode(xml)
 
     assert de_volta.colltn_amt == "100.00"
     assert de_volta.adjstmnt_amt == "10.00"
@@ -70,7 +70,7 @@ defmodule Isox.Pain009Test do
 
   test "trckg_ind fora do léxico xs:boolean (true/false/1/0) é rejeitado" do
     message = %{@message | trckg_ind: "sim"}
-    assert {:error, reason} = Pain009.encode(message, @header, :v1_1)
+    assert {:error, reason} = PAIN009.encode(message, @header, :v1_1)
     assert reason =~ "boolean válido"
   end
 
@@ -83,19 +83,19 @@ defmodule Isox.Pain009Test do
       | mndt_prcg_dtls: @message.mndt_prcg_dtls ++ [%{tp: "CRAT", dt_tm: @agora}]
     }
 
-    assert {:error, reason} = Pain009.encode(message, @header, :v1_1)
+    assert {:error, reason} = PAIN009.encode(message, @header, :v1_1)
     assert reason =~ "MndtPrcgDtls"
   end
 
   test "sem MndtPrcgDtls é rejeitado (exige ao menos 1 no schema real)" do
     message = %{@message | mndt_prcg_dtls: []}
-    assert {:error, reason} = Pain009.encode(message, @header, :v1_1)
+    assert {:error, reason} = PAIN009.encode(message, @header, :v1_1)
     assert reason =~ "MndtPrcgDtls"
   end
 
   test "campo obrigatório ausente é rejeitado antes de montar XML" do
     message = %{@message | cdtr_name: nil}
-    assert {:error, reason} = Pain009.encode(message, @header, :v1_1)
+    assert {:error, reason} = PAIN009.encode(message, @header, :v1_1)
     assert reason =~ "cdtr_name"
   end
 
@@ -105,6 +105,6 @@ defmodule Isox.Pain009Test do
     <Envelope xmlns="https://www.bcb.gov.br/pi/pain.009/1.1"><Nada/></Envelope>
     """
 
-    assert {:error, _reason} = Pain009.decode(outro_xml)
+    assert {:error, _reason} = PAIN009.decode(outro_xml)
   end
 end

@@ -1,12 +1,12 @@
-defmodule Isox.Registry do
+defmodule ISOX.Registry do
   @moduledoc """
-  Descobre os módulos `Isox.Generated.<Mensagem>.<Versao>` já
+  Descobre os módulos `ISOX.Generated.<Mensagem>.<Versao>` já
   carregados e despacha o parse pela combinação namespace + `MsgDefIdr`
   (ADR 0002). Os dois precisam concordar, ou é erro.
   """
 
   @doc """
-  Todos os módulos gerados que expõem `namespace/0` (exclui o `Head001`,
+  Todos os módulos gerados que expõem `namespace/0` (exclui o `HEAD001`,
   que não é mensagem). Lê a lista de módulos da aplicação compilada
   (`Application.spec/2`) em vez de `:code.all_loaded/0`, que só enxerga
   módulo já referenciado em tempo de execução, e nada aqui garante isso.
@@ -16,8 +16,8 @@ defmodule Isox.Registry do
     Application.load(:isox)
 
     for module <- Application.spec(:isox, :modules) || [],
-        module != Isox.Generated.Head001,
-        module |> Atom.to_string() |> String.starts_with?("Elixir.Isox.Generated."),
+        module != ISOX.Generated.HEAD001,
+        module |> Atom.to_string() |> String.starts_with?("Elixir.ISOX.Generated."),
         Code.ensure_loaded?(module),
         function_exported?(module, :namespace, 0) do
       module

@@ -1,7 +1,7 @@
-defmodule Isox.Pacs002Test do
+defmodule ISOX.Pacs002Test do
   use ExUnit.Case, async: true
 
-  alias Isox.{AppHdr, Pacs002}
+  alias ISOX.{AppHdr, PACS002}
 
   @agora DateTime.utc_now() |> DateTime.truncate(:millisecond)
 
@@ -12,7 +12,7 @@ defmodule Isox.Pacs002Test do
     created_at: @agora
   }
 
-  @message %Pacs002{
+  @message %PACS002{
     msg_id: "M123456780123456789abcdefghijklm",
     created_at: @agora,
     orgnl_instr_id: "E12345678202609121030abcdefghijl",
@@ -21,8 +21,8 @@ defmodule Isox.Pacs002Test do
   }
 
   test "monta e volta pra struct em 1.16, status de aceite sem reason" do
-    assert {:ok, xml} = Pacs002.encode(@message, @header, :v1_16)
-    assert {:ok, message, :v1_16} = Pacs002.decode(xml)
+    assert {:ok, xml} = PACS002.encode(@message, @header, :v1_16)
+    assert {:ok, message, :v1_16} = PACS002.decode(xml)
 
     assert message.orgnl_end_to_end_id == @message.orgnl_end_to_end_id
     assert message.tx_sts == "ACSC"
@@ -38,8 +38,8 @@ defmodule Isox.Pacs002Test do
         sts_rsn_addtl_inf: ["conta encerrada", "tentar outra vez em 24h"]
     }
 
-    assert {:ok, xml} = Pacs002.encode(message, @header, :v1_17)
-    assert {:ok, de_volta, :v1_17} = Pacs002.decode(xml)
+    assert {:ok, xml} = PACS002.encode(message, @header, :v1_17)
+    assert {:ok, de_volta, :v1_17} = PACS002.decode(xml)
 
     assert de_volta.tx_sts == "RJCT"
     assert de_volta.sts_rsn_cd == "AC03"
@@ -53,8 +53,8 @@ defmodule Isox.Pacs002Test do
         orgnl_intr_bk_sttlm_dt: ~D[2026-09-12]
     }
 
-    assert {:ok, xml} = Pacs002.encode(message, @header, :v1_16)
-    assert {:ok, de_volta, :v1_16} = Pacs002.decode(xml)
+    assert {:ok, xml} = PACS002.encode(message, @header, :v1_16)
+    assert {:ok, de_volta, :v1_16} = PACS002.decode(xml)
 
     assert de_volta.fctv_intr_bk_sttlm_dt == @agora
     assert de_volta.orgnl_intr_bk_sttlm_dt == ~D[2026-09-12]
@@ -63,14 +63,14 @@ defmodule Isox.Pacs002Test do
   test "código de motivo novo em 1.17 (DS02) é rejeitado em 1.16" do
     message = %{@message | tx_sts: "RJCT", sts_rsn_cd: "DS02"}
 
-    assert {:error, _reason} = Pacs002.encode(message, @header, :v1_16)
-    assert {:ok, _xml} = Pacs002.encode(message, @header, :v1_17)
+    assert {:error, _reason} = PACS002.encode(message, @header, :v1_16)
+    assert {:ok, _xml} = PACS002.encode(message, @header, :v1_17)
   end
 
   test "campo obrigatório ausente é rejeitado antes de montar XML" do
     message = %{@message | tx_sts: nil}
 
-    assert {:error, reason} = Pacs002.encode(message, @header, :v1_16)
+    assert {:error, reason} = PACS002.encode(message, @header, :v1_16)
     assert reason =~ "tx_sts"
   end
 
@@ -80,7 +80,7 @@ defmodule Isox.Pacs002Test do
     <Envelope xmlns="https://www.bcb.gov.br/pi/pacs.002/1.17"><Nada/></Envelope>
     """
 
-    assert {:error, _reason} = Pacs002.decode(outro_xml)
+    assert {:error, _reason} = PACS002.decode(outro_xml)
   end
 
   # TxInfAndSts é `max: ilimitado` no XSD (confirmado com exemplo oficial
@@ -96,8 +96,8 @@ defmodule Isox.Pacs002Test do
         orgnl_instr_id: "E98765432202609121030abcdefghijl"
     }
 
-    assert {:ok, xml} = Pacs002.encode([@message, outra], @header, :v1_17)
-    assert {:ok, [de_volta1, de_volta2], :v1_17} = Pacs002.decode(xml)
+    assert {:ok, xml} = PACS002.encode([@message, outra], @header, :v1_17)
+    assert {:ok, [de_volta1, de_volta2], :v1_17} = PACS002.decode(xml)
 
     assert de_volta1.tx_sts == "ACSC"
     assert de_volta2.tx_sts == "RJCT"
@@ -107,7 +107,7 @@ defmodule Isox.Pacs002Test do
   test "lote: msg_id/created_at divergentes entre os itens é rejeitado" do
     outra = %{@message | created_at: DateTime.add(@agora, 60)}
 
-    assert {:error, reason} = Pacs002.encode([@message, outra], @header, :v1_17)
+    assert {:error, reason} = PACS002.encode([@message, outra], @header, :v1_17)
     assert reason =~ "msg_id/created_at"
   end
 end

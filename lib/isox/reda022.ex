@@ -1,9 +1,9 @@
-defmodule Isox.Reda022 do
+defmodule ISOX.REDA022 do
   @moduledoc """
   Alteração do cadastro de um participante direto: contatos, diretor
   responsável, palavra-chave e CPF do diretor.
 
-  Versão 1.4. A resposta é uma `Isox.Reda016`. O `ispb` tem que ser o
+  Versão 1.4. A resposta é uma `ISOX.REDA016`. O `ispb` tem que ser o
   próprio remetente: mexer no cadastro de outra instituição volta com
   `ATC7`.
 
@@ -30,11 +30,11 @@ defmodule Isox.Reda022 do
   valores do enum, não que é o valor certo para o ramo, então quem valida
   isso é o `encode/3`, junto com a composição exata de `mod`.
 
-  #{Isox.Dictionary.doc(__MODULE__)}
+  #{ISOX.Dictionary.doc(__MODULE__)}
   """
 
-  alias Isox.AppHdr
-  alias Isox.Generated.Reda022.V1_4
+  alias ISOX.AppHdr
+  alias ISOX.Generated.REDA022.V1_4
 
   @type version :: :v1_4
 
@@ -93,7 +93,7 @@ defmodule Isox.Reda022 do
   @doc "Decodifica um XML de reda.022 de volta para a struct."
   @spec decode(binary()) :: {:ok, t(), version()} | {:error, term()}
   def decode(xml) when is_binary(xml) do
-    case Isox.Registry.decode(xml) do
+    case ISOX.Registry.decode(xml) do
       {:ok, module, term} ->
         case Map.fetch(@version_by_module, module) do
           {:ok, version} -> {:ok, struct_from_term(term), version}

@@ -1,18 +1,18 @@
-defmodule Isox.Reda031 do
+defmodule ISOX.REDA031 do
   @moduledoc """
   Pedido de encerramento do serviço de liquidação para um participante
   indireto.
 
-  Versão 1.2. A resposta é uma `Isox.Reda016`.
+  Versão 1.2. A resposta é uma `ISOX.REDA016`.
 
   Aqui `ispb` é o do participante indireto para quem o serviço vai acabar,
-  o contrário da `Isox.Reda014`, onde o ISPB é o de quem pede.
+  o contrário da `ISOX.REDA014`, onde o ISPB é o de quem pede.
 
-  #{Isox.Dictionary.doc(__MODULE__)}
+  #{ISOX.Dictionary.doc(__MODULE__)}
   """
 
-  alias Isox.AppHdr
-  alias Isox.Generated.Reda031.V1_2
+  alias ISOX.AppHdr
+  alias ISOX.Generated.REDA031.V1_2
 
   @type version :: :v1_2
 
@@ -55,7 +55,7 @@ defmodule Isox.Reda031 do
   @doc "Decodifica um XML de reda.031 de volta para a struct."
   @spec decode(binary()) :: {:ok, t(), version()} | {:error, term()}
   def decode(xml) when is_binary(xml) do
-    case Isox.Registry.decode(xml) do
+    case ISOX.Registry.decode(xml) do
       {:ok, module, term} ->
         case Map.fetch(@version_by_module, module) do
           {:ok, version} ->

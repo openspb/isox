@@ -2,7 +2,7 @@ defmodule Mix.Tasks.Isox.Cheatsheet do
   @shortdoc "Regenera o cheatsheet das mensagens a partir do dicionário"
 
   @moduledoc """
-  Escreve `guides/mensagens.cheatmd` a partir de `Isox.Dictionary` e do
+  Escreve `guides/mensagens.cheatmd` a partir de `ISOX.Dictionary` e do
   primeiro parágrafo da documentação de cada mensagem. Rode depois de
   mudar o dicionário; o teste do cheatsheet falha enquanto o arquivo
   estiver desatualizado.
@@ -12,7 +12,7 @@ defmodule Mix.Tasks.Isox.Cheatsheet do
 
   use Mix.Task
 
-  alias Isox.Dictionary.Cheatsheet
+  alias ISOX.Dictionary.Cheatsheet
 
   @impl Mix.Task
   def run(_args) do

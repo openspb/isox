@@ -1,8 +1,8 @@
-defmodule Isox.Xmldsig.TestCA do
+defmodule ISOX.Xmldsig.TestCA do
   @moduledoc """
   Gera, em memória, um par de chave privada + certificado autoassinado
-  RSA-2048, para uso em testes e exemplos de `Isox.Xmldsig.Signer`
-  e `Isox.Xmldsig.Verifier`.
+  RSA-2048, para uso em testes e exemplos de `ISOX.Xmldsig.Signer`
+  e `ISOX.Xmldsig.Verifier`.
 
   **Nunca use em produção.** Nada aqui é persistido: cada chamada gera um
   par novo, descartado ao final do processo. Um serviço real precisa de

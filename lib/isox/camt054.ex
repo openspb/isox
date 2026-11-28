@@ -1,12 +1,12 @@
-defmodule Isox.Camt054 do
+defmodule ISOX.CAMT054 do
   @moduledoc """
   Detalhe de um lançamento da Conta PI: a contrapartida contábil de cada
   pagamento liquidado.
 
   Versões 1.15 e 1.16 coexistindo. É a maior mensagem do catálogo, e
-  repete os dados de pagador e recebedor da `Isox.Pacs008` com metadados
+  repete os dados de pagador e recebedor da `ISOX.PACS008` com metadados
   contábeis por cima. Chega de dois jeitos: como resposta a uma
-  `Isox.Camt060` que pediu `camt.054`, ou espontaneamente, quando o SPI
+  `ISOX.CAMT060` que pediu `camt.054`, ou espontaneamente, quando o SPI
   avisa um lançamento.
 
   O mesmo pagamento gera dois lançamentos, um em cada Conta PI, com
@@ -17,7 +17,7 @@ defmodule Isox.Camt054 do
 
   O caminho comum de um lançamento de liquidação, mais `RtrInf` quando é
   devolução. Ficam de fora `Tax` e `RmtInf.Strd`, ramos raros que seguem
-  acessíveis pelo codec genérico, mesma decisão da `Isox.Pacs008`.
+  acessíveis pelo codec genérico, mesma decisão da `ISOX.PACS008`.
 
   ## Dois pontos que o schema real desmente da intuição
 
@@ -38,16 +38,16 @@ defmodule Isox.Camt054 do
   `decode/1` devolve uma struct ou uma lista. `Ntry` continua sendo no
   máximo 1, isso não muda.
 
-  #{Isox.Dictionary.doc(__MODULE__)}
+  #{ISOX.Dictionary.doc(__MODULE__)}
   """
 
-  alias Isox.AppHdr
-  alias Isox.Generated.Camt054.{V1_15, V1_16}
+  alias ISOX.AppHdr
+  alias ISOX.Generated.CAMT054.{V1_15, V1_16}
 
   @type version :: :v1_15 | :v1_16
 
   # a maior mensagem do catálogo de verdade tem mais de 31 campos; achatar
-  # em sub-structs quebraria a simetria com o resto do modelo (Pacs008 e
+  # em sub-structs quebraria a simetria com o resto do modelo (PACS008 e
   # companhia), sem ganho real: o VM ainda lida bem com 1 struct desse
   # tamanho isolado.
   # credo:disable-for-next-line Credo.Check.Warning.StructFieldAmount
@@ -153,7 +153,7 @@ defmodule Isox.Camt054 do
   """
   @spec decode(binary()) :: {:ok, t() | [t(), ...], version()} | {:error, term()}
   def decode(xml) when is_binary(xml) do
-    with {:ok, module, term} <- Isox.Registry.decode(xml),
+    with {:ok, module, term} <- ISOX.Registry.decode(xml),
          {:ok, version} <- version_for(module),
          {:ok, message_or_messages} <- struct_from_term(term) do
       {:ok, message_or_messages, version}

@@ -1,4 +1,4 @@
-defmodule Isox.Xmldsig.Transforms do
+defmodule ISOX.Xmldsig.Transforms do
   # Transformação enveloped-signature
   # (http://www.w3.org/2000/09/xmldsig#enveloped-signature, ADR 0006): tira
   # o próprio elemento Signature da árvore antes de canonicalizar. Tanto o
@@ -10,7 +10,7 @@ defmodule Isox.Xmldsig.Transforms do
   # Usado internamente por Signer/Verifier. Não é API pública da lib.
   @moduledoc false
 
-  import Isox.Xmldsig.Xml
+  import ISOX.Xmldsig.Xml
 
   @doc "Devolve `el` sem nenhum `<Signature>` na sua própria árvore (recursivo)."
   @spec enveloped_signature(tuple()) :: tuple()

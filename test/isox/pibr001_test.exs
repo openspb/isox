@@ -1,7 +1,7 @@
-defmodule Isox.Pibr001Test do
+defmodule ISOX.Pibr001Test do
   use ExUnit.Case, async: true
 
-  alias Isox.{AppHdr, Pibr001}
+  alias ISOX.{AppHdr, PIBR001}
 
   @header %AppHdr{
     from_ispb: "11111111",
@@ -11,14 +11,14 @@ defmodule Isox.Pibr001Test do
   }
 
   test "monta e volta pra struct" do
-    message = %Pibr001{
+    message = %PIBR001{
       msg_id: "M123456780123456789abcdefghijklm",
       created_at: DateTime.utc_now() |> DateTime.truncate(:millisecond),
       data: "ping-123"
     }
 
-    assert {:ok, xml} = Pibr001.encode(message, @header, :v1_3)
-    assert {:ok, de_volta, :v1_3} = Pibr001.decode(xml)
+    assert {:ok, xml} = PIBR001.encode(message, @header, :v1_3)
+    assert {:ok, de_volta, :v1_3} = PIBR001.decode(xml)
     assert de_volta.data == "ping-123"
   end
 
@@ -28,27 +28,27 @@ defmodule Isox.Pibr001Test do
     <Envelope xmlns="https://www.bcb.gov.br/pi/pibr.001/1.3"><Nada/></Envelope>
     """
 
-    assert {:error, _reason} = Pibr001.decode(outro_xml)
+    assert {:error, _reason} = PIBR001.decode(outro_xml)
   end
 
   test "campo obrigatório ausente é rejeitado antes de montar XML" do
-    message = %Pibr001{
+    message = %PIBR001{
       msg_id: "M123456780123456789abcdefghijklm",
       created_at: DateTime.utc_now() |> DateTime.truncate(:millisecond),
       data: nil
     }
 
-    assert {:error, reason} = Pibr001.encode(message, @header, :v1_3)
+    assert {:error, reason} = PIBR001.encode(message, @header, :v1_3)
     assert reason =~ "data"
   end
 
   test "data além do máximo de 35 caracteres é rejeitado" do
-    message = %Pibr001{
+    message = %PIBR001{
       msg_id: "M123456780123456789abcdefghijklm",
       created_at: DateTime.utc_now() |> DateTime.truncate(:millisecond),
       data: String.duplicate("a", 36)
     }
 
-    assert {:error, _reason} = Pibr001.encode(message, @header, :v1_3)
+    assert {:error, _reason} = PIBR001.encode(message, @header, :v1_3)
   end
 end

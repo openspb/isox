@@ -1,33 +1,33 @@
-defmodule Isox.Dictionary.Cheatsheet do
+defmodule ISOX.Dictionary.Cheatsheet do
   # Monta guides/mensagens.cheatmd a partir do dicionário e do primeiro
   # parágrafo do @moduledoc de cada mensagem. O arquivo é versionado para
-  # o ExDoc ler direto, mas não é editado à mão: Isox.CheatsheetTest falha
+  # o ExDoc ler direto, mas não é editado à mão: ISOX.CheatsheetTest falha
   # quando ele e o dicionário divergem, e `mix isox.cheatsheet` regenera.
   @moduledoc false
 
-  alias Isox.Dictionary
-  alias Isox.Dictionary.Entry
+  alias ISOX.Dictionary
+  alias ISOX.Dictionary.Entry
 
   @path "guides/mensagens.cheatmd"
 
   @groups [
-    {"Cabeçalho", [Isox.AppHdr]},
-    {"Pagamento e devolução", [Isox.Pacs008, Isox.Pacs002, Isox.Pacs004]},
-    {"Pix Automático", [Isox.Pain009, Isox.Pain011, Isox.Pain012, Isox.Pain013, Isox.Pain014]},
-    {"Pix Agendado", [Isox.Camt055, Isox.Camt029]},
-    {"Conta PI", [Isox.Camt060, Isox.Camt052, Isox.Camt053, Isox.Camt054]},
-    {"Transferência interna", [Isox.Trck002, Isox.Camt025]},
+    {"Cabeçalho", [ISOX.AppHdr]},
+    {"Pagamento e devolução", [ISOX.PACS008, ISOX.PACS002, ISOX.PACS004]},
+    {"Pix Automático", [ISOX.PAIN009, ISOX.PAIN011, ISOX.PAIN012, ISOX.PAIN013, ISOX.PAIN014]},
+    {"Pix Agendado", [ISOX.CAMT055, ISOX.CAMT029]},
+    {"Conta PI", [ISOX.CAMT060, ISOX.CAMT052, ISOX.CAMT053, ISOX.CAMT054]},
+    {"Transferência interna", [ISOX.TRCK002, ISOX.CAMT025]},
     {"Cadastro de participantes",
      [
-       Isox.Camt014,
-       Isox.Reda014,
-       Isox.Reda016,
-       Isox.Reda017,
-       Isox.Reda022,
-       Isox.Reda031,
-       Isox.Reda041
+       ISOX.CAMT014,
+       ISOX.REDA014,
+       ISOX.REDA016,
+       ISOX.REDA017,
+       ISOX.REDA022,
+       ISOX.REDA031,
+       ISOX.REDA041
      ]},
-    {"Sistema", [Isox.Admi002, Isox.Admi004, Isox.Pibr001, Isox.Pibr002]}
+    {"Sistema", [ISOX.ADMI002, ISOX.ADMI004, ISOX.PIBR001, ISOX.PIBR002]}
   ]
 
   @doc "Caminho do arquivo gerado, relativo à raiz do projeto."
@@ -46,8 +46,8 @@ defmodule Isox.Dictionary.Cheatsheet do
 
     """
     <!--
-    Gerado por mix isox.cheatsheet a partir de Isox.Dictionary. Não edite
-    à mão: Isox.CheatsheetTest falha se este arquivo divergir do gerador.
+    Gerado por mix isox.cheatsheet a partir de ISOX.Dictionary. Não edite
+    à mão: ISOX.CheatsheetTest falha se este arquivo divergir do gerador.
     -->
 
     # Mensagens do catálogo
@@ -72,9 +72,9 @@ defmodule Isox.Dictionary.Cheatsheet do
     ### No IEx
 
     ```elixir
-    Isox.Dictionary.explain(Isox.Pacs008, :end_to_end_id)
-    Isox.Dictionary.search("devolução")
-    Isox.Dictionary.codes(Isox.Pacs002, :sts_rsn_cd)
+    ISOX.Dictionary.explain(ISOX.PACS008, :end_to_end_id)
+    ISOX.Dictionary.search("devolução")
+    ISOX.Dictionary.codes(ISOX.PACS002, :sts_rsn_cd)
     ```
 
     Caminho no XML, tipo, tamanho, regra e domínio de cada campo ficam na
@@ -105,9 +105,9 @@ defmodule Isox.Dictionary.Cheatsheet do
 
   # Rótulo curto para o índice: o que vem antes dos dois-pontos na frase de
   # propósito. Três mensagens não seguem esse molde e têm rótulo próprio.
-  defp short_purpose(Isox.AppHdr), do: "Cabeçalho de toda mensagem"
-  defp short_purpose(Isox.Pibr001), do: "Eco (ping)"
-  defp short_purpose(Isox.Pibr002), do: "Eco (pong)"
+  defp short_purpose(ISOX.AppHdr), do: "Cabeçalho de toda mensagem"
+  defp short_purpose(ISOX.PIBR001), do: "Eco (ping)"
+  defp short_purpose(ISOX.PIBR002), do: "Eco (pong)"
 
   defp short_purpose(message) do
     message
@@ -151,7 +151,7 @@ defmodule Isox.Dictionary.Cheatsheet do
 
   defp cell(text), do: text |> String.replace("|", "\\|") |> String.replace("\n", " ")
 
-  defp catalog_id(Isox.AppHdr), do: "HEAD.001 (AppHdr)"
+  defp catalog_id(ISOX.AppHdr), do: "HEAD.001 (AppHdr)"
 
   defp catalog_id(message) do
     [name] = Module.split(message) |> Enum.take(-1)

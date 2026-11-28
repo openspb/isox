@@ -1,4 +1,4 @@
-defmodule Isox.Camt014 do
+defmodule ISOX.CAMT014 do
   @moduledoc """
   Identificação de participante: quem é o dono de um ISPB e em que
   situação ele está.
@@ -11,11 +11,11 @@ defmodule Isox.Camt014 do
   `RptOrErr` resolve só a opção `Rpt` no perfil do SPI, sem `Err`. Se
   aparecer um exemplo oficial com `Err`, é caso de revisitar.
 
-  #{Isox.Dictionary.doc(__MODULE__)}
+  #{ISOX.Dictionary.doc(__MODULE__)}
   """
 
-  alias Isox.AppHdr
-  alias Isox.Generated.Camt014.V1_6
+  alias ISOX.AppHdr
+  alias ISOX.Generated.CAMT014.V1_6
 
   @type version :: :v1_6
 
@@ -78,7 +78,7 @@ defmodule Isox.Camt014 do
   @doc "Decodifica um XML de camt.014 de volta para a struct."
   @spec decode(binary()) :: {:ok, t(), version()} | {:error, term()}
   def decode(xml) when is_binary(xml) do
-    case Isox.Registry.decode(xml) do
+    case ISOX.Registry.decode(xml) do
       {:ok, module, term} ->
         case Map.fetch(@version_by_module, module) do
           {:ok, version} -> {:ok, struct_from_term(term), version}

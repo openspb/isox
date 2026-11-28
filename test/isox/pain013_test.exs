@@ -1,7 +1,7 @@
-defmodule Isox.Pain013Test do
+defmodule ISOX.Pain013Test do
   use ExUnit.Case, async: true
 
-  alias Isox.{AppHdr, Pain013}
+  alias ISOX.{AppHdr, PAIN013}
 
   @agora DateTime.utc_now() |> DateTime.truncate(:millisecond)
 
@@ -12,7 +12,7 @@ defmodule Isox.Pain013Test do
     created_at: @agora
   }
 
-  @message %Pain013{
+  @message %PAIN013{
     msg_id: "M123456780123456789abcdefghijklm",
     created_at: @agora,
     pmt_inf_id: "PMTINF001",
@@ -30,8 +30,8 @@ defmodule Isox.Pain013Test do
   }
 
   test "só com o obrigatório, monta e volta pra struct" do
-    assert {:ok, xml} = Pain013.encode(@message, @header, :v2_2)
-    assert {:ok, de_volta, :v2_2} = Pain013.decode(xml)
+    assert {:ok, xml} = PAIN013.encode(@message, @header, :v2_2)
+    assert {:ok, de_volta, :v2_2} = PAIN013.decode(xml)
 
     assert de_volta.end_to_end_id == @message.end_to_end_id
     assert de_volta.value == "100.00"
@@ -54,8 +54,8 @@ defmodule Isox.Pain013Test do
         rmt_inf: "pagamento agendado"
     }
 
-    assert {:ok, xml} = Pain013.encode(message, @header, :v2_2)
-    assert {:ok, de_volta, :v2_2} = Pain013.decode(xml)
+    assert {:ok, xml} = PAIN013.encode(message, @header, :v2_2)
+    assert {:ok, de_volta, :v2_2} = PAIN013.decode(xml)
 
     assert de_volta.reqd_exctn_dt == @agora
     assert de_volta.ultmt_dbtr_name == "Empresa Final Ltda"
@@ -64,7 +64,7 @@ defmodule Isox.Pain013Test do
 
   test "campo obrigatório ausente é rejeitado antes de montar XML" do
     message = %{@message | mndt_id: nil}
-    assert {:error, reason} = Pain013.encode(message, @header, :v2_2)
+    assert {:error, reason} = PAIN013.encode(message, @header, :v2_2)
     assert reason =~ "mndt_id"
   end
 
@@ -74,24 +74,24 @@ defmodule Isox.Pain013Test do
     <Envelope xmlns="https://www.bcb.gov.br/pi/pain.013/2.2"><Nada/></Envelope>
     """
 
-    assert {:error, _reason} = Pain013.decode(outro_xml)
+    assert {:error, _reason} = PAIN013.decode(outro_xml)
   end
 
   test "purp_prtry AGND sem reqd_exctn_dt é rejeitado" do
     message = %{@message | purp_prtry: "AGND", reqd_exctn_dt: nil}
 
-    assert {:error, reason} = Pain013.encode(message, @header, :v2_2)
+    assert {:error, reason} = PAIN013.encode(message, @header, :v2_2)
     assert reason =~ "reqd_exctn_dt"
   end
 
   test "purp_prtry NTAG/RIFL com reqd_exctn_dt é rejeitado" do
     message = %{@message | purp_prtry: "NTAG", reqd_exctn_dt: @agora}
 
-    assert {:error, reason} = Pain013.encode(message, @header, :v2_2)
+    assert {:error, reason} = PAIN013.encode(message, @header, :v2_2)
     assert reason =~ "reqd_exctn_dt"
 
     message = %{@message | purp_prtry: "RIFL", reqd_exctn_dt: @agora}
-    assert {:error, _reason} = Pain013.encode(message, @header, :v2_2)
+    assert {:error, _reason} = PAIN013.encode(message, @header, :v2_2)
   end
 
   test "Split Payment: Tax vai e volta com CNPJ do devedor" do
@@ -106,8 +106,8 @@ defmodule Isox.Pain013Test do
         ]
     }
 
-    assert {:ok, xml} = Pain013.encode(message, @header, :v2_2)
-    assert {:ok, de_volta, :v2_2} = Pain013.decode(xml)
+    assert {:ok, xml} = PAIN013.encode(message, @header, :v2_2)
+    assert {:ok, de_volta, :v2_2} = PAIN013.decode(xml)
 
     assert de_volta.tax_ref_nb == "NFE12345678901234567890"
     assert de_volta.tax_records == message.tax_records
@@ -120,7 +120,7 @@ defmodule Isox.Pain013Test do
         tax_records: [%{tp: "IBSSPLIT", ctgy: "INF", ttl_amt: "10.00"}]
     }
 
-    assert {:error, reason} = Pain013.encode(message, @header, :v2_2)
+    assert {:error, reason} = PAIN013.encode(message, @header, :v2_2)
     assert reason =~ "CNPJ"
   end
 
@@ -131,7 +131,7 @@ defmodule Isox.Pain013Test do
         tax_records: [%{tp: "IBSSPLIT", ctgy: "COR", ttl_amt: "10.00"}]
     }
 
-    assert {:error, reason} = Pain013.encode(message, @header, :v2_2)
+    assert {:error, reason} = PAIN013.encode(message, @header, :v2_2)
     assert reason =~ "INF"
   end
 
@@ -143,7 +143,7 @@ defmodule Isox.Pain013Test do
         tax_records: [%{tp: "IBSSPLIT", ctgy: "INF", ttl_amt: "999.00"}]
     }
 
-    assert {:error, reason} = Pain013.encode(message, @header, :v2_2)
+    assert {:error, reason} = PAIN013.encode(message, @header, :v2_2)
     assert reason =~ "tax_records"
   end
 end

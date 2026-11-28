@@ -1,37 +1,37 @@
-defmodule Isox.Generated.Pain014.V2_4 do
+defmodule ISOX.Generated.PAIN014.V2_4 do
   @moduledoc false
 
-  alias Isox.Xml.Codec
+  alias ISOX.Xml.Codec
 
   def namespace, do: "https://www.bcb.gov.br/pi/pain.014/2.4"
   def msg_def_idr, do: "pain.014.spi.2.4"
 
   def schema do
-    %Isox.Schema.Element{
+    %ISOX.Schema.Element{
       tag: "Envelope",
-      type: %Isox.Schema.ComplexType{
+      type: %ISOX.Schema.ComplexType{
         content: [
-          %Isox.Schema.Element{
+          %ISOX.Schema.Element{
             tag: "AppHdr",
-            type: Isox.Generated.Head001.type(),
+            type: ISOX.Generated.HEAD001.type(),
             min: 1,
             max: 1
           },
-          %Isox.Schema.Element{
+          %ISOX.Schema.Element{
             tag: "Document",
-            type: %Isox.Schema.ComplexType{
+            type: %ISOX.Schema.ComplexType{
               content: [
-                %Isox.Schema.Element{
+                %ISOX.Schema.Element{
                   tag: "CdtrPmtActvtnReqStsRpt",
-                  type: %Isox.Schema.ComplexType{
+                  type: %ISOX.Schema.ComplexType{
                     content: [
-                      %Isox.Schema.Element{
+                      %ISOX.Schema.Element{
                         tag: "GrpHdr",
-                        type: %Isox.Schema.ComplexType{
+                        type: %ISOX.Schema.ComplexType{
                           content: [
-                            %Isox.Schema.Element{
+                            %ISOX.Schema.Element{
                               tag: "MsgId",
-                              type: %Isox.Schema.SimpleType{
+                              type: %ISOX.Schema.SimpleType{
                                 base: "string",
                                 pattern: "[M][0-9A-Z]{8}[a-zA-Z0-9]{23}",
                                 enum: nil,
@@ -45,9 +45,9 @@ defmodule Isox.Generated.Pain014.V2_4 do
                               min: 1,
                               max: 1
                             },
-                            %Isox.Schema.Element{
+                            %ISOX.Schema.Element{
                               tag: "CreDtTm",
-                              type: %Isox.Schema.SimpleType{
+                              type: %ISOX.Schema.SimpleType{
                                 base: "dateTime",
                                 pattern:
                                   "[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z",
@@ -62,27 +62,27 @@ defmodule Isox.Generated.Pain014.V2_4 do
                               min: 1,
                               max: 1
                             },
-                            %Isox.Schema.Element{
+                            %ISOX.Schema.Element{
                               tag: "InitgPty",
-                              type: %Isox.Schema.ComplexType{
+                              type: %ISOX.Schema.ComplexType{
                                 content: [
-                                  %Isox.Schema.Element{
+                                  %ISOX.Schema.Element{
                                     tag: "Id",
-                                    type: %Isox.Schema.ComplexType{
+                                    type: %ISOX.Schema.ComplexType{
                                       content: [
-                                        %Isox.Schema.Choice{
+                                        %ISOX.Schema.Choice{
                                           options: [
-                                            %Isox.Schema.Element{
+                                            %ISOX.Schema.Element{
                                               tag: "OrgId",
-                                              type: %Isox.Schema.ComplexType{
+                                              type: %ISOX.Schema.ComplexType{
                                                 content: [
-                                                  %Isox.Schema.Element{
+                                                  %ISOX.Schema.Element{
                                                     tag: "Othr",
-                                                    type: %Isox.Schema.ComplexType{
+                                                    type: %ISOX.Schema.ComplexType{
                                                       content: [
-                                                        %Isox.Schema.Element{
+                                                        %ISOX.Schema.Element{
                                                           tag: "Id",
-                                                          type: %Isox.Schema.SimpleType{
+                                                          type: %ISOX.Schema.SimpleType{
                                                             base: "string",
                                                             pattern: "[0]{14}",
                                                             enum: nil,
@@ -135,13 +135,13 @@ defmodule Isox.Generated.Pain014.V2_4 do
                         min: 1,
                         max: 1
                       },
-                      %Isox.Schema.Element{
+                      %ISOX.Schema.Element{
                         tag: "OrgnlGrpInfAndSts",
-                        type: %Isox.Schema.ComplexType{
+                        type: %ISOX.Schema.ComplexType{
                           content: [
-                            %Isox.Schema.Element{
+                            %ISOX.Schema.Element{
                               tag: "OrgnlMsgId",
-                              type: %Isox.Schema.SimpleType{
+                              type: %ISOX.Schema.SimpleType{
                                 base: "string",
                                 pattern: "[0]{32}",
                                 enum: nil,
@@ -155,9 +155,9 @@ defmodule Isox.Generated.Pain014.V2_4 do
                               min: 1,
                               max: 1
                             },
-                            %Isox.Schema.Element{
+                            %ISOX.Schema.Element{
                               tag: "OrgnlMsgNmId",
-                              type: %Isox.Schema.SimpleType{
+                              type: %ISOX.Schema.SimpleType{
                                 base: "string",
                                 pattern: "[0]{8}",
                                 enum: nil,
@@ -178,13 +178,13 @@ defmodule Isox.Generated.Pain014.V2_4 do
                         min: 1,
                         max: 1
                       },
-                      %Isox.Schema.Element{
+                      %ISOX.Schema.Element{
                         tag: "OrgnlPmtInfAndSts",
-                        type: %Isox.Schema.ComplexType{
+                        type: %ISOX.Schema.ComplexType{
                           content: [
-                            %Isox.Schema.Element{
+                            %ISOX.Schema.Element{
                               tag: "OrgnlPmtInfId",
-                              type: %Isox.Schema.SimpleType{
+                              type: %ISOX.Schema.SimpleType{
                                 base: "string",
                                 pattern: "[a-zA-Z0-9]{1,35}",
                                 enum: nil,
@@ -198,13 +198,13 @@ defmodule Isox.Generated.Pain014.V2_4 do
                               min: 1,
                               max: 1
                             },
-                            %Isox.Schema.Element{
+                            %ISOX.Schema.Element{
                               tag: "TxInfAndSts",
-                              type: %Isox.Schema.ComplexType{
+                              type: %ISOX.Schema.ComplexType{
                                 content: [
-                                  %Isox.Schema.Element{
+                                  %ISOX.Schema.Element{
                                     tag: "OrgnlEndToEndId",
-                                    type: %Isox.Schema.SimpleType{
+                                    type: %ISOX.Schema.SimpleType{
                                       base: "string",
                                       pattern:
                                         "[E][0-9A-Z]{8}[0-9]{4}[0-1][0-9][0-3][0-9][0-2][0-9][0-5][0-9][a-zA-Z0-9]{11}",
@@ -219,9 +219,9 @@ defmodule Isox.Generated.Pain014.V2_4 do
                                     min: 1,
                                     max: 1
                                   },
-                                  %Isox.Schema.Element{
+                                  %ISOX.Schema.Element{
                                     tag: "TxSts",
-                                    type: %Isox.Schema.SimpleType{
+                                    type: %ISOX.Schema.SimpleType{
                                       base: "string",
                                       pattern: nil,
                                       enum: ["ACSP", "RJCT"],
@@ -235,17 +235,17 @@ defmodule Isox.Generated.Pain014.V2_4 do
                                     min: 1,
                                     max: 1
                                   },
-                                  %Isox.Schema.Element{
+                                  %ISOX.Schema.Element{
                                     tag: "StsRsnInf",
-                                    type: %Isox.Schema.ComplexType{
+                                    type: %ISOX.Schema.ComplexType{
                                       content: [
-                                        %Isox.Schema.Element{
+                                        %ISOX.Schema.Element{
                                           tag: "Rsn",
-                                          type: %Isox.Schema.ComplexType{
+                                          type: %ISOX.Schema.ComplexType{
                                             content: [
-                                              %Isox.Schema.Element{
+                                              %ISOX.Schema.Element{
                                                 tag: "Prtry",
-                                                type: %Isox.Schema.SimpleType{
+                                                type: %ISOX.Schema.SimpleType{
                                                   base: "string",
                                                   pattern: nil,
                                                   enum: [
@@ -294,9 +294,9 @@ defmodule Isox.Generated.Pain014.V2_4 do
                                     min: 0,
                                     max: 1
                                   },
-                                  %Isox.Schema.Element{
+                                  %ISOX.Schema.Element{
                                     tag: "DbtrDcsnDtTm",
-                                    type: %Isox.Schema.SimpleType{
+                                    type: %ISOX.Schema.SimpleType{
                                       base: "dateTime",
                                       pattern:
                                         "[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z",
@@ -311,25 +311,25 @@ defmodule Isox.Generated.Pain014.V2_4 do
                                     min: 1,
                                     max: 1
                                   },
-                                  %Isox.Schema.Element{
+                                  %ISOX.Schema.Element{
                                     tag: "OrgnlTxRef",
-                                    type: %Isox.Schema.ComplexType{
+                                    type: %ISOX.Schema.ComplexType{
                                       content: [
-                                        %Isox.Schema.Element{
+                                        %ISOX.Schema.Element{
                                           tag: "CdtrAgt",
-                                          type: %Isox.Schema.ComplexType{
+                                          type: %ISOX.Schema.ComplexType{
                                             content: [
-                                              %Isox.Schema.Element{
+                                              %ISOX.Schema.Element{
                                                 tag: "FinInstnId",
-                                                type: %Isox.Schema.ComplexType{
+                                                type: %ISOX.Schema.ComplexType{
                                                   content: [
-                                                    %Isox.Schema.Element{
+                                                    %ISOX.Schema.Element{
                                                       tag: "ClrSysMmbId",
-                                                      type: %Isox.Schema.ComplexType{
+                                                      type: %ISOX.Schema.ComplexType{
                                                         content: [
-                                                          %Isox.Schema.Element{
+                                                          %ISOX.Schema.Element{
                                                             tag: "MmbId",
-                                                            type: %Isox.Schema.SimpleType{
+                                                            type: %ISOX.Schema.SimpleType{
                                                               base: "string",
                                                               pattern: "[0-9A-Z]{8}",
                                                               enum: nil,
@@ -364,28 +364,28 @@ defmodule Isox.Generated.Pain014.V2_4 do
                                           min: 1,
                                           max: 1
                                         },
-                                        %Isox.Schema.Element{
+                                        %ISOX.Schema.Element{
                                           tag: "Cdtr",
-                                          type: %Isox.Schema.ComplexType{
+                                          type: %ISOX.Schema.ComplexType{
                                             content: [
-                                              %Isox.Schema.Element{
+                                              %ISOX.Schema.Element{
                                                 tag: "Id",
-                                                type: %Isox.Schema.ComplexType{
+                                                type: %ISOX.Schema.ComplexType{
                                                   content: [
-                                                    %Isox.Schema.Choice{
+                                                    %ISOX.Schema.Choice{
                                                       options: [
-                                                        %Isox.Schema.Element{
+                                                        %ISOX.Schema.Element{
                                                           tag: "PrvtId",
-                                                          type: %Isox.Schema.ComplexType{
+                                                          type: %ISOX.Schema.ComplexType{
                                                             content: [
-                                                              %Isox.Schema.Element{
+                                                              %ISOX.Schema.Element{
                                                                 tag: "Othr",
-                                                                type: %Isox.Schema.ComplexType{
+                                                                type: %ISOX.Schema.ComplexType{
                                                                   content: [
-                                                                    %Isox.Schema.Element{
+                                                                    %ISOX.Schema.Element{
                                                                       tag: "Id",
                                                                       type:
-                                                                        %Isox.Schema.SimpleType{
+                                                                        %ISOX.Schema.SimpleType{
                                                                           base: "string",
                                                                           pattern:
                                                                             "[0-9]{11}|[0-9A-Z]{12}[0-9]{2}",

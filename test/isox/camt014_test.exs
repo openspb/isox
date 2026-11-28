@@ -1,7 +1,7 @@
-defmodule Isox.Camt014Test do
+defmodule ISOX.Camt014Test do
   use ExUnit.Case, async: true
 
-  alias Isox.{AppHdr, Camt014}
+  alias ISOX.{AppHdr, CAMT014}
 
   @header %AppHdr{
     from_ispb: "00000000",
@@ -10,7 +10,7 @@ defmodule Isox.Camt014Test do
     created_at: DateTime.utc_now() |> DateTime.truncate(:millisecond)
   }
 
-  @message %Camt014{
+  @message %CAMT014{
     msg_id: "M123456780123456789abcdefghijklm",
     created_at: DateTime.utc_now() |> DateTime.truncate(:millisecond),
     mmb_id_ispb: "11111111",
@@ -23,20 +23,20 @@ defmodule Isox.Camt014Test do
   }
 
   test "monta e volta pra struct" do
-    assert {:ok, xml} = Camt014.encode(@message, @header, :v1_6)
-    assert {:ok, de_volta, :v1_6} = Camt014.decode(xml)
+    assert {:ok, xml} = CAMT014.encode(@message, @header, :v1_6)
+    assert {:ok, de_volta, :v1_6} = CAMT014.decode(xml)
     assert de_volta == @message
   end
 
   test "campo obrigatório ausente é rejeitado antes de montar XML" do
     message = %{@message | mmb_nm: nil}
-    assert {:error, reason} = Camt014.encode(message, @header, :v1_6)
+    assert {:error, reason} = CAMT014.encode(message, @header, :v1_6)
     assert reason =~ "mmb_nm"
   end
 
   test "tipo de participante fora do enum é rejeitado" do
     message = %{@message | mmb_tp_cd: "XXXX"}
-    assert {:error, _reason} = Camt014.encode(message, @header, :v1_6)
+    assert {:error, _reason} = CAMT014.encode(message, @header, :v1_6)
   end
 
   test "parse rejeita XML de outra mensagem" do
@@ -45,6 +45,6 @@ defmodule Isox.Camt014Test do
     <Envelope xmlns="https://www.bcb.gov.br/pi/camt.014/1.6"><Nada/></Envelope>
     """
 
-    assert {:error, _reason} = Camt014.decode(outro_xml)
+    assert {:error, _reason} = CAMT014.decode(outro_xml)
   end
 end

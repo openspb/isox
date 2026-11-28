@@ -1,6 +1,6 @@
-defmodule Isox.Xsd.Compiler do
+defmodule ISOX.Xsd.Compiler do
   # Resolve recursivamente as definições lidas pelo Xsd.Reader numa árvore
-  # de Isox.Schema, sem indireção por nome: todo tipo referenciado
+  # de ISOX.Schema, sem indireção por nome: todo tipo referenciado
   # já sai embutido no lugar.
   #
   # Cobre o subconjunto de XSD usado pelo catálogo (confirmado por varredura
@@ -19,8 +19,8 @@ defmodule Isox.Xsd.Compiler do
   # Suporte de mix catalog.gen. Não é API pública da lib.
   @moduledoc false
 
-  alias Isox.Schema.{Attribute, Choice, ComplexType, Element, SimpleType}
-  alias Isox.Xsd.Reader
+  alias ISOX.Schema.{Attribute, Choice, ComplexType, Element, SimpleType}
+  alias ISOX.Xsd.Reader
 
   @doc "Resolve o elemento raiz de um XSD já lido em `Reader.t()` para um `Schema.Element`."
   @spec resolve_root(Reader.t()) :: Element.t()

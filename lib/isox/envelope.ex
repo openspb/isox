@@ -1,7 +1,7 @@
-defmodule Isox.Envelope do
+defmodule ISOX.Envelope do
   @moduledoc """
-  Cabeçalho mais mensagem: o par que `Isox.encode/2` recebe e
-  `Isox.decode/1` devolve.
+  Cabeçalho mais mensagem: o par que `ISOX.encode/2` recebe e
+  `ISOX.decode/1` devolve.
 
   Não confundir com o `<Envelope>` do XML, que é o elemento raiz de toda
   mensagem do catálogo. Esta struct é só a representação em Elixir do
@@ -10,5 +10,5 @@ defmodule Isox.Envelope do
 
   defstruct [:header, :message]
 
-  @type t :: %__MODULE__{header: Isox.AppHdr.t(), message: struct()}
+  @type t :: %__MODULE__{header: ISOX.AppHdr.t(), message: struct()}
 end

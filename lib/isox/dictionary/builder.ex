@@ -1,10 +1,10 @@
-defmodule Isox.Dictionary.Builder do
+defmodule ISOX.Dictionary.Builder do
   @moduledoc false
 
   # Açúcar para escrever as entradas do dicionário sem repetir o nome de cada
-  # chave 300 vezes. Interno: quem consome o dicionário lê `Isox.Dictionary`.
+  # chave 300 vezes. Interno: quem consome o dicionário lê `ISOX.Dictionary`.
 
-  alias Isox.Dictionary.Entry
+  alias ISOX.Dictionary.Entry
 
   @spec entry(atom(), String.t() | nil, String.t(), keyword()) :: Entry.t()
   def entry(field, name_br, xml, opts) do

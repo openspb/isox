@@ -1,7 +1,7 @@
-defmodule Isox.Pacs008Test do
+defmodule ISOX.Pacs008Test do
   use ExUnit.Case, async: true
 
-  alias Isox.{AppHdr, Pacs008}
+  alias ISOX.{AppHdr, PACS008}
 
   @agora DateTime.utc_now() |> DateTime.truncate(:millisecond)
 
@@ -12,7 +12,7 @@ defmodule Isox.Pacs008Test do
     created_at: @agora
   }
 
-  @message %Pacs008{
+  @message %PACS008{
     msg_id: "M123456780123456789abcdefghijklm",
     created_at: @agora,
     svc_lvl_prtry: "PAGPRI",
@@ -31,8 +31,8 @@ defmodule Isox.Pacs008Test do
   }
 
   test "monta e volta pra struct em 1.15 (sem InstrId)" do
-    assert {:ok, xml} = Pacs008.encode(@message, @header, :v1_15)
-    assert {:ok, message, :v1_15} = Pacs008.decode(xml)
+    assert {:ok, xml} = PACS008.encode(@message, @header, :v1_15)
+    assert {:ok, message, :v1_15} = PACS008.decode(xml)
 
     assert message.instr_id == nil
     assert message.end_to_end_id == @message.end_to_end_id
@@ -43,8 +43,8 @@ defmodule Isox.Pacs008Test do
   test "monta e volta pra struct em 1.16, com InstrId" do
     message = %{@message | instr_id: "E12345678202609121030abcdefghijl"}
 
-    assert {:ok, xml} = Pacs008.encode(message, @header, :v1_16)
-    assert {:ok, de_volta, :v1_16} = Pacs008.decode(xml)
+    assert {:ok, xml} = PACS008.encode(message, @header, :v1_16)
+    assert {:ok, de_volta, :v1_16} = PACS008.decode(xml)
 
     assert de_volta.instr_id == message.instr_id
   end
@@ -52,7 +52,7 @@ defmodule Isox.Pacs008Test do
   test "InstrId só é aceito na versão 1.16" do
     message = %{@message | instr_id: "E12345678202609121030abcdefghijl"}
 
-    assert {:error, reason} = Pacs008.encode(message, @header, :v1_15)
+    assert {:error, reason} = PACS008.encode(message, @header, :v1_15)
     assert reason =~ "1.16"
   end
 
@@ -65,8 +65,8 @@ defmodule Isox.Pacs008Test do
         rmt_inf: "pagamento de teste"
     }
 
-    assert {:ok, xml} = Pacs008.encode(message, @header, :v1_16)
-    assert {:ok, de_volta, :v1_16} = Pacs008.decode(xml)
+    assert {:ok, xml} = PACS008.encode(message, @header, :v1_16)
+    assert {:ok, de_volta, :v1_16} = PACS008.decode(xml)
 
     assert de_volta.tx_id == "TX0001"
     assert de_volta.initg_pty_id == "98765432000111"
@@ -75,8 +75,8 @@ defmodule Isox.Pacs008Test do
   end
 
   test "campos opcionais ausentes não aparecem na volta" do
-    assert {:ok, xml} = Pacs008.encode(@message, @header, :v1_16)
-    assert {:ok, de_volta, :v1_16} = Pacs008.decode(xml)
+    assert {:ok, xml} = PACS008.encode(@message, @header, :v1_16)
+    assert {:ok, de_volta, :v1_16} = PACS008.decode(xml)
 
     assert de_volta.tx_id == nil
     assert de_volta.initg_pty_id == nil
@@ -87,14 +87,14 @@ defmodule Isox.Pacs008Test do
   test "campo obrigatório ausente é rejeitado antes de montar XML" do
     message = %{@message | dbtr_name: nil}
 
-    assert {:error, reason} = Pacs008.encode(message, @header, :v1_16)
+    assert {:error, reason} = PACS008.encode(message, @header, :v1_16)
     assert reason =~ "dbtr_name"
   end
 
   test "valor que não bate com o padrão do campo é rejeitado" do
     message = %{@message | dbtr_cpf_cnpj: "não é um cpf"}
 
-    assert {:error, _reason} = Pacs008.encode(message, @header, :v1_16)
+    assert {:error, _reason} = PACS008.encode(message, @header, :v1_16)
   end
 
   test "parse rejeita XML de outra mensagem" do
@@ -103,6 +103,6 @@ defmodule Isox.Pacs008Test do
     <Envelope xmlns="https://www.bcb.gov.br/pi/pacs.008/1.16"><Nada/></Envelope>
     """
 
-    assert {:error, _reason} = Pacs008.decode(outro_xml)
+    assert {:error, _reason} = PACS008.decode(outro_xml)
   end
 end

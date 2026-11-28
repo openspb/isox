@@ -1,9 +1,9 @@
-defmodule Isox.Dictionary.Reda017 do
+defmodule ISOX.Dictionary.REDA017 do
   @moduledoc false
 
-  import Isox.Dictionary.Builder
+  import ISOX.Dictionary.Builder
 
-  alias Isox.Dictionary.Entry
+  alias ISOX.Dictionary.Entry
 
   @spec entries() :: [Entry.t()]
   def entries do

@@ -1,4 +1,4 @@
-defmodule Isox.RoundTripTest do
+defmodule ISOX.RoundTripTest do
   @moduledoc """
   Round-trip contra os exemplos oficiais do catálogo (issue #7): `parse`
   seguido de `build` deve reproduzir um XML que, reparseado, dá o mesmo
@@ -12,7 +12,7 @@ defmodule Isox.RoundTripTest do
   a suíte inteira é pulada, com aviso, não em silêncio.
   """
 
-  alias Isox.Registry
+  alias ISOX.Registry
 
   @catalog_path System.get_env("CATALOGO_SPI_DIR")
 

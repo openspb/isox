@@ -1,8 +1,8 @@
-defmodule Isox.Xml.CodecTest do
+defmodule ISOX.Xml.CodecTest do
   use ExUnit.Case, async: true
 
-  alias Isox.Schema.{Attribute, Choice, ComplexType, Element, SimpleType}
-  alias Isox.Xml.Codec
+  alias ISOX.Schema.{Attribute, Choice, ComplexType, Element, SimpleType}
+  alias ISOX.Xml.Codec
 
   test "parse e build de um elemento simples aninhado" do
     schema = %Element{

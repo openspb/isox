@@ -1,9 +1,9 @@
-defmodule Isox.Dictionary.Pibr002 do
+defmodule ISOX.Dictionary.PIBR002 do
   @moduledoc false
 
-  import Isox.Dictionary.Builder
+  import ISOX.Dictionary.Builder
 
-  alias Isox.Dictionary.Entry
+  alias ISOX.Dictionary.Entry
 
   @spec entries() :: [Entry.t()]
   def entries do

@@ -1,4 +1,4 @@
-defmodule Isox.EstiloTest do
+defmodule ISOX.EstiloTest do
   @moduledoc """
   Travessão é proibido na documentação deste projeto. A regra é de estilo,
   mas some do radar sem alguém para cobrá-la: por isso é teste, não

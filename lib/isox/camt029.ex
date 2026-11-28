@@ -1,7 +1,7 @@
-defmodule Isox.Camt029 do
+defmodule ISOX.CAMT029 do
   @moduledoc """
   Resposta ao pedido de cancelamento de Pix Agendado: aceita ou recusa a
-  `Isox.Camt055`.
+  `ISOX.CAMT055`.
 
   Versões 1.1 e 1.2 coexistindo. Os enums de `rsn_prtry` diferem entre
   elas: a 1.1 tem quatro códigos a mais que a 1.2. A correlação com o
@@ -21,11 +21,11 @@ defmodule Isox.Camt029 do
   - `pmt_inf_cxl_sts` igual a `"RJCR"` exige `rsn_prtry` presente e
     `cxl_prcg_tp` igual a `"DHRC"`.
 
-  #{Isox.Dictionary.doc(__MODULE__)}
+  #{ISOX.Dictionary.doc(__MODULE__)}
   """
 
-  alias Isox.AppHdr
-  alias Isox.Generated.Camt029.{V1_1, V1_2}
+  alias ISOX.AppHdr
+  alias ISOX.Generated.CAMT029.{V1_1, V1_2}
 
   @type version :: :v1_1 | :v1_2
 
@@ -95,7 +95,7 @@ defmodule Isox.Camt029 do
   @doc "Decodifica um XML de camt.029 de volta para a struct."
   @spec decode(binary()) :: {:ok, t(), version()} | {:error, term()}
   def decode(xml) when is_binary(xml) do
-    case Isox.Registry.decode(xml) do
+    case ISOX.Registry.decode(xml) do
       {:ok, module, term} ->
         case Map.fetch(@version_by_module, module) do
           {:ok, version} -> {:ok, struct_from_term(term), version}

@@ -1,4 +1,4 @@
-defmodule Isox.Schema do
+defmodule ISOX.Schema do
   # Estruturas do schema normalizado, derivado dos XSDs do catálogo (ADR
   # 0004). Uma árvore destas é o que o gerador (Xsd.Compiler) produz e o
   # que o motor genérico (Xml.Codec) percorre para fazer parse/build.
@@ -18,7 +18,7 @@ defmodule Isox.Schema do
 
     @type t :: %__MODULE__{
             tag: String.t(),
-            type: Isox.Schema.element_type(),
+            type: ISOX.Schema.element_type(),
             min: non_neg_integer(),
             max: pos_integer() | :unbounded
           }
@@ -30,7 +30,7 @@ defmodule Isox.Schema do
     @enforce_keys [:tag, :type]
     defstruct [:tag, :type, required: true]
 
-    @type t :: %__MODULE__{tag: String.t(), type: Isox.Schema.SimpleType.t()}
+    @type t :: %__MODULE__{tag: String.t(), type: ISOX.Schema.SimpleType.t()}
   end
 
   defmodule SimpleType do

@@ -1,6 +1,6 @@
-defmodule Isox.Camt053 do
+defmodule ISOX.CAMT053 do
   @moduledoc """
-  Saldo da Conta PI: a resposta a uma `Isox.Camt060` que pediu `CSA` ou
+  Saldo da Conta PI: a resposta a uma `ISOX.CAMT060` que pediu `CSA` ou
   `CRE`.
 
   Versão 1.4. Um extrato reporta vários tipos de saldo ao mesmo tempo,
@@ -16,11 +16,11 @@ defmodule Isox.Camt053 do
   caminho comum é 1, mas `encode/3` aceita uma mensagem ou uma lista, e
   `decode/1` devolve uma struct ou uma lista, conforme o XML.
 
-  #{Isox.Dictionary.doc(__MODULE__)}
+  #{ISOX.Dictionary.doc(__MODULE__)}
   """
 
-  alias Isox.AppHdr
-  alias Isox.Generated.Camt053.V1_4
+  alias ISOX.AppHdr
+  alias ISOX.Generated.CAMT053.V1_4
 
   @type version :: :v1_4
 
@@ -80,7 +80,7 @@ defmodule Isox.Camt053 do
   """
   @spec decode(binary()) :: {:ok, t() | [t(), ...], version()} | {:error, term()}
   def decode(xml) when is_binary(xml) do
-    with {:ok, module, term} <- Isox.Registry.decode(xml),
+    with {:ok, module, term} <- ISOX.Registry.decode(xml),
          {:ok, version} <- version_for(module),
          {:ok, message_or_messages} <- struct_from_term(term) do
       {:ok, message_or_messages, version}

@@ -1,7 +1,7 @@
-defmodule Isox.Camt025Test do
+defmodule ISOX.Camt025Test do
   use ExUnit.Case, async: true
 
-  alias Isox.{AppHdr, Camt025}
+  alias ISOX.{AppHdr, CAMT025}
 
   @header %AppHdr{
     from_ispb: "00000000",
@@ -11,17 +11,17 @@ defmodule Isox.Camt025Test do
   }
 
   test "sem confirmação nenhuma é rejeitado (RctDtls exige ao menos 1 no schema real)" do
-    message = %Camt025{
+    message = %CAMT025{
       msg_id: "M123456780123456789abcdefghijklm",
       created_at: DateTime.utc_now() |> DateTime.truncate(:millisecond)
     }
 
-    assert {:error, reason} = Camt025.encode(message, @header, :v1_0)
+    assert {:error, reason} = CAMT025.encode(message, @header, :v1_0)
     assert reason =~ "RctDtls"
   end
 
   test "confirmação de aceite, sem informar motivo" do
-    message = %Camt025{
+    message = %CAMT025{
       msg_id: "M123456780123456789abcdefghijklm",
       created_at: DateTime.utc_now() |> DateTime.truncate(:millisecond),
       confirmations: [
@@ -33,8 +33,8 @@ defmodule Isox.Camt025Test do
       ]
     }
 
-    assert {:ok, xml} = Camt025.encode(message, @header, :v1_0)
-    assert {:ok, de_volta, :v1_0} = Camt025.decode(xml)
+    assert {:ok, xml} = CAMT025.encode(message, @header, :v1_0)
+    assert {:ok, de_volta, :v1_0} = CAMT025.decode(xml)
     assert [confirmation] = de_volta.confirmations
     assert confirmation.sts == "ACPT"
     assert confirmation.rsn_prtry == nil
@@ -42,7 +42,7 @@ defmodule Isox.Camt025Test do
   end
 
   test "rejeição com motivo, sem informação adicional (caso mais comum)" do
-    message = %Camt025{
+    message = %CAMT025{
       msg_id: "M123456780123456789abcdefghijklm",
       created_at: DateTime.utc_now() |> DateTime.truncate(:millisecond),
       confirmations: [
@@ -55,8 +55,8 @@ defmodule Isox.Camt025Test do
       ]
     }
 
-    assert {:ok, xml} = Camt025.encode(message, @header, :v1_0)
-    assert {:ok, de_volta, :v1_0} = Camt025.decode(xml)
+    assert {:ok, xml} = CAMT025.encode(message, @header, :v1_0)
+    assert {:ok, de_volta, :v1_0} = CAMT025.decode(xml)
     assert [confirmation] = de_volta.confirmations
     assert confirmation.rsn_prtry == "AM01"
     assert confirmation.addtl_inf == nil
@@ -64,7 +64,7 @@ defmodule Isox.Camt025Test do
   end
 
   test "informação adicional sem motivo é rejeitada (StsRsn exige Rsn)" do
-    message = %Camt025{
+    message = %CAMT025{
       msg_id: "M123456780123456789abcdefghijklm",
       created_at: DateTime.utc_now() |> DateTime.truncate(:millisecond),
       confirmations: [
@@ -77,12 +77,12 @@ defmodule Isox.Camt025Test do
       ]
     }
 
-    assert {:error, reason} = Camt025.encode(message, @header, :v1_0)
+    assert {:error, reason} = CAMT025.encode(message, @header, :v1_0)
     assert reason =~ "rsn_prtry"
   end
 
   test "várias confirmações, uma rejeitada com motivo e informação adicional" do
-    message = %Camt025{
+    message = %CAMT025{
       msg_id: "M123456780123456789abcdefghijklm",
       created_at: DateTime.utc_now() |> DateTime.truncate(:millisecond),
       confirmations: [
@@ -101,8 +101,8 @@ defmodule Isox.Camt025Test do
       ]
     }
 
-    assert {:ok, xml} = Camt025.encode(message, @header, :v1_0)
-    assert {:ok, de_volta, :v1_0} = Camt025.decode(xml)
+    assert {:ok, xml} = CAMT025.encode(message, @header, :v1_0)
+    assert {:ok, de_volta, :v1_0} = CAMT025.decode(xml)
     assert length(de_volta.confirmations) == 2
     [_, rejeitada] = de_volta.confirmations
     assert rejeitada.sts == "RJCT"
@@ -116,6 +116,6 @@ defmodule Isox.Camt025Test do
     <Envelope xmlns="https://www.bcb.gov.br/pi/camt.025/1.0"><Nada/></Envelope>
     """
 
-    assert {:error, _reason} = Camt025.decode(outro_xml)
+    assert {:error, _reason} = CAMT025.decode(outro_xml)
   end
 end

@@ -45,11 +45,12 @@ defmodule Isox.Dictionary.Cheatsheet do
     sections = Enum.map_join(@groups, "\n", &group_section/1)
 
     """
-    # Mensagens do catálogo
+    <!--
+    Gerado por mix isox.cheatsheet a partir de Isox.Dictionary. Não edite
+    à mão: Isox.CheatsheetTest falha se este arquivo divergir do gerador.
+    -->
 
-    Para que serve cada mensagem e o que quer dizer cada campo. Este arquivo
-    é gerado por `mix isox.cheatsheet` a partir de `Isox.Dictionary`; não
-    edite à mão.
+    # Mensagens do catálogo
 
     ## Índice
     {: .col-3}

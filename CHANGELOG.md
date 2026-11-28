@@ -3,7 +3,7 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/);
 este projeto segue [versionamento semântico](https://semver.org/lang/pt-BR/).
 
-## [Não lançado]
+## [0.4.0] - 2026-11-28
 
 ### Quebra de compatibilidade
 
@@ -55,7 +55,7 @@ este projeto segue [versionamento semântico](https://semver.org/lang/pt-BR/).
 - `decode` recusa conteúdo depois do elemento raiz, que antes era
   descartado sem aviso.
 - O título de cada página da documentação separa página e projeto com
-  ponto médio (`ISOX.PACS008 · ISOX v0.3.0`), no lugar do travessão que o
+  ponto médio (`ISOX.PACS008 · ISOX v0.4.0`), no lugar do travessão que o
   ExDoc põe por padrão. `mix docs` faz a troca depois de gerar.
 
 ### Corrigido
@@ -373,6 +373,7 @@ Primeira versão pública.
   passou a suportar lote, só parou de crashar por causa dele. Achado no
   deep dive de validação do catálogo (issue #47, pacs.002).
 
+[0.4.0]: https://github.com/openspb/isox/releases/tag/v0.4.0
 [0.3.0]: https://github.com/openspb/isox/releases/tag/v0.3.0
 [0.2.0]: https://github.com/openspb/isox/releases/tag/v0.2.0
 [0.1.0]: https://github.com/openspb/isox/releases/tag/v0.1.0

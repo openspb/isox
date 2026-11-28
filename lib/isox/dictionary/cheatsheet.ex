@@ -150,12 +150,12 @@ defmodule Isox.Dictionary.Cheatsheet do
 
   defp cell(text), do: text |> String.replace("|", "\\|") |> String.replace("\n", " ")
 
-  defp catalog_id(Isox.AppHdr), do: "head.001 (AppHdr)"
+  defp catalog_id(Isox.AppHdr), do: "HEAD.001 (AppHdr)"
 
   defp catalog_id(message) do
     [name] = Module.split(message) |> Enum.take(-1)
     {family, number} = String.split_at(String.downcase(name), 4)
-    "#{family}.#{number}"
+    String.upcase("#{family}.#{number}")
   end
 
   # Primeiro parágrafo do @moduledoc: por convenção do projeto, é a frase

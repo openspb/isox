@@ -26,7 +26,7 @@ defmodule Isox.CheatsheetTest do
     conteudo = Cheatsheet.render()
 
     assert conteudo =~
-             "### pacs.008\n\nOrdem de crédito: a mensagem que move o dinheiro de um Pix."
+             "### PACS.008\n\nOrdem de crédito: a mensagem que move o dinheiro de um Pix."
 
     assert conteudo =~ ~r/\| `end_to_end_id` \| Identificador do Pix.* \*\(idFimAFim\)\* \|/
     assert conteudo =~ ~r/\| `tx_id` \*\*cond\.\*\* \| .* \*\(idConciliacaoRecebedor\)\* \|/
@@ -43,8 +43,8 @@ defmodule Isox.CheatsheetTest do
   test "o índice aponta para o cabeçalho de cada mensagem" do
     conteudo = Cheatsheet.render()
 
-    assert conteudo =~ "- [pacs.008](#pacs-008) Ordem de crédito\n"
-    assert conteudo =~ "- [head.001 (AppHdr)](#head-001-apphdr) Cabeçalho de toda mensagem\n"
+    assert conteudo =~ "- [PACS.008](#pacs-008) Ordem de crédito\n"
+    assert conteudo =~ "- [HEAD.001 (AppHdr)](#head-001-apphdr) Cabeçalho de toda mensagem\n"
 
     links = Regex.scan(~r/^- \[[^\]]+\]\(#([^)]+)\)/m, conteudo, capture: :all_but_first)
     assert length(links) == length(Dictionary.messages())

@@ -41,6 +41,7 @@ defmodule Isox.Dictionary.Cheatsheet do
   @doc "O conteúdo inteiro do cheatsheet."
   @spec render() :: String.t()
   def render do
+    index = Enum.map_join(@groups, "\n", &index_block/1)
     sections = Enum.map_join(@groups, "\n", &group_section/1)
 
     """
@@ -50,6 +51,10 @@ defmodule Isox.Dictionary.Cheatsheet do
     é gerado por `mix isox.cheatsheet` a partir de `Isox.Dictionary`; não
     edite à mão.
 
+    ## Índice
+    {: .col-3}
+
+    #{index}
     ## Como ler
     {: .col-2}
 
@@ -76,6 +81,39 @@ defmodule Isox.Dictionary.Cheatsheet do
 
     #{sections}\
     """
+  end
+
+  defp index_block({title, messages}) do
+    links =
+      Enum.map_join(messages, "\n", fn message ->
+        id = catalog_id(message)
+        "- [#{id}](##{anchor(id)}) #{short_purpose(message)}"
+      end)
+
+    "### #{title}\n\n#{links}\n"
+  end
+
+  # O id que o ExDoc dá ao cabeçalho: minúsculas, e cada sequência de
+  # caracteres que não é letra nem dígito vira um hífen.
+  defp anchor(heading) do
+    heading
+    |> String.downcase()
+    |> String.replace(~r/[^\p{L}\p{N}]+/u, "-")
+    |> String.trim("-")
+  end
+
+  # Rótulo curto para o índice: o que vem antes dos dois-pontos na frase de
+  # propósito. Três mensagens não seguem esse molde e têm rótulo próprio.
+  defp short_purpose(Isox.AppHdr), do: "Cabeçalho de toda mensagem"
+  defp short_purpose(Isox.Pibr001), do: "Eco (ping)"
+  defp short_purpose(Isox.Pibr002), do: "Eco (pong)"
+
+  defp short_purpose(message) do
+    message
+    |> purpose()
+    |> String.split(": ", parts: 2)
+    |> hd()
+    |> String.trim_trailing(".")
   end
 
   defp group_section({title, messages}) do

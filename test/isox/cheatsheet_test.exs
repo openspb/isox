@@ -39,4 +39,14 @@ defmodule Isox.CheatsheetTest do
     total = Dictionary.messages() |> Enum.flat_map(&Dictionary.fields/1) |> length()
     assert linhas_de_campo == total
   end
+
+  test "o índice aponta para o cabeçalho de cada mensagem" do
+    conteudo = Cheatsheet.render()
+
+    assert conteudo =~ "- [pacs.008](#pacs-008) Ordem de crédito\n"
+    assert conteudo =~ "- [head.001 (AppHdr)](#head-001-apphdr) Cabeçalho de toda mensagem\n"
+
+    links = Regex.scan(~r/^- \[[^\]]+\]\(#([^)]+)\)/m, conteudo, capture: :all_but_first)
+    assert length(links) == length(Dictionary.messages())
+  end
 end

@@ -4,6 +4,61 @@ Para que serve cada mensagem e o que quer dizer cada campo. Este arquivo
 é gerado por `mix isox.cheatsheet` a partir de `Isox.Dictionary`; não
 edite à mão.
 
+## Índice
+{: .col-3}
+
+### Cabeçalho
+
+- [head.001 (AppHdr)](#head-001-apphdr) Cabeçalho de toda mensagem
+
+### Pagamento e devolução
+
+- [pacs.008](#pacs-008) Ordem de crédito
+- [pacs.002](#pacs-002) Relatório de status
+- [pacs.004](#pacs-004) Devolução
+
+### Pix Automático
+
+- [pain.009](#pain-009) Solicitação de recorrência do Pix Automático
+- [pain.011](#pain-011) Cancelamento de recorrência do Pix Automático
+- [pain.012](#pain-012) Resposta sobre uma recorrência do Pix Automático
+- [pain.013](#pain-013) Instrução de pagamento agendada, vinculada a uma recorrência ativa do Pix Automático
+- [pain.014](#pain-014) Resposta a uma instrução agendada
+
+### Pix Agendado
+
+- [camt.055](#camt-055) Pedido de cancelamento de Pix Agendado
+- [camt.029](#camt-029) Resposta ao pedido de cancelamento de Pix Agendado
+
+### Conta PI
+
+- [camt.060](#camt-060) Consulta à Conta PI
+- [camt.052](#camt-052) Relação de lançamentos da Conta PI
+- [camt.053](#camt-053) Saldo da Conta PI
+- [camt.054](#camt-054) Detalhe de um lançamento da Conta PI
+
+### Transferência interna
+
+- [trck.002](#trck-002) Autorrelato de transferência interna
+- [camt.025](#camt-025) Recibo
+
+### Cadastro de participantes
+
+- [camt.014](#camt-014) Identificação de participante
+- [reda.014](#reda-014) Pedido de registro de participante indireto sob um direto
+- [reda.016](#reda-016) Resposta a um pedido de cadastro
+- [reda.017](#reda-017) Relatório de dados de participante
+- [reda.022](#reda-022) Alteração do cadastro de um participante direto
+- [reda.031](#reda-031) Pedido de encerramento do serviço de liquidação para um participante indireto
+- [reda.041](#reda-041) Aviso de mudança no cadastro de um participante
+
+### Sistema
+
+- [admi.002](#admi-002) Recusa de mensagem
+- [admi.004](#admi-004) Evento de sistema
+- [pibr.001](#pibr-001) Eco (ping)
+- [pibr.002](#pibr-002) Eco (pong)
+
 ## Como ler
 {: .col-2}
 

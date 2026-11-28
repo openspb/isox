@@ -154,6 +154,11 @@ Isox.search("chave pix") |> Enum.map(fn {mensagem, campo} -> {mensagem, campo.fi
 formulário ou validação do seu lado. A documentação de cada mensagem traz a
 mesma informação em tabela, gerada a partir do mesmo dicionário.
 
+Para ver todas as mensagens numa página só, agrupadas por fluxo, com para
+que serve cada uma e o que quer dizer cada campo, há o
+[cheatsheet das mensagens](guides/mensagens.cheatmd), gerado do mesmo
+dicionário.
+
 As descrições saem dos documentos que o Banco Central publica (XSD, planilha
 do catálogo e manuais do Pix), reescritas aqui. O catálogo continua sendo a
 fonte normativa: em caso de divergência, quem manda é o documento oficial.

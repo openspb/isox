@@ -5,6 +5,15 @@ este projeto segue [versionamento semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+### Adicionado
+
+- Cheatsheet das mensagens na documentação: as 28 mensagens agrupadas por
+  fluxo (pagamento, Pix Automático, Conta PI, cadastro e outros), cada uma
+  com a frase de para que serve e a tabela dos seus campos, com o nome que
+  o BCB dá a cada um. Um índice no topo leva direto a cada mensagem. É gerado de `Isox.Dictionary` por
+  `mix isox.cheatsheet`, e um teste falha se o arquivo ficar para trás do
+  dicionário.
+
 ### Modificado
 
 - `encode` e `decode` passam a aplicar o conjunto de caracteres do
@@ -22,6 +31,9 @@ este projeto segue [versionamento semântico](https://semver.org/lang/pt-BR/).
   renderização. Valor inválido numa lacuna levanta `ArgumentError`.
 - `decode` recusa conteúdo depois do elemento raiz, que antes era
   descartado sem aviso.
+- O título de cada página da documentação separa página e projeto com
+  ponto médio (`Isox.Pacs008 · Isox v0.3.0`), no lugar do travessão que o
+  ExDoc põe por padrão. `mix docs` faz a troca depois de gerar.
 
 ### Corrigido
 
